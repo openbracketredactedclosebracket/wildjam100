@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://scenes/entities/troops/troop_stats/archer.tres" id="2_ltak4"]
 [ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/entities/components/movement_component.gd" id="3_atx15"]
 [ext_resource type="Texture2D" uid="uid://d2mrwkw1yqigw" path="res://Assets/Sprites/troop_basic.png" id="3_ltak4"]
+[ext_resource type="Script" uid="uid://pga1ructm8rn" path="res://scenes/entities/troops/troop_sprite.gd" id="4_4ms8c"]
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/entities/components/health_component.gd" id="4_ltak4"]
 [ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/entities/components/attack_component.gd" id="5_4ms8c"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/entities/components/hurtbox_component.gd" id="6_nxxdp"]
@@ -11,6 +12,113 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_atx15"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nxxdp"]
+
+[sub_resource type="Animation" id="Animation_atx15"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TroopSprite:sprite_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TroopSprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.8, 0.8, 0.8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TroopSprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 2.0377162, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4ms8c"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+step = 0.1
+capture_included = true
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TroopSprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 0.5, 2),
+"update": 0,
+"values": [Vector3(0.8, 0.8, 0.8), Vector3(0.8, 0.7, 0.8), Vector3(0.8, 0.8, 0.8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TroopSprite:sprite_rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 2,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TroopSprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 0.5, 2),
+"update": 0,
+"values": [Vector3(0, 2.0377162, 0), Vector3(0, 1.8, 0), Vector3(0, 2.0377162, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ltak4"]
+resource_name = "walk"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TroopSprite:sprite_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.20040734641021007, -0.19959265358978984]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ms8c"]
+_data = {
+&"RESET": SubResource("Animation_atx15"),
+&"idle": SubResource("Animation_4ms8c"),
+&"walk": SubResource("Animation_ltak4")
+}
 
 [node name="Troop" type="CharacterBody3D" unique_id=729959948 node_paths=PackedStringArray("attack_component", "movement_component", "health_component", "hurtbox_component") groups=["troop"]]
 script = ExtResource("1_b2mu0")
@@ -25,12 +133,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_atx15")
 disabled = true
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=677396161]
+[node name="TroopSprite" type="Sprite3D" parent="." unique_id=677396161 node_paths=PackedStringArray("troop")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 2.0377162, 0)
-billboard = 2
 shaded = true
 alpha_cut = 2
 texture = ExtResource("3_ltak4")
+script = ExtResource("4_4ms8c")
+troop = NodePath("..")
 
 [node name="Components" type="Node" parent="." unique_id=923390105]
 
@@ -56,6 +165,11 @@ health_component = NodePath("../HealthComponent")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Components/HurtboxComponent" unique_id=674243266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_nxxdp")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1856335308]
+libraries/ = SubResource("AnimationLibrary_4ms8c")
+autoplay = &"idle"
+speed_scale = 2.0
 
 [connection signal="timeout" from="Components/AttackComponent/AttackCooldownTimer" to="Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]
 [connection signal="area_entered" from="Components/HurtboxComponent" to="Components/HurtboxComponent" method="_on_area_entered"]

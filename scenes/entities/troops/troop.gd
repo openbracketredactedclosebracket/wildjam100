@@ -17,6 +17,8 @@ var target_enemy: Node3D:
 
 var active: bool = false
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
 
 func _ready() -> void:
 	entity_name = stats.troop_name
@@ -33,6 +35,10 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
+	if velocity.length() > 0.5:
+		animation_player.play("walk")
+	else:
+		animation_player.play("idle")
 
 
 func _on_enemy_changed() -> void:
