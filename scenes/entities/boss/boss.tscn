@@ -9,6 +9,7 @@
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xsdri"]
+size = Vector3(4, 4, 4)
 
 [node name="Boss" type="CSGBox3D" unique_id=628308479 node_paths=PackedStringArray("health_component")]
 use_collision = true
@@ -43,7 +44,6 @@ script = ExtResource("4_nx0lm")
 health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Components/HurtboxComponent" unique_id=2143332708]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_xsdri")
 
 [connection signal="area_entered" from="Components/HurtboxComponent" to="Components/HurtboxComponent" method="_on_area_entered"]

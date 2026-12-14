@@ -3,8 +3,14 @@ extends CSGBox3D
 @export var health_component: HealthComponent
 var entity_name: String
 
+
+func _enter_tree() -> void:
+	GameManager.target_enemy = self
+
+
 func _ready() -> void:
 	health_component.health_changed.connect(_on_health_changed)
+	health_component.died.connect(_on_died)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -14,3 +20,7 @@ func _process(delta: float) -> void:
 
 func _on_health_changed(new_health: int) -> void:
 	EventBus.boss_health_changed.emit(new_health)
+
+
+func _on_died() -> void:
+	EventBus.boss_died.emit()

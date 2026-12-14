@@ -26,6 +26,9 @@ func _ready() -> void:
 	movement_component.speed = stats.movement_speed
 	
 	health_component.max_health = stats.max_health
+	
+	await get_tree().physics_frame
+	target_enemy = GameManager.target_enemy
 
 
 func _physics_process(_delta: float) -> void:
