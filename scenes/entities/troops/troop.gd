@@ -21,9 +21,7 @@ var active: bool = false
 func _ready() -> void:
 	entity_name = stats.troop_name
 	
-	attack_component.attack_range = stats.attack_range
-	attack_component.attack_damage = stats.attack_damage
-	attack_component.attack_cooldown = stats.attack_cooldown
+	attack_component.attacks = stats.attacks
 	
 	movement_component.speed = stats.movement_speed
 	

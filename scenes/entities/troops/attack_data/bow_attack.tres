@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://cosjpsv1x0l68"]
+
+[ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://scenes/entities/troops/attack_data/attack_data.gd" id="1_6icl2"]
+
+[resource]
+script = ExtResource("1_6icl2")
+attack_range = 10.0
+metadata/_custom_type_script = "uid://cx1f20ot5y8kj"
