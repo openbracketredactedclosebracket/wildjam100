@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://7mjt5q1c1158"]
+
+[ext_resource type="Script" uid="uid://pthxkadssr35" path="res://scenes/entities/troops/troop.gd" id="1_b2mu0"]
+[ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://scenes/entities/troops/troop_stats/archer.tres" id="2_ltak4"]
+[ext_resource type="Texture2D" uid="uid://duxxqcosgcgel" path="res://icon.svg" id="2_nxxdp"]
+[ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/entities/components/movement_component.gd" id="3_atx15"]
+[ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/entities/components/health_component.gd" id="4_ltak4"]
+[ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/entities/components/attack_component.gd" id="5_4ms8c"]
+[ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/entities/components/hurtbox_component.gd" id="6_nxxdp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pbcxd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nxxdp"]
+
+[node name="Troop" type="CharacterBody3D" unique_id=729959948 node_paths=PackedStringArray("attack_component", "movement_component", "health_component", "hurtbox_component") groups=["troop"]]
+script = ExtResource("1_b2mu0")
+attack_component = NodePath("Components/AttackComponent")
+movement_component = NodePath("Components/MovementComponent")
+health_component = NodePath("Components/HealthComponent")
+hurtbox_component = NodePath("Components/HurtboxComponent")
+stats = ExtResource("2_ltak4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1434069087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_pbcxd")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=677396161]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1, 0)
+billboard = 1
+texture = ExtResource("2_nxxdp")
+
+[node name="Components" type="Node" parent="." unique_id=923390105]
+
+[node name="MovementComponent" type="Node" parent="Components" unique_id=367180843 node_paths=PackedStringArray("troop", "attack_component")]
+script = ExtResource("3_atx15")
+troop = NodePath("../..")
+attack_component = NodePath("../AttackComponent")
+
+[node name="HealthComponent" type="Node" parent="Components" unique_id=385198453]
+script = ExtResource("4_ltak4")
+
+[node name="AttackComponent" type="Node" parent="Components" unique_id=1899595640]
+script = ExtResource("5_4ms8c")
+
+[node name="Timer" type="Timer" parent="Components/AttackComponent" unique_id=1060716552]
+
+[node name="HurtboxComponent" type="Area3D" parent="Components" unique_id=42142866 node_paths=PackedStringArray("health_component")]
+script = ExtResource("6_nxxdp")
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Components/HurtboxComponent" unique_id=674243266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_nxxdp")
+
+[connection signal="area_entered" from="Components/HurtboxComponent" to="Components/HurtboxComponent" method="_on_area_entered"]

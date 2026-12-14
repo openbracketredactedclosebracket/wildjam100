@@ -17,13 +17,14 @@ func _physics_process(_delta: float) -> void:
 		var mouse_pos := get_viewport().get_mouse_position()
 		var camera := get_viewport().get_camera_3d()
 		
-		# Where the raycast starts
+		# Where the raycast starts, mouse 3D position based on the camera's plane
 		var origin := camera.project_ray_origin(mouse_pos)
-		# Raycast end position based on the camera's normal
+		# Raycast end position, starting at mouse position and forward in camera direction
 		var end := origin + camera.project_ray_normal(mouse_pos) * 1000.0
 		
 		var space_state = get_world_3d().direct_space_state
 		var query = PhysicsRayQueryParameters3D.create(origin, end)
+		# Placeable collision mask
 		query.collision_mask = 1
 		var result = space_state.intersect_ray(query)
 		
@@ -31,7 +32,7 @@ func _physics_process(_delta: float) -> void:
 			troop_preview.global_position = result.position
 
 
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			#troop_preview.active = true

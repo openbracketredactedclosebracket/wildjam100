@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c0mwxjtnbvdsh"]
+
+[ext_resource type="Script" uid="uid://d23adixvfgkve" path="res://scenes/entities/boss/boss.gd" id="1_lk3e5"]
+[ext_resource type="Texture2D" uid="uid://duxxqcosgcgel" path="res://icon.svg" id="2_r44tc"]
+[ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/entities/components/health_component.gd" id="3_d3nis"]
+[ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/entities/components/hurtbox_component.gd" id="4_nx0lm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sugp2"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xsdri"]
+
+[node name="Boss" type="CSGBox3D" unique_id=628308479 node_paths=PackedStringArray("health_component")]
+use_collision = true
+size = Vector3(4, 4, 4)
+material = SubResource("StandardMaterial3D_sugp2")
+script = ExtResource("1_lk3e5")
+health_component = NodePath("Components/HealthComponent")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=837436366]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -2.01)
+texture = ExtResource("2_r44tc")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=386291996]
+transform = Transform3D(-2, 0, 1.7484555e-07, 0, 2, 0, -1.7484555e-07, 0, -2, 0, 0, 2.01)
+texture = ExtResource("2_r44tc")
+
+[node name="Sprite3D3" type="Sprite3D" parent="." unique_id=1508132646]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -2.01, 0, 8.785989e-08)
+texture = ExtResource("2_r44tc")
+
+[node name="Sprite3D4" type="Sprite3D" parent="." unique_id=1809350524]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 2.01, 0, -8.785989e-08)
+texture = ExtResource("2_r44tc")
+
+[node name="Components" type="Node" parent="." unique_id=367387883]
+
+[node name="HealthComponent" type="Node" parent="Components" unique_id=1883496711]
+script = ExtResource("3_d3nis")
+
+[node name="HurtboxComponent" type="Area3D" parent="Components" unique_id=1244687349 node_paths=PackedStringArray("health_component")]
+script = ExtResource("4_nx0lm")
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Components/HurtboxComponent" unique_id=2143332708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_xsdri")
+
+[connection signal="area_entered" from="Components/HurtboxComponent" to="Components/HurtboxComponent" method="_on_area_entered"]

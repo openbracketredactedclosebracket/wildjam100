@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://c5guxclukn7v6"]
 
-[ext_resource type="Texture2D" uid="uid://duxxqcosgcgel" path="res://icon.svg" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://c0mwxjtnbvdsh" path="res://scenes/entities/boss/boss.tscn" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://5dt57oe82isb" path="res://scenes/placement_manager.gd" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://28rrlqx7r60e" path="res://scenes/attack_button.gd" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://byn44dkx85xnk" path="res://scenes/boss_health.gd" id="3_tbgi4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -18,9 +19,6 @@ sky = SubResource("Sky_sugp2")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
 albedo_color = Color(0.43300003, 1, 0.37, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sugp2"]
-albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="Gradient" id="Gradient_sgp6g"]
 offsets = PackedFloat32Array(0)
@@ -51,9 +49,9 @@ vertical = true
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1945293081]
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1338311296]
-transform = Transform3D(0.7071068, 0.40557984, -0.5792279, 0, 0.81915206, 0.57357645, 0.7071068, -0.40557984, 0.5792279, -50, 48, 50)
+transform = Transform3D(0.7071068, 0.40557984, -0.5792279, 0, 0.81915206, 0.57357645, 0.7071068, -0.40557984, 0.5792279, -50, 50, 50)
 projection = 1
-size = 50.0
+size = 45.0
 
 [node name="LightingStuff" type="Node" parent="." unique_id=1620546474]
 
@@ -70,27 +68,11 @@ use_collision = true
 size = Vector3(50, 100, 50)
 material = SubResource("StandardMaterial3D_0wfyh")
 
-[node name="Enemy" type="CSGBox3D" parent="." unique_id=414927629]
+[node name="Boss" parent="." unique_id=628308479 instance=ExtResource("1_sugp2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-use_collision = true
-size = Vector3(4, 4, 4)
-material = SubResource("StandardMaterial3D_sugp2")
 
-[node name="Sprite3D" type="Sprite3D" parent="Enemy" unique_id=1122972759]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -2.01)
-texture = ExtResource("1_o5qli")
-
-[node name="Sprite3D2" type="Sprite3D" parent="Enemy" unique_id=777341217]
-transform = Transform3D(-2, 0, 1.7484555e-07, 0, 2, 0, -1.7484555e-07, 0, -2, 0, 0, 2.01)
-texture = ExtResource("1_o5qli")
-
-[node name="Sprite3D3" type="Sprite3D" parent="Enemy" unique_id=1684827629]
-transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -2.01, 0, 8.785989e-08)
-texture = ExtResource("1_o5qli")
-
-[node name="Sprite3D4" type="Sprite3D" parent="Enemy" unique_id=281313295]
-transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 2.01, 0, -8.785989e-08)
-texture = ExtResource("1_o5qli")
+[node name="PlacementManager" type="Node3D" parent="." unique_id=523548418]
+script = ExtResource("2_0wfyh")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1398679884]
 
@@ -148,7 +130,7 @@ theme_override_font_sizes/font_size = 36
 text = "objective2 idk"
 horizontal_alignment = 2
 
-[node name="Health" type="MarginContainer" parent="UI" unique_id=693846046]
+[node name="BossHealth" type="MarginContainer" parent="UI" unique_id=693846046]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -160,21 +142,22 @@ offset_right = 336.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_bottom = 30
+script = ExtResource("3_tbgi4")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Health" unique_id=1072201899]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/BossHealth" unique_id=1072201899]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Health/VBoxContainer" unique_id=322793459]
+[node name="BossName" type="Label" parent="UI/BossHealth/VBoxContainer" unique_id=322793459]
 modulate = Color(1, 0, 0, 1)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "small guy"
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="UI/Health/VBoxContainer" unique_id=133357154]
+[node name="BossHealth" type="TextureProgressBar" parent="UI/BossHealth/VBoxContainer" unique_id=133357154]
 custom_maximum_size = Vector2(-1, 30)
 layout_mode = 2
 size_flags_vertical = 3
-value = 100.0
+value = 75.0
 nine_patch_stretch = true
 texture_under = SubResource("GradientTexture1D_o5qli")
 texture_progress = SubResource("GradientTexture2D_0wfyh")
@@ -279,8 +262,5 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Attack!"
 script = ExtResource("3_jyhfs")
-
-[node name="PlacementManager" type="Node3D" parent="." unique_id=523548418]
-script = ExtResource("2_0wfyh")
 
 [connection signal="pressed" from="UI/MarginContainer/AttackButton" to="UI/MarginContainer/AttackButton" method="_on_pressed"]
