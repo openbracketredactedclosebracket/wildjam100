@@ -46,6 +46,10 @@ common/auto_focus_strategy=1
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[layer_names]
+
+3d_physics/layer_2="Placeable"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

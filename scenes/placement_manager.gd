@@ -25,7 +25,7 @@ func _physics_process(_delta: float) -> void:
 		var space_state = get_world_3d().direct_space_state
 		var query = PhysicsRayQueryParameters3D.create(origin, end)
 		# Placeable collision mask
-		query.collision_mask = 1
+		query.collision_mask = 2
 		var result = space_state.intersect_ray(query)
 		
 		if result.has("position"):
