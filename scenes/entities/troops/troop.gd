@@ -22,14 +22,17 @@ var active: bool = false
 
 
 func _ready() -> void:
+	visible = false
+	await get_tree().physics_frame
+	
 	entity_name = stats.troop_name
 	attack_component.attacks = stats.attacks
 	movement_component.speed = stats.movement_speed
 	health_component.max_health = stats.max_health
 	troop_sprite.texture = stats.troop_texture
 	
-	await get_tree().physics_frame
 	target_enemy = GameManager.target_enemy
+	visible = true
 
 
 func _physics_process(_delta: float) -> void:

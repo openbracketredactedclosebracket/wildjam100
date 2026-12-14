@@ -18,8 +18,12 @@ func _ready() -> void:
 	movement_component.exited_attack_range.connect(_on_exited_attack_range)
 	EventBus.boss_died.connect(_on_boss_died)
 	
-	# Wait a frame for attacks to be populated... surely this won't break anything
-	await get_tree().physics_frame
+	set_current_attack()
+
+
+func set_current_attack() -> void:
+	while attacks.is_empty():
+		await get_tree().physics_frame
 	
 	current_attack = attacks[0]
 	attack_cooldown_timer.wait_time = current_attack.attack_cooldown

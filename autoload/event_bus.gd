@@ -3,3 +3,5 @@ extends Node
 @warning_ignore_start("unused_signal")
 signal boss_health_changed(new_health: int)
 signal boss_died
+signal troop_selected
+signal troop_placed

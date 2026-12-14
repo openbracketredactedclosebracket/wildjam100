@@ -2,18 +2,16 @@ extends Node3D
 
 const TROOP = preload("uid://7mjt5q1c1158")
 
-var placing: bool = true
+var placing: bool = false
 var troop_preview: Troop
 
 
 func _ready() -> void:
-	troop_preview = TROOP.instantiate()
-	
-	add_child(troop_preview)
+	EventBus.troop_selected.connect(_on_troop_selected)
 
 
 func _physics_process(_delta: float) -> void:
-	if placing:
+	if placing and troop_preview:
 		var mouse_pos := get_viewport().get_mouse_position()
 		var camera := get_viewport().get_camera_3d()
 		
@@ -35,5 +33,18 @@ func _physics_process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			#troop_preview.active = true
+			troop_preview.queue_free()
 			placing = false
+			
+			var new_troop: Troop = TROOP.instantiate()
+			get_tree().current_scene.add_child(new_troop)
+			new_troop.stats = troop_preview.stats
+			new_troop.global_position = troop_preview.global_position
+			EventBus.troop_placed.emit()
+
+
+func _on_troop_selected() -> void:
+	troop_preview = TROOP.instantiate()
+	add_child(troop_preview)
+	troop_preview.stats = GameManager.troop_selection.troop_stack.stats
+	placing = true

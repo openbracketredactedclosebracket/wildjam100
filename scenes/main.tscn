@@ -3,8 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://c0mwxjtnbvdsh" path="res://scenes/entities/boss/boss.tscn" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://jfxsvwfoekc1" path="res://scenes/main.gd" id="1_tbgi4"]
 [ext_resource type="Script" uid="uid://5dt57oe82isb" path="res://scenes/placement_manager.gd" id="2_0wfyh"]
-[ext_resource type="Script" uid="uid://28rrlqx7r60e" path="res://scenes/attack_button.gd" id="3_jyhfs"]
-[ext_resource type="Script" uid="uid://byn44dkx85xnk" path="res://scenes/boss_health.gd" id="3_tbgi4"]
+[ext_resource type="Script" uid="uid://28rrlqx7r60e" path="res://scenes/ui/attack_button.gd" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://byn44dkx85xnk" path="res://scenes/ui/boss_health.gd" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://ce54hdn21uj5x" path="res://scenes/ui/troop_selection.tscn" id="5_o6xl0"]
+[ext_resource type="Script" uid="uid://bjm2tw2a4s6a3" path="res://scenes/entities/troops/troop_stack.gd" id="6_85g3d"]
+[ext_resource type="Script" uid="uid://4eroq5m7s625" path="res://scenes/ui/reload_button.gd" id="6_tefeu"]
+[ext_resource type="Resource" uid="uid://dps5fcwrgi28y" path="res://data/troop_stats/warrior.tres" id="7_choun"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -39,11 +43,11 @@ fill_to = Vector2(0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
 bg_color = Color(0.53602105, 0.27807853, 0.005987369, 1)
 
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_o5qli"]
-grow_begin = 0.0
-grow_end = 0.0
-thickness = 3
-vertical = true
+[sub_resource type="Resource" id="Resource_gwco1"]
+script = ExtResource("6_85g3d")
+stats = ExtResource("7_choun")
+quantity = 5
+metadata/_custom_type_script = "uid://bjm2tw2a4s6a3"
 
 [node name="Main" type="Node3D" unique_id=2112586577]
 script = ExtResource("1_tbgi4")
@@ -170,8 +174,8 @@ texture_progress = SubResource("GradientTexture2D_0wfyh")
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -272.0
-offset_right = 275.0
+offset_top = -313.0
+offset_right = 306.0
 grow_vertical = 0
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 30
@@ -201,50 +205,15 @@ layout_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 36
-text = "selected"
+text = "TROOPS"
 horizontal_alignment = 1
 
-[node name="TroopSelection" type="HBoxContainer" parent="UI/SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=704235816]
+[node name="TroopSelection" parent="UI/SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=519384811 instance=ExtResource("5_o6xl0")]
 layout_mode = 2
-theme_override_constants/separation = 8
 
-[node name="Label2" type="Label" parent="UI/SelectedTroops/Panel/MarginContainer/VBoxContainer/TroopSelection" unique_id=1941159096]
+[node name="TroopSelection2" parent="UI/SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=1595940209 instance=ExtResource("5_o6xl0")]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "archer"
-
-[node name="VSeparator" type="VSeparator" parent="UI/SelectedTroops/Panel/MarginContainer/VBoxContainer/TroopSelection" unique_id=673333269]
-layout_mode = 2
-size_flags_horizontal = 10
-theme_override_styles/separator = SubResource("StyleBoxLine_o5qli")
-
-[node name="Label" type="Label" parent="UI/SelectedTroops/Panel/MarginContainer/VBoxContainer/TroopSelection" unique_id=361450700]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "2"
-
-[node name="TroopSelection2" type="HBoxContainer" parent="UI/SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=1222310158]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Label2" type="Label" parent="UI/SelectedTroops/Panel/MarginContainer/VBoxContainer/TroopSelection2" unique_id=1397827803]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "swords"
-
-[node name="VSeparator" type="VSeparator" parent="UI/SelectedTroops/Panel/MarginContainer/VBoxContainer/TroopSelection2" unique_id=1122365002]
-layout_mode = 2
-size_flags_horizontal = 10
-theme_override_styles/separator = SubResource("StyleBoxLine_o5qli")
-
-[node name="Label" type="Label" parent="UI/SelectedTroops/Panel/MarginContainer/VBoxContainer/TroopSelection2" unique_id=322776463]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "2"
+troop_stack = SubResource("Resource_gwco1")
 
 [node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=2137571427]
 anchors_preset = 3
@@ -267,4 +236,23 @@ theme_override_font_sizes/font_size = 32
 text = "Attack!"
 script = ExtResource("3_jyhfs")
 
+[node name="MarginContainer2" type="MarginContainer" parent="UI" unique_id=927286706]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -301.0
+offset_bottom = 113.0
+grow_horizontal = 0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="ReloadButton" type="Button" parent="UI/MarginContainer2" unique_id=878852389]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "reload scene :p"
+script = ExtResource("6_tefeu")
+
 [connection signal="pressed" from="UI/MarginContainer/AttackButton" to="UI/MarginContainer/AttackButton" method="_on_pressed"]
+[connection signal="pressed" from="UI/MarginContainer2/ReloadButton" to="UI/MarginContainer2/ReloadButton" method="_on_pressed"]
