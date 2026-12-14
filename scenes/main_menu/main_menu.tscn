@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://do6litucoeun6"]
+
+[ext_resource type="Script" uid="uid://cr48ka4egtbek" path="res://scenes/main_menu/main_menu.gd" id="1_fsom3"]
+
+[sub_resource type="Gradient" id="Gradient_1b6gl"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.23397446, 0.04942148, 0.019843321, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ltak4"]
+gradient = SubResource("Gradient_1b6gl")
+
+[node name="MainMenu" type="Control" unique_id=1268008300]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fsom3")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1882720432]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_ltak4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=144927558]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -227.0
+offset_top = -44.0
+offset_right = 227.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1490007535]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Revolutionnnn"
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1667397702]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Play"
+
+[node name="OptionsButton" type="Button" parent="VBoxContainer" unique_id=684594016]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Options"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=254025717]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

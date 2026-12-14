@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2mrwkw1yqigw"
-path.s3tc="res://.godot/imported/troop_basic.png-9734ba130ab9baab2ee43603f866d5e4.s3tc.ctex"
+uid="uid://dd4wn2qsmh33b"
+path.s3tc="res://.godot/imported/sword.png-0795e672da260389e06ed26faa9351bc.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/Sprites/troop_basic.png"
-dest_files=["res://.godot/imported/troop_basic.png-9734ba130ab9baab2ee43603f866d5e4.s3tc.ctex"]
+source_file="res://assets/sprites/sword.png"
+dest_files=["res://.godot/imported/sword.png-0795e672da260389e06ed26faa9351bc.s3tc.ctex"]
 
 [params]
 

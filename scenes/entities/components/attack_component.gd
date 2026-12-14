@@ -1,13 +1,14 @@
 class_name AttackComponent
 extends Node
 
-const ARROW = preload("uid://cg8whvo7j0l8r")
 
 @export var movement_component: MovementComponent
 @export var troop: Troop
 
 var attacks: Array[AttackData]
 var current_attack: AttackData
+
+var current_weapon: Node3D
 
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
 
@@ -38,10 +39,42 @@ func _on_attack_cooldown_timer_timeout() -> void:
 
 
 func attack() -> void:
-	var arrow: Node3D = ARROW.instantiate()
-	get_tree().current_scene.add_child(arrow)
-	arrow.global_position = troop.global_position
+	match current_attack.attack_type:
+		AttackData.AttackType.RANGED: ranged_attack()
+		AttackData.AttackType.MELEE: melee_attack()
+
+
+func melee_attack() -> void:
+	# This is really bad... pls fix
+	var sword: Node3D = _create_weapon()
+	sword.velocity = troop.global_position.direction_to(troop.target_enemy.position) * 20
+	await get_tree().create_timer(.1, false).timeout
+	sword.velocity = -troop.global_position.direction_to(troop.target_enemy.position) * 20
+	await get_tree().create_timer(.1, false).timeout
+	if is_instance_valid(sword):
+		sword.queue_free()
+	
+
+
+func ranged_attack() -> void:
+	var arrow: Node3D = _create_weapon()
 	arrow.velocity = troop.global_position.direction_to(troop.target_enemy.position) * 10
+	
+	
+	# Just in case it's not freed after some time...
+	await get_tree().create_timer(5).timeout
+	if is_instance_valid(arrow):
+		arrow.queue_free()
+
+
+func _create_weapon() -> Node3D:
+	var weapon: Node3D = current_attack.weapon_scene.instantiate()
+	get_tree().current_scene.add_child(weapon)
+	
+	weapon.set_damage(current_attack.attack_damage)
+	weapon.global_position = troop.global_position + current_attack.weapon_offset
+	weapon.look_at(troop.target_enemy.position)
+	return weapon
 
 
 func _on_boss_died() -> void:

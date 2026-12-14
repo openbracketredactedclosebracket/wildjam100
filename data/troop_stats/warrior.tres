@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TroopStats" format=3 uid="uid://dps5fcwrgi28y"]
+
+[ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/attack_data/attack_data.gd" id="1_hlsa4"]
+[ext_resource type="Resource" uid="uid://dvuib3st7763m" path="res://data/attack_data/sword_attack.tres" id="2_k4lku"]
+[ext_resource type="Script" uid="uid://y7ihi7q5l8w6" path="res://data/troop_stats/troop_stats.gd" id="3_05f55"]
+[ext_resource type="Texture2D" uid="uid://d2mrwkw1yqigw" path="res://assets/sprites/troop_basic.png" id="4_7bj51"]
+
+[resource]
+script = ExtResource("3_05f55")
+troop_name = "Warrior"
+troop_texture = ExtResource("4_7bj51")
+max_health = 100
+movement_speed = 15.0
+attacks = Array[ExtResource("1_hlsa4")]([ExtResource("2_k4lku")])
+metadata/_custom_type_script = "uid://y7ihi7q5l8w6"

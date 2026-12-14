@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cg8whvo7j0l8r"]
+
+[ext_resource type="Script" uid="uid://ba35tnasoa147" path="res://scenes/entities/troops/weapons/arrow.gd" id="1_p0jvj"]
+[ext_resource type="Script" uid="uid://daul2jvnmaer7" path="res://scenes/entities/components/hitbox_component.gd" id="2_0xvju"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kasp2"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_kasp2"]
+
+[node name="Arrow" type="Node3D" unique_id=452626874 node_paths=PackedStringArray("hitbox_component")]
+script = ExtResource("1_p0jvj")
+hitbox_component = NodePath("HitboxComponent")
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=1107531090]
+collision_layer = 8
+collision_mask = 16
+script = ExtResource("2_0xvju")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=1679577381]
+shape = SubResource("BoxShape3D_kasp2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=547867130]
+mesh = SubResource("SphereMesh_kasp2")
+
+[connection signal="area_entered" from="HitboxComponent" to="." method="_on_hitbox_component_area_entered"]

@@ -18,16 +18,15 @@ var target_enemy: Node3D:
 var active: bool = false
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var troop_sprite: Sprite3D = $TroopSprite
 
 
 func _ready() -> void:
 	entity_name = stats.troop_name
-	
 	attack_component.attacks = stats.attacks
-	
 	movement_component.speed = stats.movement_speed
-	
 	health_component.max_health = stats.max_health
+	troop_sprite.texture = stats.troop_texture
 	
 	await get_tree().physics_frame
 	target_enemy = GameManager.target_enemy

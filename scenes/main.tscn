@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c5guxclukn7v6"]
 
 [ext_resource type="PackedScene" uid="uid://c0mwxjtnbvdsh" path="res://scenes/entities/boss/boss.tscn" id="1_sugp2"]
+[ext_resource type="Script" uid="uid://jfxsvwfoekc1" path="res://scenes/main.gd" id="1_tbgi4"]
 [ext_resource type="Script" uid="uid://5dt57oe82isb" path="res://scenes/placement_manager.gd" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://28rrlqx7r60e" path="res://scenes/attack_button.gd" id="3_jyhfs"]
 [ext_resource type="Script" uid="uid://byn44dkx85xnk" path="res://scenes/boss_health.gd" id="3_tbgi4"]
@@ -45,6 +46,7 @@ thickness = 3
 vertical = true
 
 [node name="Main" type="Node3D" unique_id=2112586577]
+script = ExtResource("1_tbgi4")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1945293081]
 

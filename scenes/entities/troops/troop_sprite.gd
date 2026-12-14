@@ -12,7 +12,7 @@ extends Sprite3D
 func _process(_delta: float) -> void:
 	# Get camera coordinates
 	var cam: Camera3D = get_viewport().get_camera_3d()
-	var look_pos: Vector3 = cam.global_position
+	var look_pos: Vector3 = cam.global_position - cam.global_transform.basis.z
 	
 	# If billboard should be upright, look at camera, but at the height of the object itself
 	if y_billboard:
