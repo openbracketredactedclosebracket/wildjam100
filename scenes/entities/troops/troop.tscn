@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://pthxkadssr35" path="res://scenes/entities/troops/troop.gd" id="1_b2mu0"]
 [ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/troop_stats/archer.tres" id="2_ltak4"]
+[ext_resource type="Shader" uid="uid://cn8e7v4p8vusq" path="res://scenes/shaders/outline.gdshader" id="3_4ms8c"]
 [ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/entities/components/movement_component.gd" id="3_atx15"]
 [ext_resource type="Texture2D" uid="uid://d2mrwkw1yqigw" path="res://assets/sprites/troop_basic.png" id="3_ltak4"]
 [ext_resource type="Script" uid="uid://pga1ructm8rn" path="res://scenes/entities/troops/troop_sprite.gd" id="4_4ms8c"]
@@ -11,6 +12,20 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
 size = Vector3(2, 3, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_neqwk"]
+render_priority = 0
+shader = ExtResource("3_4ms8c")
+shader_parameter/sprite_texture = ExtResource("3_ltak4")
+shader_parameter/enable_billboard = false
+shader_parameter/enable_outline = true
+shader_parameter/line_color = Color(1, 1, 1, 1)
+shader_parameter/glowSize = 15.0
+shader_parameter/glowDensity = 3
+shader_parameter/glowRadialCoverage = 4
+shader_parameter/glowAngle = 1.57
+shader_parameter/glowSharpness = 1.0
+shader_parameter/alphaThreshold = 0.2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nxxdp"]
 size = Vector3(2, 3, 2)
@@ -136,6 +151,7 @@ shape = SubResource("BoxShape3D_ltak4")
 
 [node name="TroopSprite" type="Sprite3D" parent="." unique_id=677396161 node_paths=PackedStringArray("troop")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 2.0377162, 0)
+material_override = SubResource("ShaderMaterial_neqwk")
 shaded = true
 alpha_cut = 2
 texture = ExtResource("3_ltak4")
@@ -174,5 +190,6 @@ libraries/ = SubResource("AnimationLibrary_4ms8c")
 autoplay = &"idle"
 speed_scale = 2.0
 
+[connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="Components/AttackComponent/AttackCooldownTimer" to="Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]
 [connection signal="area_entered" from="Components/HurtboxComponent" to="Components/HurtboxComponent" method="_on_area_entered"]
