@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://iffxuxl2ssxn"
-path="res://.godot/imported/flag_head_1.png-62dfd8f3116b7ee5e74b6ff74bc34d17.ctex"
+uid="uid://db1s1mh1cdyh0"
+path="res://.godot/imported/flag_troop_head_1.png-002f1d8b66ba1f844fa56612e05db28b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/flag_head_1.png"
-dest_files=["res://.godot/imported/flag_head_1.png-62dfd8f3116b7ee5e74b6ff74bc34d17.ctex"]
+source_file="res://assets/sprites/flag_troop_head_1.png"
+dest_files=["res://.godot/imported/flag_troop_head_1.png-002f1d8b66ba1f844fa56612e05db28b.ctex"]
 
 [params]
 
