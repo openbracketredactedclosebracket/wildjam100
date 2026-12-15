@@ -2,7 +2,6 @@ class_name Boss
 extends CSGBox3D
 
 @export var health_component: HealthComponent
-var entity_name: String
 @export var stats: BossStats
 
 
