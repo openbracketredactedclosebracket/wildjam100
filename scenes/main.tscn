@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bjm2tw2a4s6a3" path="res://scenes/entities/troops/troop_stack.gd" id="6_85g3d"]
 [ext_resource type="Script" uid="uid://4eroq5m7s625" path="res://scenes/ui/reload_button.gd" id="6_tefeu"]
 [ext_resource type="Resource" uid="uid://dps5fcwrgi28y" path="res://data/troop_stats/warrior.tres" id="7_choun"]
+[ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/troop_stats/archer.tres" id="7_ya4ey"]
 [ext_resource type="Script" uid="uid://44wna71gq3hs" path="res://scenes/ui/stats_container.gd" id="10_choun"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
@@ -44,10 +45,16 @@ fill_to = Vector2(0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
 bg_color = Color(0.53602105, 0.27807853, 0.005987369, 1)
 
+[sub_resource type="Resource" id="Resource_88q5l"]
+script = ExtResource("6_85g3d")
+stats = ExtResource("7_ya4ey")
+quantity = 4
+metadata/_custom_type_script = "uid://bjm2tw2a4s6a3"
+
 [sub_resource type="Resource" id="Resource_gwco1"]
 script = ExtResource("6_85g3d")
 stats = ExtResource("7_choun")
-quantity = 5
+quantity = 2
 metadata/_custom_type_script = "uid://bjm2tw2a4s6a3"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choun"]
@@ -235,6 +242,7 @@ horizontal_alignment = 1
 
 [node name="TroopSelection" parent="UI/SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=519384811 instance=ExtResource("5_o6xl0")]
 layout_mode = 2
+troop_stack = SubResource("Resource_88q5l")
 
 [node name="TroopSelection2" parent="UI/SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=1595940209 instance=ExtResource("5_o6xl0")]
 layout_mode = 2
@@ -284,8 +292,8 @@ script = ExtResource("6_tefeu")
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -364.0
-offset_bottom = 265.0
+offset_left = -487.0
+offset_bottom = 297.0
 grow_horizontal = 0
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20

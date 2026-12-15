@@ -18,7 +18,6 @@ var tween_time: float = 0.5
 func _ready() -> void:
 	EventBus.stats_show_requested.connect(show_stats)
 	EventBus.stats_hide_requested.connect(hide_stats)
-	set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	base_position = position
 	position -= Vector2(0, size.y)
 

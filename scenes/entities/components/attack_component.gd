@@ -53,10 +53,10 @@ func attack() -> void:
 func melee_attack() -> void:
 	# This is really bad... pls fix
 	var sword: Node3D = _create_weapon()
-	sword.velocity = troop.global_position.direction_to(troop.target_enemy.position) * 20
-	await get_tree().create_timer(.1, false).timeout
-	sword.velocity = -troop.global_position.direction_to(troop.target_enemy.position) * 20
-	await get_tree().create_timer(.1, false).timeout
+	sword.velocity = troop.global_position.direction_to(troop.target_enemy.position) * 10
+	await get_tree().create_timer(.2, false).timeout
+	sword.velocity = -troop.global_position.direction_to(troop.target_enemy.position) * 10
+	await get_tree().create_timer(.2, false).timeout
 	if is_instance_valid(sword):
 		sword.queue_free()
 	

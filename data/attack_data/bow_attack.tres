@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_qtdmo")
 attack_name = "Bow Attack"
-attack_range = 10.0
+attack_range = 12.0
 attack_type = 1
 weapon_scene = ExtResource("2_iywd1")
 weapon_offset = Vector3(0, 2, 0)

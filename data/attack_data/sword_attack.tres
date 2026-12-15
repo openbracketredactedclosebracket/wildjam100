@@ -6,9 +6,8 @@
 [resource]
 script = ExtResource("1_88q5l")
 attack_name = "Sword Attack"
-attack_range = 6.0
 attack_damage = 10
-attack_cooldown = 0.5
+attack_cooldown = 2.0
 weapon_scene = ExtResource("2_vdl8g")
 weapon_offset = Vector3(0, 3, -1)
 metadata/_custom_type_script = "uid://cx1f20ot5y8kj"

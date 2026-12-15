@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/attack_data/attack_data.gd" id="1_msswg"]
 [ext_resource type="Resource" uid="uid://cosjpsv1x0l68" path="res://data/attack_data/bow_attack.tres" id="2_1hy2m"]
 [ext_resource type="Script" uid="uid://y7ihi7q5l8w6" path="res://data/troop_stats/troop_stats.gd" id="3_xo7tl"]
-[ext_resource type="Texture2D" uid="uid://d2mrwkw1yqigw" path="res://assets/sprites/troop_basic.png" id="4_n2njf"]
+[ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/crossbow_troop.png" id="4_msswg"]
 
 [resource]
 script = ExtResource("3_xo7tl")
-troop_name = "Archer"
+troop_name = "Crossbow Troop"
 troop_class = 1
-troop_texture = ExtResource("4_n2njf")
+troop_texture = ExtResource("4_msswg")
 attacks = Array[ExtResource("1_msswg")]([ExtResource("2_1hy2m")])
 metadata/_custom_type_script = "uid://y7ihi7q5l8w6"
