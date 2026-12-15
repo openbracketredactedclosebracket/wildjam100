@@ -45,3 +45,10 @@ func _physics_process(_delta: float) -> void:
 
 func _on_enemy_changed() -> void:
 	movement_component.target_position = target_enemy.global_position
+
+
+func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, 
+		_normal: Vector3, _shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			print("Hi")
