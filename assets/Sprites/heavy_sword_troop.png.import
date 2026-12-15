@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mb24brm0abw5"
-path="res://.godot/imported/heavy_sword_troop.png-87024912d917fa8dff22475815bec9ac.ctex"
+path="res://.godot/imported/heavy_sword_troop.png-01e0332829439102a96a3b6fcb933b6a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/heavy_sword_troop.png"
-dest_files=["res://.godot/imported/heavy_sword_troop.png-87024912d917fa8dff22475815bec9ac.ctex"]
+source_file="res://assets/sprites/heavy_sword_troop.png"
+dest_files=["res://.godot/imported/heavy_sword_troop.png-01e0332829439102a96a3b6fcb933b6a.ctex"]
 
 [params]
 

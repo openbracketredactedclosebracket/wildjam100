@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsl2534ohcjxp"
-path="res://.godot/imported/crossbow_weapon_loaded.png-64403d302aae51fa50f0fa8ee4634f49.ctex"
+path="res://.godot/imported/crossbow_weapon_loaded.png-b748641994d0b258ed1c478090b0af5e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/crossbow_weapon_loaded.png"
-dest_files=["res://.godot/imported/crossbow_weapon_loaded.png-64403d302aae51fa50f0fa8ee4634f49.ctex"]
+source_file="res://assets/sprites/crossbow_weapon_loaded.png"
+dest_files=["res://.godot/imported/crossbow_weapon_loaded.png-b748641994d0b258ed1c478090b0af5e.ctex"]
 
 [params]
 

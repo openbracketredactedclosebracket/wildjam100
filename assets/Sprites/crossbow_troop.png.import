@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsi41f1srypu5"
-path="res://.godot/imported/crossbow_troop.png-36e6f02b3dc77640a055fcf3d3a9bc55.ctex"
+path="res://.godot/imported/crossbow_troop.png-b9d731201fc352909946f7915c80e313.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/crossbow_troop.png"
-dest_files=["res://.godot/imported/crossbow_troop.png-36e6f02b3dc77640a055fcf3d3a9bc55.ctex"]
+source_file="res://assets/sprites/crossbow_troop.png"
+dest_files=["res://.godot/imported/crossbow_troop.png-b9d731201fc352909946f7915c80e313.ctex"]
 
 [params]
 

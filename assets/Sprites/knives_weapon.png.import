@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddwf713qresw4"
-path="res://.godot/imported/knives_weapon.png-fcc5d3f021d7763321c043b4a83ecd13.ctex"
+path="res://.godot/imported/knives_weapon.png-3e22f739c8f2b496cd43be983b90bceb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/knives_weapon.png"
-dest_files=["res://.godot/imported/knives_weapon.png-fcc5d3f021d7763321c043b4a83ecd13.ctex"]
+source_file="res://assets/sprites/knives_weapon.png"
+dest_files=["res://.godot/imported/knives_weapon.png-3e22f739c8f2b496cd43be983b90bceb.ctex"]
 
 [params]
 

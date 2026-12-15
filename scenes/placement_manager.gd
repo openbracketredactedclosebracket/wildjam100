@@ -33,6 +33,8 @@ func _physics_process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			if not is_instance_valid(troop_preview):
+				return
 			troop_preview.queue_free()
 			placing = false
 			
