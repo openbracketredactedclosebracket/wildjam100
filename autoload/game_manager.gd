@@ -1,4 +1,4 @@
 extends Node
 
-var target_enemy: Node3D
+var target_enemy: Boss
 var troop_selection: TroopSelection

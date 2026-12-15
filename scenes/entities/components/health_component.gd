@@ -4,7 +4,7 @@ extends Node
 signal health_changed(new_health: int)
 signal died
 
-var max_health: int = 100
+@export var max_health: int = 100
 var current_health: int
 
 
