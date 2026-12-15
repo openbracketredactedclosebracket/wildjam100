@@ -9,6 +9,9 @@
 [ext_resource type="Script" uid="uid://bjm2tw2a4s6a3" path="res://scenes/entities/troops/troop_stack.gd" id="6_85g3d"]
 [ext_resource type="Script" uid="uid://4eroq5m7s625" path="res://scenes/ui/reload_button.gd" id="6_tefeu"]
 [ext_resource type="Resource" uid="uid://dps5fcwrgi28y" path="res://data/troop_stats/warrior.tres" id="7_choun"]
+[ext_resource type="Shader" uid="uid://2asnhee3kjws" path="res://assets/shaders/smoke_shader.tres" id="10_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://b8juewm53y3mm" path="res://assets/shaders/T_Noise_001R.png" id="11_trceg"]
+[ext_resource type="ArrayMesh" uid="uid://b5cbbkq3xbsbv" path="res://assets/meshes/static_cloud.obj" id="12_a8y0u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -48,6 +51,51 @@ script = ExtResource("6_85g3d")
 stats = ExtResource("7_choun")
 quantity = 5
 metadata/_custom_type_script = "uid://bjm2tw2a4s6a3"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5gv7o"]
+render_priority = 0
+shader = ExtResource("10_eb6dy")
+shader_parameter/Texture_Scale = Vector2(0.6, 0.6)
+shader_parameter/Dissolver_Tex = ExtResource("11_trceg")
+
+[sub_resource type="Curve" id="Curve_jkv2x"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.96610165), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_memsp"]
+texture_mode = 1
+curve = SubResource("Curve_jkv2x")
+
+[sub_resource type="Gradient" id="Gradient_eb6dy"]
+offsets = PackedFloat32Array(0.14841849, 0.8783455, 0.95620435)
+colors = PackedColorArray(0.1640625, 0.07048682, 0.07171081, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5n54s"]
+gradient = SubResource("Gradient_eb6dy")
+
+[sub_resource type="Curve" id="Curve_jbj1t"]
+_data = [Vector2(0.020594966, 0.29378527), 0.0, 0.0, 0, 0, Vector2(0.9816933, 0.72316384), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5nfu2"]
+curve = SubResource("Curve_jbj1t")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_muem4"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.5
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(-0.3, 1, 0)
+spread = 0.0
+initial_velocity_min = 3.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+scale_max = 1.1999999
+scale_curve = SubResource("CurveTexture_5nfu2")
+color = Color(0.47265625, 0.0678454, 0.10629115, 1)
+color_ramp = SubResource("GradientTexture1D_5n54s")
+alpha_curve = SubResource("CurveTexture_memsp")
 
 [node name="Main" type="Node3D" unique_id=2112586577]
 script = ExtResource("1_tbgi4")
@@ -270,6 +318,13 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "reload scene :p"
 script = ExtResource("6_tefeu")
+
+[node name="SmokeEffect" type="GPUParticles3D" parent="." unique_id=1497604167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29290104, 5.2487745, 0)
+material_override = SubResource("ShaderMaterial_5gv7o")
+amount = 14
+process_material = SubResource("ParticleProcessMaterial_muem4")
+draw_pass_1 = ExtResource("12_a8y0u")
 
 [connection signal="pressed" from="UI/MarginContainer/AttackButton" to="UI/MarginContainer/AttackButton" method="_on_pressed"]
 [connection signal="pressed" from="UI/MarginContainer2/ReloadButton" to="UI/MarginContainer2/ReloadButton" method="_on_pressed"]
