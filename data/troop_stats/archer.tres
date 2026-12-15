@@ -8,6 +8,7 @@
 [resource]
 script = ExtResource("3_xo7tl")
 troop_name = "Archer"
+troop_class = 1
 troop_texture = ExtResource("4_n2njf")
 attacks = Array[ExtResource("1_msswg")]([ExtResource("2_1hy2m")])
 metadata/_custom_type_script = "uid://y7ihi7q5l8w6"

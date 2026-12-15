@@ -8,3 +8,6 @@ signal boss_died
 
 signal troop_selected
 signal troop_placed
+
+signal stats_hide_requested
+signal stats_show_requested

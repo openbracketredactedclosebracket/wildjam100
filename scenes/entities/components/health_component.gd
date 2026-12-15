@@ -9,6 +9,8 @@ var current_health: int
 
 
 func _ready() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 	current_health = max_health
 
 

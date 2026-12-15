@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bjm2tw2a4s6a3" path="res://scenes/entities/troops/troop_stack.gd" id="6_85g3d"]
 [ext_resource type="Script" uid="uid://4eroq5m7s625" path="res://scenes/ui/reload_button.gd" id="6_tefeu"]
 [ext_resource type="Resource" uid="uid://dps5fcwrgi28y" path="res://data/troop_stats/warrior.tres" id="7_choun"]
+[ext_resource type="Script" uid="uid://44wna71gq3hs" path="res://scenes/ui/stats_container.gd" id="10_choun"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -48,6 +49,13 @@ script = ExtResource("6_85g3d")
 stats = ExtResource("7_choun")
 quantity = 5
 metadata/_custom_type_script = "uid://bjm2tw2a4s6a3"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choun"]
+bg_color = Color(0.74, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="Main" type="Node3D" unique_id=2112586577]
 script = ExtResource("1_tbgi4")
@@ -254,12 +262,13 @@ text = "Attack!"
 script = ExtResource("3_jyhfs")
 
 [node name="MarginContainer2" type="MarginContainer" parent="UI" unique_id=927286706]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -301.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.5
+offset_right = 150.5
 offset_bottom = 113.0
-grow_horizontal = 0
+grow_horizontal = 2
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
@@ -271,5 +280,169 @@ theme_override_font_sizes/font_size = 32
 text = "reload scene :p"
 script = ExtResource("6_tefeu")
 
+[node name="StatsContainer" type="MarginContainer" parent="UI" unique_id=130495408]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -364.0
+offset_bottom = 265.0
+grow_horizontal = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("10_choun")
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/StatsContainer" unique_id=791584314]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/StatsContainer/PanelContainer" unique_id=1923813437]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/StatsContainer/PanelContainer/MarginContainer" unique_id=515567776]
+layout_mode = 2
+
+[node name="TroopNameLabel" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=370729625]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Troop"
+
+[node name="ClassContainer" type="HBoxContainer" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=875041616]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/ClassContainer" unique_id=425572327]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Class:"
+
+[node name="TroopClassLabel" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/ClassContainer" unique_id=1014404514]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 20
+text = "Melee"
+
+[node name="HPContainer" type="HBoxContainer" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1862832841]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/HPContainer" unique_id=980868606]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "HP: "
+
+[node name="TroopHealthBar" type="ProgressBar" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/HPContainer" unique_id=1396198962]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+value = 100.0
+show_percentage = false
+
+[node name="TroopHealthLabel" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/HPContainer/TroopHealthBar" unique_id=833490336]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.5
+offset_top = -11.5
+offset_right = 15.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "100/100"
+
+[node name="MvmtContainer" type="HBoxContainer" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=158455774]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/MvmtContainer" unique_id=1130024749]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Movement Speed:"
+
+[node name="TroopMovementLabel" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/MvmtContainer" unique_id=2134758714]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 20
+text = "10.0 m/s"
+
+[node name="RangeContainer" type="HBoxContainer" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=683274981]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/RangeContainer" unique_id=1159834448]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Range:"
+
+[node name="TroopRangeLabel" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/RangeContainer" unique_id=118903802]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 20
+text = "10"
+
+[node name="DamageContainer" type="HBoxContainer" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=861451635]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/DamageContainer" unique_id=1443008613]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Damage:"
+
+[node name="TroopAttackLabel" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/DamageContainer" unique_id=617121250]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 20
+text = "10"
+
+[node name="ReloadContainer" type="HBoxContainer" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=641193490]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/ReloadContainer" unique_id=5586522]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Attack Cooldown:"
+
+[node name="TroopCooldownLabel" type="Label" parent="UI/StatsContainer/PanelContainer/MarginContainer/VBoxContainer/ReloadContainer" unique_id=742880862]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 20
+text = "1.0 sec"
+
+[node name="Control" type="Control" parent="UI/StatsContainer/PanelContainer/MarginContainer" unique_id=1788337805]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="UI/StatsContainer/PanelContainer/MarginContainer/Control" unique_id=1215476883]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -34.0
+offset_bottom = 34.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_choun")
+text = "X"
+
 [connection signal="pressed" from="UI/MarginContainer/AttackButton" to="UI/MarginContainer/AttackButton" method="_on_pressed"]
 [connection signal="pressed" from="UI/MarginContainer2/ReloadButton" to="UI/MarginContainer2/ReloadButton" method="_on_pressed"]
+[connection signal="pressed" from="UI/StatsContainer/PanelContainer/MarginContainer/Control/CloseButton" to="UI/StatsContainer" method="_on_close_button_pressed"]

@@ -27,5 +27,3 @@ func _on_troop_placed() -> void:
 	troop_stack.quantity -= 1
 	troop_stack.quantity = clampi(troop_stack.quantity, 0, troop_stack.max_quantity)
 	quantity.text = str(troop_stack.quantity)
-	if troop_stack.quantity <= 0:
-		queue_free()

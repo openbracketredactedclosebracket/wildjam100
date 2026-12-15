@@ -1,7 +1,13 @@
 class_name TroopStats
 extends Resource
 
+enum TroopClass {
+	MELEE,
+	RANGED,
+}
+
 @export var troop_name: String = "Troop"
+@export var troop_class: TroopClass
 
 @export var troop_texture: Texture2D
 

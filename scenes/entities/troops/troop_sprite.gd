@@ -2,7 +2,7 @@
 # This class extends Sprite3D to automatically synchronize its texture
 # with a shader parameter named “sprite_texture”. This is essential for shaders
 # that perform effects based on the sprite’s content, like outlines.
-class_name Sprite3dOutlineShader
+class_name Sprite3DOutlineShader
 extends Sprite3D
 
 # Caches the last known material to detect when the entire material has been changed.
