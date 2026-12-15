@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://pthxkadssr35" path="res://scenes/entities/troops/troop.gd" id="1_b2mu0"]
 [ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/troop_stats/archer.tres" id="2_ltak4"]
 [ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/entities/components/movement_component.gd" id="3_atx15"]
-[ext_resource type="Texture2D" uid="uid://d2mrwkw1yqigw" path="res://assets/sprites/troop_basic.png" id="3_ltak4"]
+[ext_resource type="Texture2D" uid="uid://bqdw53jth3r6s" path="res://assets/sprites/troop_basic.png" id="3_ltak4"]
 [ext_resource type="Script" uid="uid://pga1ructm8rn" path="res://scenes/entities/troops/troop_sprite.gd" id="4_4ms8c"]
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/entities/components/health_component.gd" id="4_ltak4"]
 [ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/entities/components/attack_component.gd" id="5_4ms8c"]
