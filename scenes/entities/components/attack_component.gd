@@ -30,6 +30,8 @@ func set_current_attack() -> void:
 
 
 func _on_entered_attack_range() -> void:
+	if not GameManager.target_enemy or GameManager.target_enemy.get_current_health() <= 0:
+		return
 	attack_cooldown_timer.start()
 	attack()
 

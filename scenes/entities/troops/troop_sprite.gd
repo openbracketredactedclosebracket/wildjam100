@@ -80,6 +80,7 @@ func _update_shader_material() -> void:
 func _update_shader_texture() -> void:
 	# Safely get the material. The ‘as ShaderMaterial’ will result in `null`
 	# if the material is not a ShaderMaterial, preventing crashes.
+	material_override = material_override.duplicate()
 	var mat := material_override as ShaderMaterial
 
 	# Only proceed if we have a valid shader material AND a valid texture assigned.
