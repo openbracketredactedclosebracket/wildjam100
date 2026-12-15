@@ -155,12 +155,12 @@ script = ExtResource("3_tbgi4")
 layout_mode = 2
 
 [node name="BossName" type="Label" parent="UI/BossHealth/VBoxContainer" unique_id=322793459]
-modulate = Color(1, 0, 0, 1)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "small guy"
 
-[node name="BossHealth" type="TextureProgressBar" parent="UI/BossHealth/VBoxContainer" unique_id=133357154]
+[node name="BossHealthBar" type="TextureProgressBar" parent="UI/BossHealth/VBoxContainer" unique_id=133357154]
 custom_maximum_size = Vector2(-1, 30)
 layout_mode = 2
 size_flags_vertical = 3
@@ -169,6 +169,23 @@ value = 100.0
 nine_patch_stretch = true
 texture_under = SubResource("GradientTexture1D_o5qli")
 texture_progress = SubResource("GradientTexture2D_0wfyh")
+
+[node name="HealthNumber" type="Label" parent="UI/BossHealth/VBoxContainer/BossHealthBar" unique_id=1749694860]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -11.5
+offset_right = 31.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="SelectedTroops" type="MarginContainer" parent="UI" unique_id=142621350]
 anchors_preset = 2

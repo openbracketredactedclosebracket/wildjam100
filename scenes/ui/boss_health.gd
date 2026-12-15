@@ -5,15 +5,32 @@ var health_tween: Tween
 var tween_duration: float = 0.6
 
 @onready var boss_name: Label = $VBoxContainer/BossName
-@onready var boss_health: TextureProgressBar = $VBoxContainer/BossHealth
+@onready var boss_health_bar: TextureProgressBar = $VBoxContainer/BossHealthBar
+@onready var health_number: Label = $VBoxContainer/BossHealthBar/HealthNumber
 
 
 func _ready() -> void:
 	EventBus.boss_health_changed.connect(_on_boss_health_changed)
+	EventBus.boss_added.connect(_on_boss_added)
 
 
 func _on_boss_health_changed(new_health: int) -> void:
 	if health_tween:
 		health_tween.kill()
 	health_tween = create_tween().set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
-	health_tween.tween_property(boss_health, "value", new_health, tween_duration)
+	health_tween.tween_property(boss_health_bar, "value", new_health, tween_duration)
+	
+	health_number.text = "%d/%d" % [
+		GameManager.target_enemy.get_current_health(), 
+		GameManager.target_enemy.stats.max_health]
+
+
+func _on_boss_added() -> void:
+	print("Boss added: %s" % GameManager.target_enemy.entity_name)
+	boss_name.text = GameManager.target_enemy.entity_name
+	boss_health_bar.max_value = GameManager.target_enemy.stats.max_health
+	boss_health_bar.value = boss_health_bar.max_value
+	
+	health_number.text = "%d/%d" % [
+		GameManager.target_enemy.get_current_health(), 
+		GameManager.target_enemy.stats.max_health]

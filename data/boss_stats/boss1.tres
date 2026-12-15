@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BossStats" format=3 uid="uid://3l3ia00du01d"]
+
+[ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/attack_data/attack_data.gd" id="1_pt872"]
+[ext_resource type="Script" uid="uid://hgmc3qc8xpkv" path="res://data/boss_stats/boss_stats.gd" id="2_5l3yk"]
+[ext_resource type="Texture2D" uid="uid://duxxqcosgcgel" path="res://icon.svg" id="2_yr130"]
+
+[resource]
+script = ExtResource("2_5l3yk")
+boss_texture = ExtResource("2_yr130")
+max_health = 200
+metadata/_custom_type_script = "uid://hgmc3qc8xpkv"

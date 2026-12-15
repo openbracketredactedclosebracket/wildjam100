@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0mwxjtnbvdsh"]
 
 [ext_resource type="Script" uid="uid://d23adixvfgkve" path="res://scenes/entities/boss/boss.gd" id="1_lk3e5"]
+[ext_resource type="Resource" uid="uid://3l3ia00du01d" path="res://data/boss_stats/boss1.tres" id="2_d3nis"]
 [ext_resource type="Texture2D" uid="uid://duxxqcosgcgel" path="res://icon.svg" id="2_r44tc"]
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/entities/components/health_component.gd" id="3_d3nis"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/entities/components/hurtbox_component.gd" id="4_nx0lm"]
@@ -17,6 +18,7 @@ size = Vector3(4, 4, 4)
 material = SubResource("StandardMaterial3D_sugp2")
 script = ExtResource("1_lk3e5")
 health_component = NodePath("Components/HealthComponent")
+stats = ExtResource("2_d3nis")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=837436366]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -2.01)
@@ -38,6 +40,7 @@ texture = ExtResource("2_r44tc")
 
 [node name="HealthComponent" type="Node" parent="Components" unique_id=1883496711]
 script = ExtResource("3_d3nis")
+max_health = 200
 
 [node name="HurtboxComponent" type="Area3D" parent="Components" unique_id=1244687349 node_paths=PackedStringArray("health_component")]
 collision_layer = 16
