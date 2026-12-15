@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://ppp804ddksqm"]
+
+[ext_resource type="PackedScene" uid="uid://bhmo60p6hl23q" path="res://scenes/minigame/minigame_object.tscn" id="1_i7r74"]
+[ext_resource type="Script" uid="uid://cilu6fitnmu1x" path="res://scenes/minigame/minigame_main.gd" id="1_wx0eh"]
+[ext_resource type="Script" uid="uid://cgv27ve2xn17x" path="res://data/minigame_object_data/minigame_object.gd" id="2_wx0eh"]
+[ext_resource type="Texture2D" uid="uid://duxxqcosgcgel" path="res://icon.svg" id="3_wok3m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvwox"]
+size = Vector2(91, 744)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4vm41"]
+size = Vector2(1296, 67)
+
+[sub_resource type="Resource" id="Resource_wx0eh"]
+resource_local_to_scene = true
+script = ExtResource("2_wx0eh")
+object_name = "seed"
+image = ExtResource("3_wok3m")
+metadata/_custom_type_script = "uid://cgv27ve2xn17x"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3pbkp"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
+
+[sub_resource type="Resource" id="Resource_wok3m"]
+resource_local_to_scene = true
+script = ExtResource("2_wx0eh")
+object_name = "seedling"
+image = SubResource("CompressedTexture2D_3pbkp")
+progression = 1
+metadata/_custom_type_script = "uid://cgv27ve2xn17x"
+
+[sub_resource type="Resource" id="Resource_gcydy"]
+resource_local_to_scene = true
+script = ExtResource("2_wx0eh")
+object_name = "plant"
+image = ExtResource("3_wok3m")
+progression = 2
+metadata/_custom_type_script = "uid://cgv27ve2xn17x"
+
+[sub_resource type="Resource" id="Resource_aa6h1"]
+resource_local_to_scene = true
+script = ExtResource("2_wx0eh")
+object_name = "seed"
+image = ExtResource("3_wok3m")
+metadata/_custom_type_script = "uid://cgv27ve2xn17x"
+
+[sub_resource type="Resource" id="Resource_51fjn"]
+resource_local_to_scene = true
+script = ExtResource("2_wx0eh")
+object_name = "seedling"
+image = SubResource("CompressedTexture2D_3pbkp")
+progression = 1
+metadata/_custom_type_script = "uid://cgv27ve2xn17x"
+
+[sub_resource type="Resource" id="Resource_g51xo"]
+resource_local_to_scene = true
+script = ExtResource("2_wx0eh")
+object_name = "plant"
+image = ExtResource("3_wok3m")
+progression = 2
+metadata/_custom_type_script = "uid://cgv27ve2xn17x"
+
+[node name="MinigameMain" type="Node2D" unique_id=1355328871]
+script = ExtResource("1_wx0eh")
+
+[node name="ContainerTemp" type="Node2D" parent="." unique_id=622872430]
+
+[node name="Area2D" type="StaticBody2D" parent="ContainerTemp" unique_id=395250451]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContainerTemp/Area2D" unique_id=1883189922]
+position = Vector2(35.5, 362)
+shape = SubResource("RectangleShape2D_cvwox")
+
+[node name="Area2D2" type="StaticBody2D" parent="ContainerTemp" unique_id=773582905]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContainerTemp/Area2D2" unique_id=72402625]
+position = Vector2(1238, 367)
+shape = SubResource("RectangleShape2D_cvwox")
+
+[node name="Area2D3" type="StaticBody2D" parent="ContainerTemp" unique_id=568986893]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContainerTemp/Area2D3" unique_id=578400863]
+position = Vector2(638, 705.5)
+shape = SubResource("RectangleShape2D_4vm41")
+
+[node name="MinigameObject" parent="." unique_id=1722580786 instance=ExtResource("1_i7r74")]
+position = Vector2(611, 39)
+datas = Array[ExtResource("2_wx0eh")]([SubResource("Resource_wx0eh"), SubResource("Resource_wok3m"), SubResource("Resource_gcydy")])
+
+[node name="MinigameObject2" parent="." unique_id=2137259101 instance=ExtResource("1_i7r74")]
+position = Vector2(724, 23)
+datas = Array[ExtResource("2_wx0eh")]([SubResource("Resource_aa6h1"), SubResource("Resource_51fjn"), SubResource("Resource_g51xo")])

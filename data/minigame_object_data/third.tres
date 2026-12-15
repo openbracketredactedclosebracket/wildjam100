@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MinigameObjectData" format=3 uid="uid://bgc5kaik5mkch"]
+
+[ext_resource type="Script" uid="uid://cgv27ve2xn17x" path="res://data/minigame_object_data/minigame_object.gd" id="1_0cngw"]
+[ext_resource type="Texture2D" uid="uid://duxxqcosgcgel" path="res://icon.svg" id="1_ryoqa"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_0cngw")
+object_name = "plant"
+image = ExtResource("1_ryoqa")
+progression = 2
+metadata/_custom_type_script = "uid://cgv27ve2xn17x"

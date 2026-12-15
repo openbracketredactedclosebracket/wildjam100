@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dirvnhx6x6wvm"]
+
+[ext_resource type="Script" uid="uid://lhkko2m5xkqy" path="res://autoload/minigame_manager/minigame_manager.gd" id="1_t4yb2"]
+[ext_resource type="Script" uid="uid://cgv27ve2xn17x" path="res://data/minigame_object_data/minigame_object.gd" id="2_5326o"]
+[ext_resource type="Resource" uid="uid://dmushs6uofr6h" path="res://data/minigame_object_data/first.tres" id="3_a4s8f"]
+[ext_resource type="Resource" uid="uid://2ekmeu6vs7rd" path="res://data/minigame_object_data/second.tres" id="4_xigns"]
+[ext_resource type="Resource" uid="uid://bgc5kaik5mkch" path="res://data/minigame_object_data/third.tres" id="5_nqfsw"]
+
+[node name="MinigameManager" type="Node2D" unique_id=23930600]
+script = ExtResource("1_t4yb2")
+datas = Array[ExtResource("2_5326o")]([ExtResource("3_a4s8f"), ExtResource("4_xigns"), ExtResource("5_nqfsw")])
