@@ -1,14 +1,12 @@
 [gd_resource type="Resource" script_class="MinigameObjectData" format=3 uid="uid://2ekmeu6vs7rd"]
 
+[ext_resource type="Texture2D" uid="uid://bqdw53jth3r6s" path="res://assets/sprites/troop_basic.png" id="1_5pqrs"]
 [ext_resource type="Script" uid="uid://cgv27ve2xn17x" path="res://data/minigame_object_data/minigame_object.gd" id="1_p4sbf"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3pbkp"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_p4sbf")
 object_name = "seedling"
-image = SubResource("CompressedTexture2D_3pbkp")
+image = ExtResource("1_5pqrs")
 progression = 1
 metadata/_custom_type_script = "uid://cgv27ve2xn17x"
