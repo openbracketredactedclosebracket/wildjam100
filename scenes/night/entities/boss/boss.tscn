@@ -34,7 +34,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 shape = SubResource("BoxShape3D_xsdri")
 
 [node name="enemy_smokehorse" parent="." unique_id=1072960492 instance=ExtResource("8_rpu1o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.87172776, 0)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -1.744, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1317917442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
