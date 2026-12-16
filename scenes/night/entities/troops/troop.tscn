@@ -3,20 +3,21 @@
 [ext_resource type="Script" uid="uid://pthxkadssr35" path="res://scenes/night/entities/troops/troop.gd" id="1_ficlf"]
 [ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/night/troop_stats/archer.tres" id="2_gq62g"]
 [ext_resource type="Shader" uid="uid://cn8e7v4p8vusq" path="res://assets/shaders/outline.gdshader" id="3_bkt44"]
-[ext_resource type="Texture2D" uid="uid://bqdw53jth3r6s" path="res://assets/sprites/troop_basic.png" id="4_lff05"]
+[ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/crossbow_troop.png" id="4_gq62g"]
 [ext_resource type="Script" uid="uid://pga1ructm8rn" path="res://scenes/night/entities/troops/troop_sprite.gd" id="5_20idf"]
 [ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/night/entities/components/movement_component.gd" id="6_eftv5"]
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/night/entities/components/health_component.gd" id="7_usihm"]
 [ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="8_8veua"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="9_0cds6"]
+[ext_resource type="Texture2D" uid="uid://cdx7i43w8xv60" path="res://assets/sprites/crossbow_weapon_loaded.png" id="10_bkt44"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
 size = Vector3(2, 3, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ms8c"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gq62g"]
 render_priority = 0
 shader = ExtResource("3_bkt44")
-shader_parameter/sprite_texture = ExtResource("4_lff05")
+shader_parameter/sprite_texture = ExtResource("4_gq62g")
 shader_parameter/enable_billboard = false
 shader_parameter/enable_outline = true
 shader_parameter/line_color = Color(1, 1, 1, 1)
@@ -127,7 +128,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0.2, 0.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.20040734641021007, -0.19959265358978984]
+"values": [0.2617993877991494, -0.2617993877991494]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4ms8c"]
@@ -151,10 +152,10 @@ shape = SubResource("BoxShape3D_ltak4")
 
 [node name="TroopSprite" type="Sprite3D" parent="." unique_id=677396161 node_paths=PackedStringArray("troop")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 2.0377162, 0)
-material_override = SubResource("ShaderMaterial_4ms8c")
+material_override = SubResource("ShaderMaterial_gq62g")
 shaded = true
-alpha_cut = 2
-texture = ExtResource("4_lff05")
+alpha_cut = 1
+texture = ExtResource("4_gq62g")
 script = ExtResource("5_20idf")
 troop = NodePath("..")
 
@@ -189,6 +190,12 @@ shape = SubResource("BoxShape3D_nxxdp")
 libraries/ = SubResource("AnimationLibrary_4ms8c")
 autoplay = &"idle"
 speed_scale = 2.0
+
+[node name="Crossbow" type="Sprite3D" parent="." unique_id=1439347708]
+transform = Transform3D(-1.3113417e-08, -0.3, 0, 0.3, -1.3113417e-08, 0, 0, 0, 0.3, -1, 2, 0)
+sorting_offset = 55555556.0
+alpha_cut = 1
+texture = ExtResource("10_bkt44")
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="Components/AttackComponent/AttackCooldownTimer" to="Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]

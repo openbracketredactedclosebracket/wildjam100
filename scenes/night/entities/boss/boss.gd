@@ -1,5 +1,5 @@
 class_name Boss
-extends CSGBox3D
+extends CharacterBody3D
 
 @export var health_component: HealthComponent
 @export var stats: BossStats
@@ -16,11 +16,6 @@ func _ready() -> void:
 	# Fix later, this will do for now
 	await get_tree().physics_frame
 	EventBus.boss_added.emit()
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	rotate_y(delta * PI)	# i'm bored
 
 
 func _on_health_changed(new_health: int) -> void:

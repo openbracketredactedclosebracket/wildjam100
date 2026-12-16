@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_pt872"]
 [ext_resource type="Script" uid="uid://hgmc3qc8xpkv" path="res://data/night/boss_stats/boss_stats.gd" id="2_5l3yk"]
-[ext_resource type="Texture2D" uid="uid://duxxqcosgcgel" path="res://icon.svg" id="2_yr130"]
+[ext_resource type="PackedScene" uid="uid://cewnmg0aqbpuj" path="res://assets/meshes/enemy_smokehorse.tscn" id="2_25h8k"]
 
 [resource]
 script = ExtResource("2_5l3yk")
-boss_texture = ExtResource("2_yr130")
+boss_name = "Smoke Horse"
+boss_model = ExtResource("2_25h8k")
+boss_offset = Vector3(0, -0.87172776, 0)
 max_health = 200
 metadata/_custom_type_script = "uid://hgmc3qc8xpkv"

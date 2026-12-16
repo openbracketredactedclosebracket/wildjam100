@@ -13,7 +13,7 @@ var _last_material: ShaderMaterial
 @export var troop: Troop
 
 # Rotation in radians
-@export_range(-PI, PI) var sprite_rotation: float = 0.0
+@export_range(-180, 180, 1, "radians_as_degrees") var sprite_rotation: float = 0.0
 # Upright position (still rotateable)
 @export var y_billboard: bool = false
 
