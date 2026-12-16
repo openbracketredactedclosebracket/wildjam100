@@ -5,12 +5,60 @@
 [ext_resource type="Texture2D" uid="uid://duxxqcosgcgel" path="res://icon.svg" id="2_r44tc"]
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/entities/components/health_component.gd" id="3_d3nis"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/entities/components/hurtbox_component.gd" id="4_nx0lm"]
+[ext_resource type="Shader" uid="uid://2asnhee3kjws" path="res://assets/shaders/smoke_shader.tres" id="6_xsdri"]
+[ext_resource type="Texture2D" uid="uid://b8juewm53y3mm" path="res://assets/shaders/T_Noise_001R.png" id="7_byvkb"]
+[ext_resource type="ArrayMesh" uid="uid://b5cbbkq3xbsbv" path="res://assets/meshes/static_cloud.obj" id="8_cw0cs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sugp2"]
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xsdri"]
 size = Vector3(4, 4, 4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ymahg"]
+render_priority = 0
+shader = ExtResource("6_xsdri")
+shader_parameter/Texture_Scale = Vector2(0.6, 0.6)
+shader_parameter/Dissolver_Tex = ExtResource("7_byvkb")
+
+[sub_resource type="Curve" id="Curve_atad4"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.96610165), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_memsp"]
+texture_mode = 1
+curve = SubResource("Curve_atad4")
+
+[sub_resource type="Gradient" id="Gradient_qmdpp"]
+offsets = PackedFloat32Array(0.14841849, 0.8783455, 0.95620435)
+colors = PackedColorArray(0.1640625, 0.07048682, 0.07171081, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5n54s"]
+gradient = SubResource("Gradient_qmdpp")
+
+[sub_resource type="Curve" id="Curve_0w43j"]
+_data = [Vector2(0.020594966, 0.29378527), 0.0, 0.0, 0, 0, Vector2(0.9816933, 0.72316384), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5nfu2"]
+curve = SubResource("Curve_0w43j")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_icfxx"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.5
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(-0.3, 1, 0)
+spread = 0.0
+initial_velocity_min = 3.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+scale_max = 1.1999999
+scale_curve = SubResource("CurveTexture_5nfu2")
+color = Color(0.47265625, 0.0678454, 0.10629115, 1)
+color_ramp = SubResource("GradientTexture1D_5n54s")
+alpha_curve = SubResource("CurveTexture_memsp")
 
 [node name="Boss" type="CSGBox3D" unique_id=628308479 node_paths=PackedStringArray("health_component")]
 size = Vector3(4, 4, 4)
@@ -49,5 +97,12 @@ health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Components/HurtboxComponent" unique_id=2143332708]
 shape = SubResource("BoxShape3D_xsdri")
+
+[node name="SmokeEffect" type="GPUParticles3D" parent="." unique_id=1030050162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+material_override = SubResource("ShaderMaterial_ymahg")
+amount = 14
+process_material = SubResource("ParticleProcessMaterial_icfxx")
+draw_pass_1 = ExtResource("8_cw0cs")
 
 [connection signal="area_entered" from="Components/HurtboxComponent" to="Components/HurtboxComponent" method="_on_area_entered"]
