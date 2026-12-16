@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cewnmg0aqbpuj"]
+
+[ext_resource type="PackedScene" uid="uid://cu2o63jo802b7" path="res://assets/meshes/enemy_smokehorse.fbx" id="1_4pqgr"]
+[ext_resource type="Texture2D" uid="uid://cfftutnmcregi" path="res://assets/meshes/smoke_horse_tex.png" id="2_iyvve"]
+[ext_resource type="Shader" uid="uid://2asnhee3kjws" path="res://assets/shaders/smoke_shader.tres" id="3_cbf3l"]
+[ext_resource type="Texture2D" uid="uid://b8juewm53y3mm" path="res://assets/shaders/T_Noise_001R.png" id="4_jthqg"]
+[ext_resource type="ArrayMesh" uid="uid://b5cbbkq3xbsbv" path="res://assets/meshes/static_cloud.obj" id="5_lyltu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rfet7"]
+diffuse_mode = 3
+albedo_color = Color(0.75390625, 0.75390625, 0.75390625, 1)
+albedo_texture = ExtResource("2_iyvve")
+emission_enabled = true
+emission_energy_multiplier = 0.0
+emission_operator = 1
+emission_texture = ExtResource("4_jthqg")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_437lk"]
+render_priority = 0
+shader = ExtResource("3_cbf3l")
+shader_parameter/Texture_Scale = Vector2(0.6, 0.6)
+shader_parameter/Dissolver_Tex = ExtResource("4_jthqg")
+
+[sub_resource type="Curve" id="Curve_4xwru"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.96610165), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_memsp"]
+texture_mode = 1
+curve = SubResource("Curve_4xwru")
+
+[sub_resource type="Gradient" id="Gradient_2l1aq"]
+offsets = PackedFloat32Array(0.14841849, 0.8783455, 0.95620435)
+colors = PackedColorArray(0.1640625, 0.07048682, 0.07171081, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5n54s"]
+gradient = SubResource("Gradient_2l1aq")
+
+[sub_resource type="Curve" id="Curve_m0klg"]
+_data = [Vector2(0.020594966, 0.29378527), 0.0, 0.0, 0, 0, Vector2(0.9816933, 0.72316384), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5nfu2"]
+curve = SubResource("Curve_m0klg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xqr0r"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.5
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(-0.3, 1, 0)
+spread = 0.0
+initial_velocity_min = 3.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+scale_min = 1.1999999
+scale_max = 1.4
+scale_curve = SubResource("CurveTexture_5nfu2")
+color = Color(0.47265625, 0.0678454, 0.10629115, 1)
+color_ramp = SubResource("GradientTexture1D_5n54s")
+alpha_curve = SubResource("CurveTexture_memsp")
+
+[node name="enemy_smokehorse" unique_id=1072960492 instance=ExtResource("1_4pqgr")]
+
+[node name="Cube" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(846105271) index="0" unique_id=1465195352]
+material_override = SubResource("StandardMaterial3D_rfet7")
+
+[node name="SmokeEffect" type="GPUParticles3D" parent="." index="1" unique_id=66999715]
+transform = Transform3D(1, 0, 0, 0, 0.5285332, -0.8489126, 0, 0.8489126, 0.5285332, 0, 2.6199143, 0.481786)
+material_override = SubResource("ShaderMaterial_437lk")
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_xqr0r")
+draw_pass_1 = ExtResource("5_lyltu")
+
+[node name="SmokeEffect2" type="GPUParticles3D" parent="." index="2" unique_id=798659449]
+transform = Transform3D(1, 0, 0, 0, -0.28412798, -1.0139327, 0, 0.93810606, -0.30709395, 0, 3.949164, -0.861009)
+material_override = SubResource("ShaderMaterial_437lk")
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_xqr0r")
+draw_pass_1 = ExtResource("5_lyltu")
