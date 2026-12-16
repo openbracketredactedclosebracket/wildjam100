@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://ce54hdn21uj5x"]
 
-[ext_resource type="Script" uid="uid://dyd2aus1j5o84" path="res://scenes/ui/troop_selection.gd" id="1_hpaj6"]
-[ext_resource type="Script" uid="uid://bjm2tw2a4s6a3" path="res://scenes/entities/troops/troop_stack.gd" id="2_gwco1"]
-[ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/troop_stats/archer.tres" id="3_tflvg"]
+[ext_resource type="Script" uid="uid://dyd2aus1j5o84" path="res://scenes/night/ui/troop_selection.gd" id="1_y6qjh"]
+[ext_resource type="Script" uid="uid://bjm2tw2a4s6a3" path="res://scenes/night/entities/troops/troop_stack.gd" id="2_hbu1h"]
+[ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/night/troop_stats/archer.tres" id="3_ne26m"]
 
 [sub_resource type="Resource" id="Resource_hpaj6"]
-script = ExtResource("2_gwco1")
-stats = ExtResource("3_tflvg")
+script = ExtResource("2_hbu1h")
+stats = ExtResource("3_ne26m")
 quantity = 2
 metadata/_custom_type_script = "uid://bjm2tw2a4s6a3"
 
@@ -20,7 +20,7 @@ vertical = true
 custom_minimum_size = Vector2(0, 42)
 offset_right = 178.0
 offset_bottom = 42.0
-script = ExtResource("1_hpaj6")
+script = ExtResource("1_y6qjh")
 troop_name = NodePath("MarginContainer/TroopSelection/TroopName")
 quantity = NodePath("MarginContainer/TroopSelection/Quantity")
 troop_stack = SubResource("Resource_hpaj6")

@@ -1,6 +1,6 @@
 extends Node2D
 
-const OBJECT = preload("res://scenes/minigame/minigame_object.tscn")
+const OBJECT = preload("res://scenes/day/minigame_object.tscn")
 
 var to_be_dropped : MinigameObject
 var has_dropped : bool = false

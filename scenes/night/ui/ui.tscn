@@ -1,0 +1,406 @@
+[gd_scene format=3 uid="uid://ciiuixp0hkrsq"]
+
+[ext_resource type="Script" uid="uid://byn44dkx85xnk" path="res://scenes/night/ui/boss_health.gd" id="1_3mby6"]
+[ext_resource type="PackedScene" uid="uid://ce54hdn21uj5x" path="res://scenes/night/ui/troop_selection.tscn" id="2_pfa80"]
+[ext_resource type="Script" uid="uid://bjm2tw2a4s6a3" path="res://scenes/night/entities/troops/troop_stack.gd" id="3_s0hds"]
+[ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/night/troop_stats/archer.tres" id="4_ud2wd"]
+[ext_resource type="Resource" uid="uid://dps5fcwrgi28y" path="res://data/night/troop_stats/warrior.tres" id="5_oo1fw"]
+[ext_resource type="Script" uid="uid://28rrlqx7r60e" path="res://scenes/night/ui/attack_button.gd" id="6_opy2u"]
+[ext_resource type="Script" uid="uid://4eroq5m7s625" path="res://scenes/night/ui/reload_button.gd" id="7_4h2ki"]
+[ext_resource type="Script" uid="uid://44wna71gq3hs" path="res://scenes/night/ui/stats_container.gd" id="8_7s3ec"]
+
+[sub_resource type="Gradient" id="Gradient_sgp6g"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.82, 0.82, 0.82, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_o5qli"]
+gradient = SubResource("Gradient_sgp6g")
+
+[sub_resource type="Gradient" id="Gradient_o5qli"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0wfyh"]
+gradient = SubResource("Gradient_o5qli")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
+bg_color = Color(0.53602105, 0.27807853, 0.005987369, 1)
+
+[sub_resource type="Resource" id="Resource_88q5l"]
+script = ExtResource("3_s0hds")
+stats = ExtResource("4_ud2wd")
+quantity = 4
+metadata/_custom_type_script = "uid://bjm2tw2a4s6a3"
+
+[sub_resource type="Resource" id="Resource_gwco1"]
+script = ExtResource("3_s0hds")
+stats = ExtResource("5_oo1fw")
+quantity = 2
+metadata/_custom_type_script = "uid://bjm2tw2a4s6a3"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choun"]
+bg_color = Color(0.74, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="UI" type="CanvasLayer" unique_id=575850741]
+
+[node name="ObjectiveList" type="MarginContainer" parent="." unique_id=2064349698]
+offset_right = 417.0
+offset_bottom = 343.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ObjectiveList" unique_id=445369330]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="ObjectiveList/VBoxContainer" unique_id=1812286084]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "objectives"
+horizontal_alignment = 1
+
+[node name="Objective" type="HBoxContainer" parent="ObjectiveList/VBoxContainer" unique_id=1184164257]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="ObjectiveList/VBoxContainer/Objective" unique_id=1935766533]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "1."
+
+[node name="Label2" type="Label" parent="ObjectiveList/VBoxContainer/Objective" unique_id=1868350455]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "objective1"
+horizontal_alignment = 2
+
+[node name="Objective2" type="HBoxContainer" parent="ObjectiveList/VBoxContainer" unique_id=1983484079]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="ObjectiveList/VBoxContainer/Objective2" unique_id=446380023]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "2."
+
+[node name="Label2" type="Label" parent="ObjectiveList/VBoxContainer/Objective2" unique_id=1028159395]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "objective2 idk"
+horizontal_alignment = 2
+
+[node name="BossHealth" type="MarginContainer" parent="." unique_id=1796165851]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -336.0
+offset_top = -113.0
+offset_right = 336.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 30
+script = ExtResource("1_3mby6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BossHealth" unique_id=1457937742]
+layout_mode = 2
+
+[node name="BossName" type="Label" parent="BossHealth/VBoxContainer" unique_id=285324226]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "small guy"
+
+[node name="BossHealthBar" type="TextureProgressBar" parent="BossHealth/VBoxContainer" unique_id=671116857]
+custom_maximum_size = Vector2(-1, 30)
+layout_mode = 2
+size_flags_vertical = 3
+step = 0.0
+value = 100.0
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture1D_o5qli")
+texture_progress = SubResource("GradientTexture2D_0wfyh")
+
+[node name="HealthNumber" type="Label" parent="BossHealth/VBoxContainer/BossHealthBar" unique_id=2004915705]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -11.5
+offset_right = 31.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectedTroops" type="MarginContainer" parent="." unique_id=1473814603]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -313.0
+offset_right = 306.0
+grow_vertical = 0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Panel" type="Panel" parent="SelectedTroops" unique_id=1510135322]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0wfyh")
+
+[node name="MarginContainer" type="MarginContainer" parent="SelectedTroops/Panel" unique_id=633378301]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectedTroops/Panel/MarginContainer" unique_id=1523532097]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=328419037]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "TROOPS"
+horizontal_alignment = 1
+
+[node name="TroopSelection" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=1595940209 instance=ExtResource("2_pfa80")]
+layout_mode = 2
+troop_stack = SubResource("Resource_88q5l")
+
+[node name="TroopSelection2" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=1441635879 instance=ExtResource("2_pfa80")]
+layout_mode = 2
+troop_stack = SubResource("Resource_gwco1")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1135592083]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -221.0
+offset_top = -145.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="AttackButton" type="Button" parent="MarginContainer" unique_id=727274176]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Attack!"
+script = ExtResource("6_opy2u")
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=250325404]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.5
+offset_right = 150.5
+offset_bottom = 113.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="ReloadButton" type="Button" parent="MarginContainer2" unique_id=1816576286]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "reload scene :p"
+script = ExtResource("7_4h2ki")
+
+[node name="StatsContainer" type="MarginContainer" parent="." unique_id=624542680]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -487.0
+offset_bottom = 297.0
+grow_horizontal = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("8_7s3ec")
+
+[node name="PanelContainer" type="PanelContainer" parent="StatsContainer" unique_id=589103083]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="StatsContainer/PanelContainer" unique_id=1355792956]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer" unique_id=1766636034]
+layout_mode = 2
+
+[node name="TroopNameLabel" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1753578573]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Troop"
+
+[node name="ClassContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1338959652]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/ClassContainer" unique_id=21121959]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Class:"
+
+[node name="TroopClassLabel" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/ClassContainer" unique_id=1981806274]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 20
+text = "Melee"
+
+[node name="HPContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=987740414]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/HPContainer" unique_id=765096951]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "HP: "
+
+[node name="TroopHealthBar" type="ProgressBar" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/HPContainer" unique_id=188226798]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+value = 100.0
+show_percentage = false
+
+[node name="TroopHealthLabel" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/HPContainer/TroopHealthBar" unique_id=898777908]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.5
+offset_top = -11.5
+offset_right = 15.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "100/100"
+
+[node name="MvmtContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1887442412]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/MvmtContainer" unique_id=1942323473]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Movement Speed:"
+
+[node name="TroopMovementLabel" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/MvmtContainer" unique_id=1661381893]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 20
+text = "10.0 m/s"
+
+[node name="RangeContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1800667178]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/RangeContainer" unique_id=258968729]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Range:"
+
+[node name="TroopRangeLabel" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/RangeContainer" unique_id=1043590386]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 20
+text = "10"
+
+[node name="DamageContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1956043200]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/DamageContainer" unique_id=453835918]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Damage:"
+
+[node name="TroopAttackLabel" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/DamageContainer" unique_id=1777753935]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 20
+text = "10"
+
+[node name="ReloadContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1427770351]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/ReloadContainer" unique_id=2135656377]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Attack Cooldown:"
+
+[node name="TroopCooldownLabel" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/ReloadContainer" unique_id=1037400997]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 20
+text = "1.0 sec"
+
+[node name="Control" type="Control" parent="StatsContainer/PanelContainer/MarginContainer" unique_id=990726803]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="StatsContainer/PanelContainer/MarginContainer/Control" unique_id=803239451]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -34.0
+offset_bottom = 34.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_choun")
+text = "X"
+
+[connection signal="pressed" from="MarginContainer/AttackButton" to="MarginContainer/AttackButton" method="_on_pressed"]
+[connection signal="pressed" from="MarginContainer2/ReloadButton" to="MarginContainer2/ReloadButton" method="_on_pressed"]
+[connection signal="pressed" from="StatsContainer/PanelContainer/MarginContainer/Control/CloseButton" to="StatsContainer" method="_on_close_button_pressed"]

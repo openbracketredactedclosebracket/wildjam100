@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="TroopStats" format=3 uid="uid://bxkcjytbi7f36"]
 
-[ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/attack_data/attack_data.gd" id="1_msswg"]
-[ext_resource type="Resource" uid="uid://cosjpsv1x0l68" path="res://data/attack_data/bow_attack.tres" id="2_1hy2m"]
-[ext_resource type="Script" uid="uid://y7ihi7q5l8w6" path="res://data/troop_stats/troop_stats.gd" id="3_xo7tl"]
+[ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_msswg"]
+[ext_resource type="Resource" uid="uid://cosjpsv1x0l68" path="res://data/night/attack_data/bow_attack.tres" id="2_1hy2m"]
+[ext_resource type="Script" uid="uid://y7ihi7q5l8w6" path="res://data/night/troop_stats/troop_stats.gd" id="3_xo7tl"]
 [ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/crossbow_troop.png" id="4_msswg"]
 
 [resource]

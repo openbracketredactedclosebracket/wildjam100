@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cg8whvo7j0l8r"]
 
-[ext_resource type="Script" uid="uid://ba35tnasoa147" path="res://scenes/entities/troops/weapons/arrow.gd" id="1_p0jvj"]
-[ext_resource type="Script" uid="uid://daul2jvnmaer7" path="res://scenes/entities/components/hitbox_component.gd" id="2_0xvju"]
+[ext_resource type="Script" uid="uid://ba35tnasoa147" path="res://scenes/night/entities/troops/weapons/arrow.gd" id="1_p0jvj"]
+[ext_resource type="Script" uid="uid://daul2jvnmaer7" path="res://scenes/night/entities/components/hitbox_component.gd" id="2_0xvju"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kasp2"]
 

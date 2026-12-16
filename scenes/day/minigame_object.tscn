@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhmo60p6hl23q"]
 
-[ext_resource type="Script" uid="uid://b0kpcsikb1er4" path="res://scenes/minigame/minigame_object.gd" id="1_nvm57"]
+[ext_resource type="Script" uid="uid://b0kpcsikb1er4" path="res://scenes/day/minigame_object.gd" id="1_nvm57"]
 [ext_resource type="Texture2D" uid="uid://duxxqcosgcgel" path="res://icon.svg" id="6_3pbkp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ahssd"]
