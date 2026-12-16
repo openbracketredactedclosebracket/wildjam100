@@ -1,73 +1,61 @@
-shader_type canvas_item;
+shader_type spatial;
+render_mode unshaded, blend_mix, depth_prepass_alpha, cull_disabled, specular_disabled;
 
-uniform vec4 color : source_color = vec4(1.0);
-uniform float width : hint_range(0, 10) = 1.0;
-uniform int pattern : hint_range(0, 2) = 0; // diamond, circle, square
-uniform bool inside = false;
-uniform bool add_margins = true; // only useful when inside is false
-uniform vec2 number_of_images = vec2(1.0); // number of horizontal and vertical images in the sprite sheet
+uniform sampler2D sprite_texture : source_color, filter_nearest;
+uniform bool enable_billboard = true;
+uniform bool enable_outline = true;
 
-varying flat vec4 modulate;
+uniform vec4 line_color : source_color = vec4(1.0,1.0,1.0,1.0);
+uniform float glowSize: hint_range(0.0, 300) = 15.0;
+uniform int glowDensity: hint_range(0, 30) = 3;
+uniform int glowRadialCoverage: hint_range(0, 32) = 4;
+uniform float glowAngle: hint_range(0.0, 6.28) = 1.57;
+uniform float glowSharpness: hint_range(0.0, 5.0) = 1.0;
+uniform float alphaThreshold: hint_range(0.0, 1.0) =  0.2;
 
 void vertex() {
-	modulate = COLOR;
-	
-	if (add_margins) {
-		if ((UV.x <= 0.0 || UV.x >= 1.0) && (UV.y <= 0.0 || UV.y >= 1.0)) {
-			VERTEX += (UV * 2.0 - 1.0) * width;
-		} else {
-			VERTEX += sign(VERTEX) * width; // replace sign(VERTEX) by (sign(VERTEX) * 2.0 - 1.0) if your AnimatedSprite2D isn't Centered
-		}
+	if (enable_billboard) {
+		vec3 world_origin = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+		float scale_x = length(MODEL_MATRIX[0].xyz);
+		float scale_y = length(MODEL_MATRIX[1].xyz);
+		vec3 cam_right = normalize(INV_VIEW_MATRIX[0].xyz);
+		vec3 cam_up    = normalize(INV_VIEW_MATRIX[1].xyz);
+		vec2 local = VERTEX.xy;
+		vec3 world_billboard = world_origin
+			+ cam_right * local.x * scale_x
+			+ cam_up    * local.y * scale_y;
+		POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(world_billboard, 1.0);
+	} else {
+		POSITION = PROJECTION_MATRIX * VIEW_MATRIX * (MODEL_MATRIX * vec4(VERTEX, 1.0));
 	}
-}
-
-bool hasContraryNeighbour(vec2 uv, vec2 texture_pixel_size, vec2 image_top_left, vec2 image_bottom_right, sampler2D texture) {
-	for (float i = -ceil(width); i <= ceil(width); i++) {
-		float x = abs(i) > width ? width * sign(i) : i;
-		float offset;
-		
-		if (pattern == 0) {
-			offset = width - abs(x);
-		} else if (pattern == 1) {
-			offset = floor(sqrt(pow(width + 0.5, 2) - x * x));
-		} else if (pattern == 2) {
-			offset = width;
-		}
-		
-		for (float j = -ceil(offset); j <= ceil(offset); j++) {
-			float y = abs(j) > offset ? offset * sign(j) : j;
-			vec2 xy = uv + texture_pixel_size * vec2(x, y);
-			
-			if ((xy != clamp(xy, image_top_left, image_bottom_right) || texture(texture, xy).a <= 0.0) == inside) {
-				return true;
-			}
-		}
-	}
-	
-	return false;
 }
 
 void fragment() {
-	vec2 uv = UV;
-	vec2 image_top_left = floor(uv * number_of_images) / number_of_images;
-	vec2 image_bottom_right = image_top_left + vec2(1.0) / number_of_images;
-	
-	if (add_margins) {
-		vec2 texture_pixel_size = vec2(1.0) / (vec2(1.0) / TEXTURE_PIXEL_SIZE + vec2(width * 2.0) * number_of_images);
-		
-		uv = (uv - texture_pixel_size * width - image_top_left) * TEXTURE_PIXEL_SIZE / texture_pixel_size + image_top_left;
-		
-		if (uv != clamp(uv, image_top_left, image_bottom_right)) {
-			COLOR.a = 0.0;
-		} else {
-			COLOR = texture(TEXTURE, uv) * modulate;
+	vec4 col = texture(sprite_texture, UV);
+
+	ALBEDO = col.rgb;
+	ALPHA = col.a;
+
+	if (enable_outline) {
+		vec2 pixel_size = 1.0 / vec2(textureSize(sprite_texture, 0));
+		float alph = 0.0;
+		for (int i = 0; i < glowRadialCoverage; i++) {
+			for (int j = 0; j < glowDensity; j++) {
+				float radians360 = 6.28;
+				float angle = (radians360 / float(glowRadialCoverage)) * float(i+1) + glowAngle;
+				float dist = glowSize * float(j + 1) / float(glowDensity);
+				vec2 pixel_coor = vec2(sin(angle), cos(angle));
+				vec4 tex = texture(sprite_texture, UV + pixel_coor * pixel_size * dist);
+
+				float distFrom = float(glowDensity - j) / float(glowDensity);
+				float sharpness = mix(0.0, 1.0, pow(distFrom, glowSharpness));
+				alph += (tex.a * line_color.a) * sharpness;
+			}
 		}
-	} else {
-		COLOR = texture(TEXTURE, uv) * modulate;
-	}
-	
-	if ((COLOR.a > 0.0) == inside && hasContraryNeighbour(uv, TEXTURE_PIXEL_SIZE, image_top_left, image_bottom_right, TEXTURE)) {
-		COLOR.rgb = inside ? mix(COLOR.rgb, color.rgb * modulate.rgb, color.a * modulate.a) : color.rgb * modulate.rgb;
-		COLOR.a += (1.0 - COLOR.a) * color.a * modulate.a;
+
+		if (ALPHA < alphaThreshold) {
+			ALBEDO = line_color.rgb;
+			ALPHA = alph;
+		}
 	}
 }
