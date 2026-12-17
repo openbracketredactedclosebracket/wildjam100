@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/night/entities/components/health_component.gd" id="7_usihm"]
 [ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="8_8veua"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="9_0cds6"]
-[ext_resource type="Texture2D" uid="uid://cdx7i43w8xv60" path="res://assets/sprites/crossbow_weapon_loaded.png" id="10_bkt44"]
+[ext_resource type="Texture2D" uid="uid://bjs0mgc46aj5e" path="res://assets/sprites/crossbow_2frames.png" id="10_gq62g"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
 size = Vector3(2, 3, 2)
@@ -69,6 +69,78 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector3(0, 2.0377162, 0)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crossbow:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Crossbow:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 1.5289017)]
+}
+tracks/5/type = "position_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Crossbow")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 1.3922558, 2.727453, 0.17143846)
+
+[sub_resource type="Animation" id="Animation_lff05"]
+resource_name = "crossbow_attack"
+length = 2.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crossbow:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crossbow:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.90000004, 2),
+"transitions": PackedFloat32Array(0.28717485, 0.28717485, 1),
+"update": 0,
+"values": [Vector3(0, 0, 1.5289017), Vector3(0, 0, 1.3256723), Vector3(0, 0, 1.5289017)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crossbow:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.90000004, 1.7, 2),
+"transitions": PackedFloat32Array(1, 0.19614626, 0.19614626, 1),
+"update": 0,
+"values": [Vector3(-0.85774374, 2.1677046, 0.14451015), Vector3(-0.93870586, 2.3105142, 0.14451015), Vector3(-0.09628677, 2.2912517, 0.14451015), Vector3(-0.85774374, 2.1677046, 0.14451015)]
+}
 
 [sub_resource type="Animation" id="Animation_4ms8c"]
 resource_name = "idle"
@@ -112,6 +184,13 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector3(0, 2.0377162, 0), Vector3(0, 1.8, 0), Vector3(0, 2.0377162, 0)]
 }
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crossbow")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 1.3922558, 2.9532332, 0.17143846, 0.4, 1, 1.3922558, 2.7027173, 0.17143846, 0.8, 1, 1.3922558, 2.9532332, 0.17143846)
 
 [sub_resource type="Animation" id="Animation_ltak4"]
 resource_name = "walk"
@@ -130,10 +209,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.2617993877991494, -0.2617993877991494]
 }
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crossbow")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1.3922558, 2.727453, 0.17143846, 0.4, 1, 1.3922558, 2.9903343, 0.17143846, 0.8, 1, 1.3922558, 2.727453, 0.17143846)
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4ms8c"]
 _data = {
 &"RESET": SubResource("Animation_atx15"),
+&"crossbow_attack": SubResource("Animation_lff05"),
 &"idle": SubResource("Animation_4ms8c"),
 &"walk": SubResource("Animation_ltak4")
 }
@@ -192,10 +279,12 @@ autoplay = &"idle"
 speed_scale = 2.0
 
 [node name="Crossbow" type="Sprite3D" parent="." unique_id=1439347708]
-transform = Transform3D(-1.3113417e-08, -0.3, 0, 0.3, -1.3113417e-08, 0, 0, 0, 0.3, -1, 2, 0)
+transform = Transform3D(0.03662769, -0.9388941, 0, 0.8737697, 0.03935765, 0, 0, 0, 0.29999992, 1.3922558, 2.727453, 0.17143846)
 sorting_offset = 55555556.0
+billboard = 1
 alpha_cut = 1
-texture = ExtResource("10_bkt44")
+texture = ExtResource("10_gq62g")
+hframes = 2
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="Components/AttackComponent/AttackCooldownTimer" to="Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]
