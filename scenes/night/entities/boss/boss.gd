@@ -13,6 +13,8 @@ func _ready() -> void:
 	health_component.health_changed.connect(_on_health_changed)
 	health_component.died.connect(_on_died)
 	
+	health_component.set_max_health(stats.max_health)
+	
 	# Fix later, this will do for now
 	await get_tree().physics_frame
 	EventBus.boss_added.emit()

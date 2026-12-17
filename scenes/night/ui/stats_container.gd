@@ -29,7 +29,7 @@ func show_stats() -> void:
 	var troop := GameManager.selected_troop
 	
 	# Populate labels with information about the currently selected troop
-	troop_name_label.text = troop.stats.troop_name
+	troop_name_label.text = troop.stats.entity_name
 	troop_class_label.text = \
 		(TroopStats.TroopClass.find_key(troop.stats.troop_class) as String).capitalize()
 	troop_health_bar.max_value = troop.stats.max_health

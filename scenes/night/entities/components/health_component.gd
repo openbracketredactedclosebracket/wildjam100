@@ -8,15 +8,15 @@ signal died
 var current_health: int
 
 
-func _ready() -> void:
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	current_health = max_health
-
-
 func take_damage(damage: int) -> void:
 	current_health -= damage
 	current_health = clamp(current_health, 0, max_health)
 	health_changed.emit(current_health)
 	if current_health <= 0:
 		died.emit()
+
+
+func set_max_health(p_max_health: int, set_health_full: bool = true) -> void:
+	max_health = p_max_health
+	if set_health_full:
+		current_health = max_health

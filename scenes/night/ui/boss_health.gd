@@ -26,8 +26,8 @@ func _on_boss_health_changed(new_health: int) -> void:
 
 
 func _on_boss_added() -> void:
-	print("Boss added: %s" % GameManager.target_enemy.stats.boss_name)
-	boss_name.text = GameManager.target_enemy.stats.boss_name
+	print("Boss added: %s" % GameManager.target_enemy.stats.entity_name)
+	boss_name.text = GameManager.target_enemy.stats.entity_name
 	boss_health_bar.max_value = GameManager.target_enemy.stats.max_health
 	boss_health_bar.value = boss_health_bar.max_value
 	

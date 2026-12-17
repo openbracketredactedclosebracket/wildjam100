@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://st04yythy4l2"]
 
-[ext_resource type="Script" uid="uid://dck1m3jmpwfb6" path="res://scenes/night/entities/troops/weapons/weapon.gd" id="1_radxc"]
+[ext_resource type="Script" uid="uid://dck1m3jmpwfb6" path="res://scenes/night/entities/troops/weapon.gd" id="1_radxc"]
 [ext_resource type="Script" uid="uid://daul2jvnmaer7" path="res://scenes/night/entities/components/hitbox_component.gd" id="2_1pcjl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kasp2"]

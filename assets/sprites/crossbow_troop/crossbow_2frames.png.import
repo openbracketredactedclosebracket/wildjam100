@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://di1tljdwng8rb"
-path.s3tc="res://.godot/imported/armor_troop.png-90436d4e59f121e893ec3dba8badf098.s3tc.ctex"
+uid="uid://bjs0mgc46aj5e"
+path.s3tc="res://.godot/imported/crossbow_2frames.png-aecb02421de1395e2febbd749f260dbf.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/sprites/armor_troop.png"
-dest_files=["res://.godot/imported/armor_troop.png-90436d4e59f121e893ec3dba8badf098.s3tc.ctex"]
+source_file="res://assets/sprites/crossbow_troop/crossbow_2frames.png"
+dest_files=["res://.godot/imported/crossbow_2frames.png-aecb02421de1395e2febbd749f260dbf.s3tc.ctex"]
 
 [params]
 

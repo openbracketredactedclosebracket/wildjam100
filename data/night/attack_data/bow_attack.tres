@@ -1,13 +1,14 @@
 [gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://cosjpsv1x0l68"]
 
 [ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_qtdmo"]
-[ext_resource type="PackedScene" uid="uid://cg8whvo7j0l8r" path="res://scenes/night/entities/troops/weapons/arrow.tscn" id="2_iywd1"]
+[ext_resource type="PackedScene" uid="uid://cg8whvo7j0l8r" path="res://scenes/night/entities/troops/crossbow_troop/arrow.tscn" id="2_woc1t"]
 
 [resource]
 script = ExtResource("1_qtdmo")
 attack_name = "Bow Attack"
 attack_range = 12.0
+attack_cooldown = 1.5
 attack_type = 1
-weapon_scene = ExtResource("2_iywd1")
-weapon_offset = Vector3(0, 2, 0)
+weapon_scene = ExtResource("2_woc1t")
+weapon_offset = Vector3(0, 1.4, 0)
 metadata/_custom_type_script = "uid://cx1f20ot5y8kj"

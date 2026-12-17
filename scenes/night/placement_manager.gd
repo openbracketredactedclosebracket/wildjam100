@@ -39,14 +39,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			placing = false
 			
 			var new_troop: Troop = TROOP.instantiate()
-			get_tree().current_scene.add_child(new_troop)
 			new_troop.stats = troop_preview.stats
+			get_tree().current_scene.add_child(new_troop)
 			new_troop.global_position = troop_preview.global_position
 			EventBus.troop_placed.emit()
 
 
 func _on_troop_selected() -> void:
 	troop_preview = TROOP.instantiate()
-	add_child(troop_preview)
 	troop_preview.stats = GameManager.troop_selection.troop_stack.stats
+	add_child(troop_preview)
 	placing = true

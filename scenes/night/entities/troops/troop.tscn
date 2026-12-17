@@ -3,14 +3,14 @@
 [ext_resource type="Script" uid="uid://pthxkadssr35" path="res://scenes/night/entities/troops/troop.gd" id="1_ficlf"]
 [ext_resource type="Script" uid="uid://bolrict5nlshi" path="res://scenes/night/entities/troops/billboard_container.gd" id="2_gq62g"]
 [ext_resource type="Shader" uid="uid://cn8e7v4p8vusq" path="res://assets/shaders/outline.gdshader" id="3_bkt44"]
-[ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/crossbow_troop.png" id="4_gq62g"]
+[ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/crossbow_troop/crossbow_troop.png" id="4_gq62g"]
 [ext_resource type="Script" uid="uid://pga1ructm8rn" path="res://scenes/night/entities/troops/sprite3d_outline_shader.gd" id="5_20idf"]
 [ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/night/entities/components/movement_component.gd" id="6_eftv5"]
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/night/entities/components/health_component.gd" id="7_usihm"]
 [ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="8_8veua"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="9_0cds6"]
-[ext_resource type="Texture2D" uid="uid://bjs0mgc46aj5e" path="res://assets/sprites/crossbow_2frames.png" id="10_gq62g"]
-[ext_resource type="AnimationLibrary" uid="uid://crmiunaeo8q1q" path="res://data/night/troop_stats/crossbow/crossbow_anims.res" id="11_bkt44"]
+[ext_resource type="Texture2D" uid="uid://bjs0mgc46aj5e" path="res://assets/sprites/crossbow_troop/crossbow_2frames.png" id="10_gq62g"]
+[ext_resource type="AnimationLibrary" uid="uid://bcnoo7l8hj72p" path="res://data/night/troop_stats/heavy_sword/heavy_sword_anims.res" id="11_bkt44"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
 size = Vector3(2, 3, 2)
@@ -32,14 +32,52 @@ shader_parameter/alphaThreshold = 0.2
 [sub_resource type="BoxShape3D" id="BoxShape3D_nxxdp"]
 size = Vector3(2, 3, 2)
 
-[node name="BaseTroop" type="CharacterBody3D" unique_id=729959948 node_paths=PackedStringArray("attack_component", "movement_component", "health_component", "hurtbox_component", "billboard_container", "troop_sprite") groups=["troop"]]
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_bkt44"]
+filter_enabled = true
+filters = ["BillboardContainer/WeaponSprite:frame", "BillboardContainer/WeaponSprite:position", "BillboardContainer/WeaponSprite:rotation", "Components/AttackComponent"]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_lff05"]
+input_0/name = "walk"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "idle"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_20idf"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_eftv5"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_usihm"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lff05"]
+graph_offset = Vector2(-405.68637, 455.85547)
+nodes/output/position = Vector2(840, 760)
+nodes/Transition/node = SubResource("AnimationNodeTransition_lff05")
+nodes/Transition/position = Vector2(220, 780)
+nodes/walk/node = SubResource("AnimationNodeAnimation_usihm")
+nodes/walk/position = Vector2(-20, 760)
+nodes/idle/node = SubResource("AnimationNodeAnimation_eftv5")
+nodes/idle/position = Vector2(-20, 940)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_bkt44")
+nodes/OneShot/position = Vector2(540, 740)
+nodes/attack/node = SubResource("AnimationNodeAnimation_20idf")
+nodes/attack/position = Vector2(300, 1080)
+node_connections = [&"output", 0, &"OneShot", &"Transition", 0, &"walk", &"Transition", 1, &"idle", &"OneShot", 0, &"Transition", &"OneShot", 1, &"attack"]
+
+[node name="BaseTroop" type="CharacterBody3D" unique_id=729959948 node_paths=PackedStringArray("billboard_container", "troop_sprite", "attack_component", "movement_component", "health_component", "hurtbox_component") groups=["troop"]]
 script = ExtResource("1_ficlf")
+billboard_container = NodePath("BillboardContainer")
+troop_sprite = NodePath("BillboardContainer/TroopSprite")
 attack_component = NodePath("Components/AttackComponent")
 movement_component = NodePath("Components/MovementComponent")
 health_component = NodePath("Components/HealthComponent")
 hurtbox_component = NodePath("Components/HurtboxComponent")
-billboard_container = NodePath("BillboardContainer")
-troop_sprite = NodePath("BillboardContainer/TroopSprite")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1434069087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -56,7 +94,7 @@ alpha_cut = 1
 texture = ExtResource("4_gq62g")
 script = ExtResource("5_20idf")
 
-[node name="Crossbow" type="Sprite3D" parent="BillboardContainer" unique_id=1439347708]
+[node name="WeaponSprite" type="Sprite3D" parent="BillboardContainer" unique_id=1439347708]
 transform = Transform3D(0.020941189, -0.49956128, 0, 0.49956128, 0.020941189, 0, 0, 0, 0.5, -0.338, 0.959, 0.01)
 alpha_cut = 1
 render_priority = 1
@@ -96,6 +134,18 @@ shape = SubResource("BoxShape3D_nxxdp")
 libraries/ = ExtResource("11_bkt44")
 autoplay = &"idle"
 speed_scale = 2.0
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=702144978]
+tree_root = SubResource("AnimationNodeBlendTree_lff05")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Transition/current_state = "walk"
+parameters/Transition/transition_request = ""
+parameters/Transition/current_index = 0
+parameters/Transition/observer = null
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0
+parameters/OneShot/observer = null
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="Components/AttackComponent/AttackCooldownTimer" to="Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]

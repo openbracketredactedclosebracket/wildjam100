@@ -1,16 +1,11 @@
 class_name Troop
-extends CharacterBody3D
+extends BaseEntity
 
-@export var attack_component: AttackComponent
-@export var movement_component: MovementComponent
-@export var health_component: HealthComponent
-@export var hurtbox_component: HurtboxComponent
+
 @export var billboard_container: BillboardContainer
 @export var troop_sprite: Sprite3DOutlineShader
 
 @export var stats: TroopStats
-
-var entity_name: String
 
 var target_enemy: Node3D:
 	set(value):
@@ -21,33 +16,27 @@ var active: bool = false
 
 var last_valid_position: Vector3
 
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
-
+@onready var animation_tree: AnimationTree = $AnimationTree
 
 func _ready() -> void:
-	visible = false
-	await get_tree().physics_frame
+	attack_component.set_attacks(stats.attacks)
+	attack_component.attacked.connect(_on_attacked)
+	movement_component.set_speed(stats.movement_speed)
+	health_component.set_max_health(stats.max_health)
 	
-	entity_name = stats.troop_name
-	attack_component.attacks = stats.attacks
-	movement_component.speed = stats.movement_speed
-	health_component.max_health = stats.max_health
-	troop_sprite.texture = stats.troop_texture
+	troop_sprite.texture = stats.entity_texture
 	
 	target_enemy = GameManager.target_enemy
-	visible = true
 
 
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	_handle_sprite_flip()
 	
-	if animation_player.is_playing() and animation_player.current_animation == "attack":
-		return
 	if velocity.length() > 0.5:
-		animation_player.play("walk")
+		animation_tree.set("parameters/Transition/transition_request", "walk")
 	else:
-		animation_player.play("idle")
+		animation_tree.set("parameters/Transition/transition_request", "idle")
 
 
 func _handle_sprite_flip() -> void:
@@ -66,7 +55,7 @@ func get_current_health() -> int:
 
 
 func _on_enemy_changed() -> void:
-	movement_component.target_position = target_enemy.global_position
+	movement_component.set_target_entity(target_enemy)
 
 
 func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, 
@@ -76,3 +65,7 @@ func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3,
 			GameManager.selected_troop = self
 			last_valid_position = position
 			EventBus.stats_show_requested.emit()
+
+
+func _on_attacked() -> void:
+	animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)

@@ -11,7 +11,7 @@ func _ready() -> void:
 	EventBus.troop_placed.connect(_on_troop_placed)
 	troop_stack = troop_stack.duplicate()
 	
-	troop_name.text = troop_stack.stats.troop_name
+	troop_name.text = troop_stack.stats.entity_name
 	quantity.text = str(troop_stack.quantity)
 
 

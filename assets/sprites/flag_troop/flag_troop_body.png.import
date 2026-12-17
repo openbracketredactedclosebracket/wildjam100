@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6odwpfjgie5q"
-path="res://.godot/imported/knives_troop.png-0aa03ccac26cf3f5d2f020332439ff4e.ctex"
+uid="uid://dvi5awn2vgaqf"
+path="res://.godot/imported/flag_troop_body.png-8ae796229ebf1dcf68c88417eaf80b26.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/knives_troop.png"
-dest_files=["res://.godot/imported/knives_troop.png-0aa03ccac26cf3f5d2f020332439ff4e.ctex"]
+source_file="res://assets/sprites/flag_troop/flag_troop_body.png"
+dest_files=["res://.godot/imported/flag_troop_body.png-8ae796229ebf1dcf68c88417eaf80b26.ctex"]
 
 [params]
 

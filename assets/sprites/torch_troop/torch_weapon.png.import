@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3fhph58xqset"
-path.s3tc="res://.godot/imported/crossbow_weapon_fired.png-73edefab5495000daa82916b46f363a1.s3tc.ctex"
+uid="uid://bukysgnnr1cey"
+path="res://.godot/imported/torch_weapon.png-a82a905ece11c06dc8fb5cd3f319bf43.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/crossbow_weapon_fired.png"
-dest_files=["res://.godot/imported/crossbow_weapon_fired.png-73edefab5495000daa82916b46f363a1.s3tc.ctex"]
+source_file="res://assets/sprites/torch_troop/torch_weapon.png"
+dest_files=["res://.godot/imported/torch_weapon.png-a82a905ece11c06dc8fb5cd3f319bf43.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -25,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -41,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

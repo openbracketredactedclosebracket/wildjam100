@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="MinigameObjectData" format=3 uid="uid://bgc5kaik5mkch"]
 
 [ext_resource type="Script" uid="uid://cgv27ve2xn17x" path="res://data/day/minigame_object_data/minigame_object_data.gd" id="1_0cngw"]
-[ext_resource type="Texture2D" uid="uid://b71tya3hmolm7" path="res://assets/sprites/torch_troop.png" id="1_ryoqa"]
+[ext_resource type="Texture2D" uid="uid://b71tya3hmolm7" path="res://assets/sprites/torch_troop/torch_troop.png" id="1_ryoqa"]
 
 [resource]
 resource_local_to_scene = true

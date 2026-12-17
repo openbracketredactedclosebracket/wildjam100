@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://02nhxu67sxhr"
-path="res://.godot/imported/flag_troop_head_2.png-1f982633252abd6a6ccaf3d3bc802492.ctex"
+uid="uid://b71tya3hmolm7"
+path="res://.godot/imported/torch_troop.png-124a48219acf839ed53a1b4dd95f4ad7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/flag_troop_head_2.png"
-dest_files=["res://.godot/imported/flag_troop_head_2.png-1f982633252abd6a6ccaf3d3bc802492.ctex"]
+source_file="res://assets/sprites/torch_troop/torch_troop.png"
+dest_files=["res://.godot/imported/torch_troop.png-124a48219acf839ed53a1b4dd95f4ad7.ctex"]
 
 [params]
 

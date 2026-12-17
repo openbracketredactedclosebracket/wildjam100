@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://dvuib3st7763m"]
 
 [ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_88q5l"]
-[ext_resource type="PackedScene" uid="uid://st04yythy4l2" path="res://scenes/night/entities/troops/weapons/sword.tscn" id="2_vdl8g"]
+[ext_resource type="PackedScene" uid="uid://st04yythy4l2" path="res://scenes/night/entities/troops/heavy_sword_troop/sword.tscn" id="2_vdl8g"]
 
 [resource]
 script = ExtResource("1_88q5l")

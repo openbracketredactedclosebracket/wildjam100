@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b71tya3hmolm7"
-path="res://.godot/imported/torch_troop.png-26026fcdcd445faadd498c069d6c996d.ctex"
+uid="uid://b6odwpfjgie5q"
+path="res://.godot/imported/knives_troop.png-29575da72628b52934cf3903c1106196.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/torch_troop.png"
-dest_files=["res://.godot/imported/torch_troop.png-26026fcdcd445faadd498c069d6c996d.ctex"]
+source_file="res://assets/sprites/knives_troop/knives_troop.png"
+dest_files=["res://.godot/imported/knives_troop.png-29575da72628b52934cf3903c1106196.ctex"]
 
 [params]
 

@@ -1,6 +1,7 @@
 class_name AttackComponent
 extends Node
 
+signal attacked
 
 @export var movement_component: MovementComponent
 @export var troop: Troop
@@ -47,7 +48,7 @@ func _on_attack_cooldown_timer_timeout() -> void:
 
 
 func attack() -> void:
-	animation_player.play("attack")
+	attacked.emit()
 
 
 func melee_attack() -> void:
@@ -63,6 +64,7 @@ func melee_attack() -> void:
 
 
 func ranged_attack() -> void:
+	print("Shooting")
 	var arrow: Node3D = _create_weapon()
 	arrow.velocity = troop.global_position.direction_to(troop.target_enemy.position) * 10
 	arrow.flip(billboard_container.is_flipped)
@@ -85,3 +87,7 @@ func _create_weapon() -> Node3D:
 
 func _on_boss_died() -> void:
 	attack_cooldown_timer.stop()
+
+
+func set_attacks(p_attacks: Array[AttackData]) -> void:
+	attacks = p_attacks
