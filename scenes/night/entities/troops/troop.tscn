@@ -73,11 +73,12 @@ attack_component = NodePath("../AttackComponent")
 [node name="HealthComponent" type="Node" parent="Components" unique_id=385198453]
 script = ExtResource("7_usihm")
 
-[node name="AttackComponent" type="Node" parent="Components" unique_id=1899595640 node_paths=PackedStringArray("movement_component", "troop", "animation_player")]
+[node name="AttackComponent" type="Node" parent="Components" unique_id=1899595640 node_paths=PackedStringArray("movement_component", "troop", "animation_player", "billboard_container")]
 script = ExtResource("8_8veua")
 movement_component = NodePath("../MovementComponent")
 troop = NodePath("../..")
 animation_player = NodePath("../../AnimationPlayer")
+billboard_container = NodePath("../../BillboardContainer")
 
 [node name="AttackCooldownTimer" type="Timer" parent="Components/AttackComponent" unique_id=1060716552]
 

@@ -20,11 +20,6 @@ sky = SubResource("Sky_sugp2")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
 albedo_color = Color(0.43300003, 1, 0.37, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_keu6l"]
-albedo_color = Color(0.9999998, 0.9765772, 0.6049434, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_8723j"]
-
 [node name="Main" type="Node3D" unique_id=2112586577]
 script = ExtResource("1_tbgi4")
 
@@ -61,11 +56,7 @@ script = ExtResource("2_0wfyh")
 
 [node name="UI" parent="." unique_id=575850741 instance=ExtResource("4_8723j")]
 
-[node name="Light" type="MeshInstance3D" parent="." unique_id=971012267]
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1327452500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
-material_override = SubResource("StandardMaterial3D_keu6l")
-mesh = SubResource("SphereMesh_8723j")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Light" unique_id=1327452500]
 light_energy = 5.0
 omni_range = 20.0

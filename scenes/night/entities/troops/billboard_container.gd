@@ -3,8 +3,6 @@ extends Node3D
 
 ## Rotate the entire sprite around the origin (the sprite's feet rn :p)
 @export_range(-180, 180, 1, "radians_as_degrees") var sprite_rotation: float = 0.0
-## Upright position
-@export var y_billboard: bool = false
 
 var is_flipped: bool
 

@@ -5,6 +5,7 @@ extends Node
 @export var movement_component: MovementComponent
 @export var troop: Troop
 @export var animation_player: AnimationPlayer
+@export var billboard_container: BillboardContainer
 
 var attacks: Array[AttackData]
 var current_attack: AttackData
@@ -64,7 +65,7 @@ func melee_attack() -> void:
 func ranged_attack() -> void:
 	var arrow: Node3D = _create_weapon()
 	arrow.velocity = troop.global_position.direction_to(troop.target_enemy.position) * 10
-	
+	arrow.flip(billboard_container.is_flipped)
 	
 	# Just in case it's not freed after some time...
 	await get_tree().create_timer(5).timeout
