@@ -64,7 +64,6 @@ func melee_attack() -> void:
 
 
 func ranged_attack() -> void:
-	print("Shooting")
 	var arrow: Node3D = _create_weapon()
 	arrow.velocity = troop.global_position.direction_to(troop.target_enemy.position) * 10
 	arrow.flip(billboard_container.is_flipped)
