@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dyd2aus1j5o84" path="res://scenes/night/ui/troop_selection.gd" id="1_y6qjh"]
 [ext_resource type="Script" uid="uid://bjm2tw2a4s6a3" path="res://scenes/night/entities/troops/troop_stack.gd" id="2_hbu1h"]
-[ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/night/troop_stats/archer.tres" id="3_ne26m"]
+[ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/night/troop_stats/crossbow/crossbow.tres" id="3_ne26m"]
 
 [sub_resource type="Resource" id="Resource_hpaj6"]
 script = ExtResource("2_hbu1h")

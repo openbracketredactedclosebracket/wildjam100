@@ -4,6 +4,7 @@ extends Node
 
 @export var movement_component: MovementComponent
 @export var troop: Troop
+@export var animation_player: AnimationPlayer
 
 var attacks: Array[AttackData]
 var current_attack: AttackData
@@ -45,9 +46,7 @@ func _on_attack_cooldown_timer_timeout() -> void:
 
 
 func attack() -> void:
-	match current_attack.attack_type:
-		AttackData.AttackType.RANGED: ranged_attack()
-		AttackData.AttackType.MELEE: melee_attack()
+	animation_player.play("attack")
 
 
 func melee_attack() -> void:

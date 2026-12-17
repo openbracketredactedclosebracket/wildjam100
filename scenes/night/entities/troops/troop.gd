@@ -5,6 +5,8 @@ extends CharacterBody3D
 @export var movement_component: MovementComponent
 @export var health_component: HealthComponent
 @export var hurtbox_component: HurtboxComponent
+@export var billboard_container: BillboardContainer
+@export var troop_sprite: Sprite3DOutlineShader
 
 @export var stats: TroopStats
 
@@ -20,7 +22,6 @@ var active: bool = false
 var last_valid_position: Vector3
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var troop_sprite: Sprite3D = $TroopSprite
 
 
 func _ready() -> void:
@@ -39,10 +40,25 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
+	_handle_sprite_flip()
+	
+	if animation_player.is_playing() and animation_player.current_animation == "attack":
+		return
 	if velocity.length() > 0.5:
 		animation_player.play("walk")
 	else:
 		animation_player.play("idle")
+
+
+func _handle_sprite_flip() -> void:
+	if not target_enemy:
+		return
+	
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	billboard_container.flip(
+		global_position.direction_to(
+			target_enemy.global_position).dot(
+				cam.global_transform.basis.x) > 0)
 
 
 func get_current_health() -> int:

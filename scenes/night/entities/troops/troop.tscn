@@ -1,20 +1,21 @@
 [gd_scene format=3 uid="uid://7mjt5q1c1158"]
 
 [ext_resource type="Script" uid="uid://pthxkadssr35" path="res://scenes/night/entities/troops/troop.gd" id="1_ficlf"]
-[ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/night/troop_stats/archer.tres" id="2_gq62g"]
+[ext_resource type="Script" uid="uid://bolrict5nlshi" path="res://scenes/night/entities/troops/billboard_container.gd" id="2_gq62g"]
 [ext_resource type="Shader" uid="uid://cn8e7v4p8vusq" path="res://assets/shaders/outline.gdshader" id="3_bkt44"]
 [ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/crossbow_troop.png" id="4_gq62g"]
-[ext_resource type="Script" uid="uid://pga1ructm8rn" path="res://scenes/night/entities/troops/troop_sprite.gd" id="5_20idf"]
+[ext_resource type="Script" uid="uid://pga1ructm8rn" path="res://scenes/night/entities/troops/sprite3d_outline_shader.gd" id="5_20idf"]
 [ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/night/entities/components/movement_component.gd" id="6_eftv5"]
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/night/entities/components/health_component.gd" id="7_usihm"]
 [ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="8_8veua"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="9_0cds6"]
 [ext_resource type="Texture2D" uid="uid://bjs0mgc46aj5e" path="res://assets/sprites/crossbow_2frames.png" id="10_gq62g"]
+[ext_resource type="AnimationLibrary" uid="uid://crmiunaeo8q1q" path="res://data/night/troop_stats/crossbow/crossbow_anims.res" id="11_bkt44"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
 size = Vector3(2, 3, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gq62g"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bkt44"]
 render_priority = 0
 shader = ExtResource("3_bkt44")
 shader_parameter/sprite_texture = ExtResource("4_gq62g")
@@ -31,220 +32,36 @@ shader_parameter/alphaThreshold = 0.2
 [sub_resource type="BoxShape3D" id="BoxShape3D_nxxdp"]
 size = Vector3(2, 3, 2)
 
-[sub_resource type="Animation" id="Animation_atx15"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("TroopSprite:sprite_rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("TroopSprite:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.8, 0.8, 0.8)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("TroopSprite:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 2.0377162, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Crossbow:frame")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Crossbow:rotation")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 1.5289017)]
-}
-tracks/5/type = "position_3d"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Crossbow")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = PackedFloat32Array(0, 1, 1.3922558, 2.727453, 0.17143846)
-
-[sub_resource type="Animation" id="Animation_lff05"]
-resource_name = "crossbow_attack"
-length = 2.0
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Crossbow:frame")
-tracks/0/interp = 0
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.001, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0, 1]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Crossbow:rotation")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.90000004, 2),
-"transitions": PackedFloat32Array(0.28717485, 0.28717485, 1),
-"update": 0,
-"values": [Vector3(0, 0, 1.5289017), Vector3(0, 0, 1.3256723), Vector3(0, 0, 1.5289017)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Crossbow:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.90000004, 1.7, 2),
-"transitions": PackedFloat32Array(1, 0.19614626, 0.19614626, 1),
-"update": 0,
-"values": [Vector3(-0.85774374, 2.1677046, 0.14451015), Vector3(-0.93870586, 2.3105142, 0.14451015), Vector3(-0.09628677, 2.2912517, 0.14451015), Vector3(-0.85774374, 2.1677046, 0.14451015)]
-}
-
-[sub_resource type="Animation" id="Animation_4ms8c"]
-resource_name = "idle"
-length = 0.8
-loop_mode = 1
-step = 0.1
-capture_included = true
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("TroopSprite:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.8),
-"transitions": PackedFloat32Array(1, 0.5, 2),
-"update": 0,
-"values": [Vector3(0.8, 0.8, 0.8), Vector3(0.8, 0.7, 0.8), Vector3(0.8, 0.8, 0.8)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("TroopSprite:sprite_rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.1),
-"transitions": PackedFloat32Array(1),
-"update": 2,
-"values": [0.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("TroopSprite:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.8),
-"transitions": PackedFloat32Array(1, 0.5, 2),
-"update": 0,
-"values": [Vector3(0, 2.0377162, 0), Vector3(0, 1.8, 0), Vector3(0, 2.0377162, 0)]
-}
-tracks/3/type = "position_3d"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Crossbow")
-tracks/3/interp = 2
-tracks/3/loop_wrap = true
-tracks/3/keys = PackedFloat32Array(0, 1, 1.3922558, 2.9532332, 0.17143846, 0.4, 1, 1.3922558, 2.7027173, 0.17143846, 0.8, 1, 1.3922558, 2.9532332, 0.17143846)
-
-[sub_resource type="Animation" id="Animation_ltak4"]
-resource_name = "walk"
-length = 0.8
-loop_mode = 1
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("TroopSprite:sprite_rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.2, 0.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.2617993877991494, -0.2617993877991494]
-}
-tracks/1/type = "position_3d"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Crossbow")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = PackedFloat32Array(0, 1, 1.3922558, 2.727453, 0.17143846, 0.4, 1, 1.3922558, 2.9903343, 0.17143846, 0.8, 1, 1.3922558, 2.727453, 0.17143846)
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ms8c"]
-_data = {
-&"RESET": SubResource("Animation_atx15"),
-&"crossbow_attack": SubResource("Animation_lff05"),
-&"idle": SubResource("Animation_4ms8c"),
-&"walk": SubResource("Animation_ltak4")
-}
-
-[node name="BaseTroop" type="CharacterBody3D" unique_id=729959948 node_paths=PackedStringArray("attack_component", "movement_component", "health_component", "hurtbox_component") groups=["troop"]]
+[node name="BaseTroop" type="CharacterBody3D" unique_id=729959948 node_paths=PackedStringArray("attack_component", "movement_component", "health_component", "hurtbox_component", "billboard_container", "troop_sprite") groups=["troop"]]
 script = ExtResource("1_ficlf")
 attack_component = NodePath("Components/AttackComponent")
 movement_component = NodePath("Components/MovementComponent")
 health_component = NodePath("Components/HealthComponent")
 hurtbox_component = NodePath("Components/HurtboxComponent")
-stats = ExtResource("2_gq62g")
+billboard_container = NodePath("BillboardContainer")
+troop_sprite = NodePath("BillboardContainer/TroopSprite")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1434069087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_ltak4")
 
-[node name="TroopSprite" type="Sprite3D" parent="." unique_id=677396161 node_paths=PackedStringArray("troop")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 2.0377162, 0)
-material_override = SubResource("ShaderMaterial_gq62g")
+[node name="BillboardContainer" type="Node3D" parent="." unique_id=432710399]
+script = ExtResource("2_gq62g")
+
+[node name="TroopSprite" type="Sprite3D" parent="BillboardContainer" unique_id=677396161]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
+material_override = SubResource("ShaderMaterial_bkt44")
 shaded = true
 alpha_cut = 1
 texture = ExtResource("4_gq62g")
 script = ExtResource("5_20idf")
-troop = NodePath("..")
+
+[node name="Crossbow" type="Sprite3D" parent="BillboardContainer" unique_id=1439347708]
+transform = Transform3D(0.020941189, -0.49956128, 0, 0.49956128, 0.020941189, 0, 0, 0, 0.5, -0.338, 0.959, 0.01)
+alpha_cut = 1
+render_priority = 1
+texture = ExtResource("10_gq62g")
+hframes = 2
 
 [node name="Components" type="Node3D" parent="." unique_id=876570113]
 
@@ -256,10 +73,11 @@ attack_component = NodePath("../AttackComponent")
 [node name="HealthComponent" type="Node" parent="Components" unique_id=385198453]
 script = ExtResource("7_usihm")
 
-[node name="AttackComponent" type="Node" parent="Components" unique_id=1899595640 node_paths=PackedStringArray("movement_component", "troop")]
+[node name="AttackComponent" type="Node" parent="Components" unique_id=1899595640 node_paths=PackedStringArray("movement_component", "troop", "animation_player")]
 script = ExtResource("8_8veua")
 movement_component = NodePath("../MovementComponent")
 troop = NodePath("../..")
+animation_player = NodePath("../../AnimationPlayer")
 
 [node name="AttackCooldownTimer" type="Timer" parent="Components/AttackComponent" unique_id=1060716552]
 
@@ -274,17 +92,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_nxxdp")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1856335308]
-libraries/ = SubResource("AnimationLibrary_4ms8c")
+libraries/ = ExtResource("11_bkt44")
 autoplay = &"idle"
 speed_scale = 2.0
-
-[node name="Crossbow" type="Sprite3D" parent="." unique_id=1439347708]
-transform = Transform3D(0.03662769, -0.9388941, 0, 0.8737697, 0.03935765, 0, 0, 0, 0.29999992, 1.3922558, 2.727453, 0.17143846)
-sorting_offset = 55555556.0
-billboard = 1
-alpha_cut = 1
-texture = ExtResource("10_gq62g")
-hframes = 2
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="Components/AttackComponent/AttackCooldownTimer" to="Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]
