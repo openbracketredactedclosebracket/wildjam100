@@ -84,6 +84,7 @@ nodes/IdleTimeScale/position = Vector2(420, 1460)
 node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"WalkTimeScale", &"transition", 1, &"IdleTimeScale", &"attack_one_shot", 0, &"transition", &"attack_one_shot", 1, &"AttackTimeScale", &"AttackTimeScale", 0, &"attack", &"WalkTimeScale", 0, &"walk", &"IdleTimeScale", 0, &"idle"]
 
 [node name="BaseTroop" type="CharacterBody3D" unique_id=729959948 node_paths=PackedStringArray("billboard_container", "troop_sprite", "weapon_pivot", "attack_component", "movement_component", "health_component", "hurtbox_component") groups=["troop"]]
+collision_mask = 0
 script = ExtResource("1_ficlf")
 billboard_container = NodePath("BillboardContainer")
 troop_sprite = NodePath("BillboardContainer/TroopSprite")
