@@ -23,7 +23,7 @@ shape = SubResource("BoxShape3D_kasp2")
 script = ExtResource("3_722ds")
 
 [node name="Crossbow" type="Sprite3D" parent="BillboardContainer" unique_id=1330762769]
-transform = Transform3D(-2.1855694e-08, -0.5, 0, 0.5, -2.1855694e-08, 0, 0, 0, 0.5, 0, 0, 0)
+transform = Transform3D(-2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 0, 0, 0, 0.5, 0, 0, 0)
 alpha_cut = 1
 texture = ExtResource("4_02cby")
 

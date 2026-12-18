@@ -21,6 +21,7 @@ GameManager="*uid://dbh5yfvb68jqa"
 EventBus="*uid://bpr2u4cs2o3rh"
 AudioManager="*uid://b151nxbh51gch"
 MinigameManager="*uid://dirvnhx6x6wvm"
+Util="*uid://twoaxfeymspk"
 
 [display]
 

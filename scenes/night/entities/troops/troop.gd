@@ -4,6 +4,7 @@ extends BaseEntity
 
 @export var billboard_container: BillboardContainer
 @export var troop_sprite: Sprite3DOutlineShader
+@export var weapon_pivot: Node3D
 
 @export var stats: TroopStats
 
@@ -19,6 +20,8 @@ var last_valid_position: Vector3
 @onready var animation_tree: AnimationTree = $AnimationTree
 
 func _ready() -> void:
+	animation_tree.active = true
+	
 	attack_component.set_attacks(stats.attacks)
 	attack_component.attacked.connect(_on_attacked)
 	movement_component.set_speed(stats.movement_speed)
@@ -32,11 +35,17 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	_handle_sprite_flip()
+	_handle_weapon_rotation()
 	
 	if velocity.length() > 0.5:
-		animation_tree.set("parameters/Transition/transition_request", "walk")
+		animation_tree.set("parameters/transition/transition_request", "walk")
 	else:
-		animation_tree.set("parameters/Transition/transition_request", "idle")
+		animation_tree.set("parameters/transition/transition_request", "idle")
+
+
+func _handle_weapon_rotation() -> void:
+	weapon_pivot.rotation.z = abs(
+		Util.get_2d_direction_to(global_position, target_enemy.global_position).angle()+PI/2) - PI/2
 
 
 func _handle_sprite_flip() -> void:
@@ -44,10 +53,9 @@ func _handle_sprite_flip() -> void:
 		return
 	
 	var cam: Camera3D = get_viewport().get_camera_3d()
-	billboard_container.flip(
-		global_position.direction_to(
-			target_enemy.global_position).dot(
-				cam.global_transform.basis.x) > 0)
+	billboard_container.flip(global_position.direction_to(
+		target_enemy.global_position).dot(
+			cam.global_transform.basis.x) > 0)
 
 
 func get_current_health() -> int:
@@ -68,4 +76,4 @@ func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3,
 
 
 func _on_attacked() -> void:
-	animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	animation_tree.set("parameters/attack_one_shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)

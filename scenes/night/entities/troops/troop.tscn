@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/crossbow_troop/crossbow_troop.png" id="4_gq62g"]
 [ext_resource type="Script" uid="uid://pga1ructm8rn" path="res://scenes/night/entities/troops/sprite3d_outline_shader.gd" id="5_20idf"]
 [ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/night/entities/components/movement_component.gd" id="6_eftv5"]
+[ext_resource type="Script" uid="uid://dmqe22mxqj1b4" path="res://scenes/night/entities/troops/billboard_pivot.gd" id="6_lff05"]
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/night/entities/components/health_component.gd" id="7_usihm"]
 [ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="8_8veua"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="9_0cds6"]
@@ -32,11 +33,18 @@ shader_parameter/alphaThreshold = 0.2
 [sub_resource type="BoxShape3D" id="BoxShape3D_nxxdp"]
 size = Vector3(2, 3, 2)
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_20idf"]
+animation = &"attack"
+
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_bkt44"]
 filter_enabled = true
-filters = ["BillboardContainer/WeaponSprite:frame", "BillboardContainer/WeaponSprite:position", "BillboardContainer/WeaponSprite:rotation", "Components/AttackComponent"]
+filters = ["BillboardContainer/WeaponPivot/WeaponSprite:frame", "BillboardContainer/WeaponPivot/WeaponSprite:position", "BillboardContainer/WeaponPivot/WeaponSprite:rotation", "BillboardContainer/WeaponSprite:frame", "BillboardContainer/WeaponSprite:position", "BillboardContainer/WeaponSprite:rotation", "Components/AttackComponent"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_eftv5"]
+animation = &"idle"
 
 [sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_lff05"]
+xfade_time = 0.2
 input_0/name = "walk"
 input_0/auto_advance = false
 input_0/break_loop_at_end = false
@@ -46,34 +54,29 @@ input_1/auto_advance = false
 input_1/break_loop_at_end = false
 input_1/reset = true
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_20idf"]
-animation = &"attack"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_eftv5"]
-animation = &"idle"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_usihm"]
 animation = &"walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lff05"]
-graph_offset = Vector2(-405.68637, 455.85547)
+graph_offset = Vector2(-295.20868, 344.00333)
 nodes/output/position = Vector2(840, 760)
-nodes/Transition/node = SubResource("AnimationNodeTransition_lff05")
-nodes/Transition/position = Vector2(220, 780)
+nodes/transition/node = SubResource("AnimationNodeTransition_lff05")
+nodes/transition/position = Vector2(220, 780)
 nodes/walk/node = SubResource("AnimationNodeAnimation_usihm")
 nodes/walk/position = Vector2(-20, 760)
 nodes/idle/node = SubResource("AnimationNodeAnimation_eftv5")
 nodes/idle/position = Vector2(-20, 940)
-nodes/OneShot/node = SubResource("AnimationNodeOneShot_bkt44")
-nodes/OneShot/position = Vector2(540, 740)
+nodes/attack_one_shot/node = SubResource("AnimationNodeOneShot_bkt44")
+nodes/attack_one_shot/position = Vector2(540, 760)
 nodes/attack/node = SubResource("AnimationNodeAnimation_20idf")
 nodes/attack/position = Vector2(300, 1080)
-node_connections = [&"output", 0, &"OneShot", &"Transition", 0, &"walk", &"Transition", 1, &"idle", &"OneShot", 0, &"Transition", &"OneShot", 1, &"attack"]
+node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"walk", &"transition", 1, &"idle", &"attack_one_shot", 0, &"transition", &"attack_one_shot", 1, &"attack"]
 
-[node name="BaseTroop" type="CharacterBody3D" unique_id=729959948 node_paths=PackedStringArray("billboard_container", "troop_sprite", "attack_component", "movement_component", "health_component", "hurtbox_component") groups=["troop"]]
+[node name="BaseTroop" type="CharacterBody3D" unique_id=729959948 node_paths=PackedStringArray("billboard_container", "troop_sprite", "weapon_pivot", "attack_component", "movement_component", "health_component", "hurtbox_component") groups=["troop"]]
 script = ExtResource("1_ficlf")
 billboard_container = NodePath("BillboardContainer")
 troop_sprite = NodePath("BillboardContainer/TroopSprite")
+weapon_pivot = NodePath("BillboardContainer/WeaponPivot")
 attack_component = NodePath("Components/AttackComponent")
 movement_component = NodePath("Components/MovementComponent")
 health_component = NodePath("Components/HealthComponent")
@@ -94,8 +97,12 @@ alpha_cut = 1
 texture = ExtResource("4_gq62g")
 script = ExtResource("5_20idf")
 
-[node name="WeaponSprite" type="Sprite3D" parent="BillboardContainer" unique_id=1439347708]
-transform = Transform3D(0.020941189, -0.49956128, 0, 0.49956128, 0.020941189, 0, 0, 0, 0.5, -0.338, 0.959, 0.01)
+[node name="WeaponPivot" type="Node3D" parent="BillboardContainer" unique_id=271229863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.766, 0.01)
+script = ExtResource("6_lff05")
+
+[node name="WeaponSprite" type="Sprite3D" parent="BillboardContainer/WeaponPivot" unique_id=1439347708]
+transform = Transform3D(0.020941189, -0.49956128, 0, 0.49956128, 0.020941189, 0, 0, 0, 0.5, -0.338, 0, 0)
 alpha_cut = 1
 render_priority = 1
 texture = ExtResource("10_gq62g")
@@ -136,16 +143,17 @@ autoplay = &"idle"
 speed_scale = 2.0
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=702144978]
+active = false
 tree_root = SubResource("AnimationNodeBlendTree_lff05")
 anim_player = NodePath("../AnimationPlayer")
-parameters/Transition/current_state = "walk"
-parameters/Transition/transition_request = ""
-parameters/Transition/current_index = 0
-parameters/Transition/observer = null
-parameters/OneShot/active = false
-parameters/OneShot/internal_active = false
-parameters/OneShot/request = 0
-parameters/OneShot/observer = null
+parameters/transition/current_state = "idle"
+parameters/transition/transition_request = ""
+parameters/transition/current_index = 1
+parameters/transition/observer = null
+parameters/attack_one_shot/active = false
+parameters/attack_one_shot/internal_active = false
+parameters/attack_one_shot/request = 0
+parameters/attack_one_shot/observer = null
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="Components/AttackComponent/AttackCooldownTimer" to="Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]

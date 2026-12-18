@@ -66,7 +66,6 @@ func melee_attack() -> void:
 func ranged_attack() -> void:
 	var arrow: Node3D = _create_weapon()
 	arrow.velocity = troop.global_position.direction_to(troop.target_enemy.position) * 10
-	arrow.flip(billboard_container.is_flipped)
 	
 	# Just in case it's not freed after some time...
 	await get_tree().create_timer(5).timeout
