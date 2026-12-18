@@ -7,7 +7,7 @@
 radius = 67.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_a4cr3"]
-radius = 72.0
+radius = 78.0
 
 [node name="MinigameObject" type="RigidBody2D" unique_id=1722580786]
 gravity_scale = 0.5

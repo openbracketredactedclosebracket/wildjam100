@@ -27,8 +27,11 @@ func drop():
 	lock_rotation = false
 	freeze = false
 	dropping = true
-
+	
 func _on_area_2d_body_entered(body: Node2D) -> void:
+	_try_merge(body)
+
+func _try_merge(body):
 	if body == self || not (body is MinigameObject):
 		return
 	
@@ -45,3 +48,10 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 func _render():
 	sprite.texture = data.image
+	is_merging = false
+	
+	for body in area.get_overlapping_bodies():
+		if body != self and body is MinigameObject and not body.is_queued_for_deletion():
+			if body.data.progression == data.progression:
+				call_deferred("_try_merge", body)
+				break
