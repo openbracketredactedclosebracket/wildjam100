@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dbma73j5f37xi"]
+
+[ext_resource type="PackedScene" uid="uid://cksaaxouugt7q" path="res://assets/meshes/enemy_lightbulb.fbx" id="1_b41jn"]
+[ext_resource type="Texture2D" uid="uid://bsrn8ixd0d1o1" path="res://assets/textures/enemy_lightbulb_tex.png" id="2_od53w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0b6uw"]
+transparency = 1
+albedo_texture = ExtResource("2_od53w")
+
+[node name="enemy_lightbulb" unique_id=230977834 instance=ExtResource("1_b41jn")]
+
+[node name="Cube_001" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(883351417) index="0" unique_id=1851527582]
+material_override = SubResource("StandardMaterial3D_0b6uw")
+transparency = 1.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="1" unique_id=1135663146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.981378, 4.7186174, 0.92294514)
+light_color = Color(1, 0.66920495, 0.43032998, 1)
+light_energy = 12.755
+light_indirect_energy = 1.48
+light_volumetric_fog_energy = 1.457
+light_size = 0.05
+light_specular = 1.349
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." index="2" unique_id=1645787174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1674695, 3.9248176, 0.8930867)
+light_color = Color(1, 0.66920495, 0.43032998, 1)
+light_energy = 1.718
+light_indirect_energy = 1.48
+light_volumetric_fog_energy = 1.457
+light_size = 0.05
+light_specular = 1.349
