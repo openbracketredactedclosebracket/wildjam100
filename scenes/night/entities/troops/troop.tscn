@@ -16,7 +16,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
 size = Vector3(2, 3, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bkt44"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lff05"]
 render_priority = 0
 shader = ExtResource("3_bkt44")
 shader_parameter/sprite_texture = ExtResource("4_gq62g")
@@ -64,7 +64,6 @@ input_1/reset = true
 animation = &"walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lff05"]
-graph_offset = Vector2(-394.41605, 573.7616)
 nodes/output/position = Vector2(1240, 1380)
 nodes/transition/node = SubResource("AnimationNodeTransition_lff05")
 nodes/transition/position = Vector2(640, 1280)
@@ -103,7 +102,7 @@ script = ExtResource("2_gq62g")
 
 [node name="TroopSprite" type="Sprite3D" parent="BillboardContainer" unique_id=677396161]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_bkt44")
+material_override = SubResource("ShaderMaterial_lff05")
 shaded = true
 alpha_cut = 1
 texture = ExtResource("4_gq62g")
