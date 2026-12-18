@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://xei1ewx5y5nm"]
+
+[ext_resource type="Shader" uid="uid://5i7xcxh1aa51" path="res://new_shader.gdshader" id="1_hrgg8"]
+
+[sub_resource type="Animation" id="Animation_hrgg8"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_gpt32"]
+resource_name = "play_anim"
+step = 0.1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nmbpp"]
+_data = {
+&"RESET": SubResource("Animation_hrgg8"),
+&"play_anim": SubResource("Animation_gpt32")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3oreg"]
+render_priority = 0
+shader = ExtResource("1_hrgg8")
+shader_parameter/modulate = Color(0.19946274, 0.35034776, 0.8203125, 1)
+shader_parameter/inner_radius = 0.12800000608
+shader_parameter/outer_radius = 0.2930000139175
+shader_parameter/smoothness = 0.0430000020425
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hx8n0"]
+material = SubResource("ShaderMaterial_3oreg")
+
+[node name="move_target" type="Node3D" unique_id=1946422434]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=576092465]
+libraries/ = SubResource("AnimationLibrary_nmbpp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=869639581]
+mesh = SubResource("PlaneMesh_hx8n0")
