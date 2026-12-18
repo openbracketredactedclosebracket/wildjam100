@@ -65,9 +65,8 @@ hframes = 2
 
 [node name="Components" type="Node3D" parent="." unique_id=876570113]
 
-[node name="MovementComponent" type="Node" parent="Components" unique_id=367180843 node_paths=PackedStringArray("troop", "attack_component")]
+[node name="MovementComponent" type="Node" parent="Components" unique_id=367180843 node_paths=PackedStringArray("attack_component")]
 script = ExtResource("7_s20kn")
-troop = NodePath("../..")
 attack_component = NodePath("../AttackComponent")
 
 [node name="HealthComponent" type="Node" parent="Components" unique_id=385198453]

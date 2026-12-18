@@ -8,20 +8,37 @@ signal attacked
 @export var animation_player: AnimationPlayer
 @export var billboard_container: BillboardContainer
 
+var active: bool
+
 var attacks: Array[AttackData]
 var current_attack: AttackData
 
 var current_weapon: Node3D
 
+var is_in_range: bool = false:
+	set(value):
+		if is_in_range != value:
+			if value == true:
+				_on_entered_attack_range()
+			else:
+				_on_exited_attack_range()
+		is_in_range = value
+
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
 
 
 func _ready() -> void:
-	movement_component.entered_attack_range.connect(_on_entered_attack_range)
-	movement_component.exited_attack_range.connect(_on_exited_attack_range)
 	EventBus.boss_died.connect(_on_boss_died)
 	
 	set_current_attack()
+
+
+func _physics_process(_delta: float) -> void:
+	if not active: return
+	
+	if troop and troop.target_enemy:
+		is_in_range = troop.global_position.distance_to(
+			troop.target_enemy.global_position) < current_attack.attack_range
 
 
 func set_current_attack() -> void:
@@ -48,6 +65,7 @@ func _on_attack_cooldown_timer_timeout() -> void:
 
 
 func attack() -> void:
+	if not active: return
 	attacked.emit()
 
 
@@ -89,3 +107,7 @@ func _on_boss_died() -> void:
 
 func set_attacks(p_attacks: Array[AttackData]) -> void:
 	attacks = p_attacks
+
+
+func set_active(p_active: bool) -> void:
+	active = p_active

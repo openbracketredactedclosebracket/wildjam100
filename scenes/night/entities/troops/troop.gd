@@ -13,8 +13,6 @@ var target_enemy: Node3D:
 		target_enemy = value
 		_on_enemy_changed()
 
-var active: bool = false
-
 var last_valid_position: Vector3
 
 @onready var animation_tree: AnimationTree = $AnimationTree
@@ -24,7 +22,6 @@ func _ready() -> void:
 	
 	attack_component.set_attacks(stats.attacks)
 	attack_component.attacked.connect(_on_attacked)
-	movement_component.set_speed(stats.movement_speed)
 	health_component.set_max_health(stats.max_health)
 	
 	troop_sprite.texture = stats.entity_texture

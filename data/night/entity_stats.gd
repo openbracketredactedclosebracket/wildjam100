@@ -10,3 +10,4 @@ extends Resource
 @export var movement_speed: float = 10.0
 
 @export var attacks: Array[AttackData]
+@export var movement_strategies: Array[MovementStrategy]

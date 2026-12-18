@@ -14,8 +14,8 @@ size = Vector3(1, 4, 3)
 
 [node name="Boss" type="CharacterBody3D" unique_id=454112128 node_paths=PackedStringArray("health_component")]
 script = ExtResource("1_rpu1o")
-health_component = NodePath("Components/HealthComponent")
 stats = ExtResource("2_rpu1o")
+health_component = NodePath("Components/HealthComponent")
 
 [node name="Components" type="Node3D" parent="." unique_id=1980083177]
 

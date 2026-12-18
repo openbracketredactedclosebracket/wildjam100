@@ -1,0 +1,22 @@
+class_name ChaseStrategy
+extends MovementStrategy
+
+@export var speed: float = 10.0
+
+func calculate_velocity(entity: BaseEntity, delta: float, context: Dictionary = {}) -> Vector3:
+	var target_entity: BaseEntity = context.get("target")
+	var nav_agent: NavigationAgent3D = context.get("nav_agent")
+	var attack_range: float = context.get("attack_range", 10.0)
+	
+	if not target_entity:
+		return Vector3.ZERO
+	
+	nav_agent.target_position = target_entity.global_position
+	nav_agent.target_desired_distance = attack_range
+	
+	if not nav_agent.is_navigation_finished():
+		var destination := nav_agent.get_next_path_position()
+		var direction = entity.global_position.direction_to(destination)
+		return Vector3(direction.x, 0, direction.z) * speed
+	else:
+		return lerp(entity.velocity, Vector3.ZERO, delta * 10)

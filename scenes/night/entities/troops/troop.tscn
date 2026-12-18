@@ -123,9 +123,9 @@ frame = 1
 
 [node name="Components" type="Node3D" parent="." unique_id=876570113]
 
-[node name="MovementComponent" type="Node" parent="Components" unique_id=367180843 node_paths=PackedStringArray("troop", "attack_component", "navigation_agent_3d")]
+[node name="MovementComponent" type="Node" parent="Components" unique_id=367180843 node_paths=PackedStringArray("entity", "attack_component", "navigation_agent_3d")]
 script = ExtResource("6_eftv5")
-troop = NodePath("../..")
+entity = NodePath("../..")
 attack_component = NodePath("../AttackComponent")
 navigation_agent_3d = NodePath("../../NavigationAgent3D")
 

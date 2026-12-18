@@ -1,7 +1,6 @@
 class_name Boss
-extends CharacterBody3D
+extends BaseEntity
 
-@export var health_component: HealthComponent
 @export var stats: BossStats
 
 
