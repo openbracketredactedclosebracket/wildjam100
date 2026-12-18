@@ -44,8 +44,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func _handle_weapon_rotation() -> void:
-	weapon_pivot.rotation.z = abs(
-		Util.get_2d_direction_to(global_position, target_enemy.global_position).angle()+PI/2) - PI/2
+	var dir := Util.get_2d_direction_to(global_position, target_enemy.global_position)
+	weapon_pivot.rotation.z = Vector2(abs(dir.x), dir.y).angle()
 
 
 func _handle_sprite_flip() -> void:

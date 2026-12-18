@@ -10,5 +10,5 @@ attack_range = 12.0
 attack_cooldown = 1.5
 attack_type = 1
 weapon_scene = ExtResource("2_woc1t")
-weapon_offset = Vector3(0, 1.4, 0)
+weapon_offset = Vector3(0, 1, 0)
 metadata/_custom_type_script = "uid://cx1f20ot5y8kj"

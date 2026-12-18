@@ -33,12 +33,18 @@ shader_parameter/alphaThreshold = 0.2
 [sub_resource type="BoxShape3D" id="BoxShape3D_nxxdp"]
 size = Vector3(2, 3, 2)
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_eftv5"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_20idf"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_lff05"]
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_20idf"]
 animation = &"attack"
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_bkt44"]
-filter_enabled = true
-filters = ["BillboardContainer/WeaponPivot/WeaponSprite:frame", "BillboardContainer/WeaponPivot/WeaponSprite:position", "BillboardContainer/WeaponPivot/WeaponSprite:rotation", "BillboardContainer/WeaponSprite:frame", "BillboardContainer/WeaponSprite:position", "BillboardContainer/WeaponSprite:rotation", "Components/AttackComponent"]
+filters = ["BillboardContainer/WeaponSprite:frame", "BillboardContainer/WeaponSprite:position", "BillboardContainer/WeaponSprite:rotation"]
+mix_mode = 1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_eftv5"]
 animation = &"idle"
@@ -58,19 +64,25 @@ input_1/reset = true
 animation = &"walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lff05"]
-graph_offset = Vector2(-295.20868, 344.00333)
-nodes/output/position = Vector2(840, 760)
+graph_offset = Vector2(-394.41605, 573.7616)
+nodes/output/position = Vector2(1240, 1380)
 nodes/transition/node = SubResource("AnimationNodeTransition_lff05")
-nodes/transition/position = Vector2(220, 780)
+nodes/transition/position = Vector2(640, 1280)
 nodes/walk/node = SubResource("AnimationNodeAnimation_usihm")
-nodes/walk/position = Vector2(-20, 760)
+nodes/walk/position = Vector2(200, 1280)
 nodes/idle/node = SubResource("AnimationNodeAnimation_eftv5")
-nodes/idle/position = Vector2(-20, 940)
+nodes/idle/position = Vector2(200, 1480)
 nodes/attack_one_shot/node = SubResource("AnimationNodeOneShot_bkt44")
-nodes/attack_one_shot/position = Vector2(540, 760)
+nodes/attack_one_shot/position = Vector2(920, 1440)
 nodes/attack/node = SubResource("AnimationNodeAnimation_20idf")
-nodes/attack/position = Vector2(300, 1080)
-node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"walk", &"transition", 1, &"idle", &"attack_one_shot", 0, &"transition", &"attack_one_shot", 1, &"attack"]
+nodes/attack/position = Vector2(200, 1680)
+nodes/AttackTimeScale/node = SubResource("AnimationNodeTimeScale_eftv5")
+nodes/AttackTimeScale/position = Vector2(420, 1680)
+nodes/WalkTimeScale/node = SubResource("AnimationNodeTimeScale_lff05")
+nodes/WalkTimeScale/position = Vector2(420, 1280)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_20idf")
+nodes/IdleTimeScale/position = Vector2(420, 1460)
+node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"WalkTimeScale", &"transition", 1, &"IdleTimeScale", &"attack_one_shot", 0, &"transition", &"attack_one_shot", 1, &"AttackTimeScale", &"AttackTimeScale", 0, &"attack", &"WalkTimeScale", 0, &"walk", &"IdleTimeScale", 0, &"idle"]
 
 [node name="BaseTroop" type="CharacterBody3D" unique_id=729959948 node_paths=PackedStringArray("billboard_container", "troop_sprite", "weapon_pivot", "attack_component", "movement_component", "health_component", "hurtbox_component") groups=["troop"]]
 script = ExtResource("1_ficlf")
@@ -107,6 +119,7 @@ alpha_cut = 1
 render_priority = 1
 texture = ExtResource("10_gq62g")
 hframes = 2
+frame = 1
 
 [node name="Components" type="Node3D" parent="." unique_id=876570113]
 
@@ -140,7 +153,6 @@ shape = SubResource("BoxShape3D_nxxdp")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1856335308]
 libraries/ = ExtResource("11_bkt44")
 autoplay = &"idle"
-speed_scale = 2.0
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=702144978]
 active = false
@@ -154,6 +166,9 @@ parameters/attack_one_shot/active = false
 parameters/attack_one_shot/internal_active = false
 parameters/attack_one_shot/request = 0
 parameters/attack_one_shot/observer = null
+parameters/AttackTimeScale/scale = 2.0
+parameters/WalkTimeScale/scale = 2.0
+parameters/IdleTimeScale/scale = 2.0
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="Components/AttackComponent/AttackCooldownTimer" to="Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]

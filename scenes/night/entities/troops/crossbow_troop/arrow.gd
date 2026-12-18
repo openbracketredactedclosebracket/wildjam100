@@ -1,6 +1,7 @@
 class_name Arrow
 extends Weapon
 
+@export var crossbow_sprite: Sprite3D
 @onready var billboard_container: BillboardContainer = $BillboardContainer
 
 
