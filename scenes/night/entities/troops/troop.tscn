@@ -64,6 +64,7 @@ input_1/reset = true
 animation = &"walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lff05"]
+graph_offset = Vector2(-398.0353, 503.19116)
 nodes/output/position = Vector2(1240, 1380)
 nodes/transition/node = SubResource("AnimationNodeTransition_lff05")
 nodes/transition/position = Vector2(640, 1280)

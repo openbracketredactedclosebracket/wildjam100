@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c0mwxjtnbvdsh" path="res://scenes/night/entities/boss/boss.tscn" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://jfxsvwfoekc1" path="res://scenes/night/night_main.gd" id="1_tbgi4"]
 [ext_resource type="Script" uid="uid://5dt57oe82isb" path="res://scenes/night/placement_manager.gd" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://m7d812dw1s2f" path="res://scenes/night/camera_pivot.gd" id="2_keu6l"]
 [ext_resource type="PackedScene" uid="uid://ciiuixp0hkrsq" path="res://scenes/night/ui/ui.tscn" id="4_8723j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
@@ -29,11 +30,17 @@ albedo_color = Color(0.43300003, 1, 0.37, 1)
 script = ExtResource("1_tbgi4")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1945293081]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0, 0)
+script = ExtResource("2_keu6l")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1338311296]
-transform = Transform3D(0.7071068, 0.40557984, -0.5792279, 0, 0.81915206, 0.57357645, 0.7071068, -0.40557984, 0.5792279, -50, 50, 50)
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 50, 70)
 projection = 1
 size = 35.0
+
+[node name="ResetTimer" type="Timer" parent="CameraPivot" unique_id=1104793540]
+wait_time = 5.0
+autostart = true
 
 [node name="LightingStuff" type="Node" parent="." unique_id=1620546474]
 
@@ -71,3 +78,5 @@ material = SubResource("StandardMaterial3D_0wfyh")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D" unique_id=2029528350]
 transform = Transform3D(11.348694, 0, 0, 0, 2.8929749, 0, 0, 0, 14.103943, -15.097931, 1.0970917, 0)
+
+[connection signal="timeout" from="CameraPivot/ResetTimer" to="CameraPivot" method="_on_reset_timer_timeout"]
