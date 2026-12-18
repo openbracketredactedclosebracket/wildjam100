@@ -64,7 +64,6 @@ input_1/reset = true
 animation = &"walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lff05"]
-graph_offset = Vector2(-398.0353, 503.19116)
 nodes/output/position = Vector2(1240, 1380)
 nodes/transition/node = SubResource("AnimationNodeTransition_lff05")
 nodes/transition/position = Vector2(640, 1280)
@@ -123,10 +122,11 @@ frame = 1
 
 [node name="Components" type="Node3D" parent="." unique_id=876570113]
 
-[node name="MovementComponent" type="Node" parent="Components" unique_id=367180843 node_paths=PackedStringArray("troop", "attack_component")]
+[node name="MovementComponent" type="Node" parent="Components" unique_id=367180843 node_paths=PackedStringArray("troop", "attack_component", "navigation_agent_3d")]
 script = ExtResource("6_eftv5")
 troop = NodePath("../..")
 attack_component = NodePath("../AttackComponent")
+navigation_agent_3d = NodePath("../../NavigationAgent3D")
 
 [node name="HealthComponent" type="Node" parent="Components" unique_id=385198453]
 script = ExtResource("7_usihm")
@@ -169,6 +169,10 @@ parameters/attack_one_shot/observer = null
 parameters/AttackTimeScale/scale = 2.0
 parameters/WalkTimeScale/scale = 2.0
 parameters/IdleTimeScale/scale = 2.0
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1340410864]
+avoidance_enabled = true
+debug_enabled = true
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="Components/AttackComponent/AttackCooldownTimer" to="Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]

@@ -59,15 +59,13 @@ func _process(delta: float) -> void:
 	zoom_target = clampf(zoom_target, min_zoom, max_zoom)
 	camera_3d.size = lerpf(
 		camera_3d.size, zoom_target, delta * zoom_smoothing * smoothing_multiplier)
-	
-	if movement_direction or rotation_direction or zoom_direction:
-		restart_timer()
 
 
 func restart_timer() -> void:
 	reset_timer.start()
 
 
+## Resets the camera to the default position.
 func _on_reset_timer_timeout() -> void:
 	move_target = original_position
 	rotation_target = original_rotation
@@ -76,4 +74,8 @@ func _on_reset_timer_timeout() -> void:
 	smoothing_multiplier = 0.5
 	await get_tree().create_timer(1).timeout
 	smoothing_multiplier = 1.0
-	
+
+
+func _input(_event: InputEvent) -> void:
+	# Doing literally any input will restart the reset timer
+	restart_timer()

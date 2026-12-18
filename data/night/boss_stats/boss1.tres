@@ -6,9 +6,9 @@
 
 [resource]
 script = ExtResource("2_5l3yk")
-boss_name = "Smoke Horse"
 boss_model = ExtResource("2_25h8k")
 boss_offset = Vector3(0, -1.744, 0)
 boss_scale = Vector3(2, 2, 2)
+entity_name = "Smoke Horse"
 max_health = 200
 metadata/_custom_type_script = "uid://hgmc3qc8xpkv"

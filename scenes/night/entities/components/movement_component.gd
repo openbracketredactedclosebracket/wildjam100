@@ -6,6 +6,7 @@ signal exited_attack_range
 
 @export var troop: Troop
 @export var attack_component: AttackComponent
+@export var navigation_agent_3d: NavigationAgent3D
 
 var speed: float = 10.0
 var target_entity: CharacterBody3D
@@ -13,18 +14,21 @@ var target_entity: CharacterBody3D
 var in_attack_range: bool
 
 func _physics_process(delta: float) -> void:
-	if not troop.active:
+	if not troop.active or not target_entity:
 		return
 	
-	if troop.global_position.distance_to(target_entity.global_position) > \
-			attack_component.current_attack.attack_range:
+	navigation_agent_3d.target_position = target_entity.global_position
+	navigation_agent_3d.target_desired_distance = attack_component.current_attack.attack_range
+	
+	if not navigation_agent_3d.is_navigation_finished():
 		if in_attack_range:
 			in_attack_range = false
 			exited_attack_range.emit()
 		
-		# Move troop towards enemy, ignoring y direction
-		var dir := troop.global_position.direction_to(target_entity.global_position)
-		troop.velocity = Vector3(dir.x, 0, dir.z) * speed
+		var destination := navigation_agent_3d.get_next_path_position()
+		var direction = troop.global_position.direction_to(destination)
+		
+		troop.velocity = Vector3(direction.x, 0, direction.z) * speed
 	else:
 		if not in_attack_range:
 			in_attack_range = true
