@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cewnmg0aqbpuj"]
 
 [ext_resource type="PackedScene" uid="uid://cu2o63jo802b7" path="res://assets/meshes/enemy_smokehorse.fbx" id="1_4pqgr"]
-[ext_resource type="Texture2D" uid="uid://cfftutnmcregi" path="res://assets/meshes/smoke_horse_tex.png" id="2_iyvve"]
+[ext_resource type="Texture2D" uid="uid://cfftutnmcregi" path="res://assets/textures/smoke_horse_tex.png" id="2_iyvve"]
 [ext_resource type="Shader" uid="uid://2asnhee3kjws" path="res://assets/shaders/smoke_shader.tres" id="3_cbf3l"]
 [ext_resource type="Texture2D" uid="uid://b8juewm53y3mm" path="res://assets/shaders/T_Noise_001R.png" id="4_jthqg"]
 [ext_resource type="ArrayMesh" uid="uid://b5cbbkq3xbsbv" path="res://assets/meshes/static_cloud.obj" id="5_lyltu"]
