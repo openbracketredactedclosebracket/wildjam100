@@ -30,3 +30,10 @@ shape = SubResource("RectangleShape2D_cvwox")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ContainerTemp/Area2D3" unique_id=578400863]
 position = Vector2(638, 705.5)
 shape = SubResource("RectangleShape2D_4vm41")
+
+[node name="Area2D4" type="StaticBody2D" parent="ContainerTemp" unique_id=286626508]
+position = Vector2(-2, -712)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContainerTemp/Area2D4" unique_id=2036393885]
+position = Vector2(638, 705.5)
+shape = SubResource("RectangleShape2D_4vm41")

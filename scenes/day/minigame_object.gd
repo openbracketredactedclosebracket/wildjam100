@@ -16,6 +16,11 @@ func _ready() -> void:
 	dropping = false
 	freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
 	
+	set_collision_layer_value(1, false)
+	set_collision_mask_value(1, false)
+	area.monitoring = false
+	area.monitorable = false
+	
 	data = MinigameManager.datas[randi_range(0, 1)]
 	_render()
 	print("picked: " + data.object_name)
@@ -27,6 +32,11 @@ func drop():
 	lock_rotation = false
 	freeze = false
 	dropping = true
+	
+	set_collision_layer_value(1, true)
+	set_collision_mask_value(1, true)
+	area.monitoring = true
+	area.monitorable = true
 	
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	_try_merge(body)
@@ -50,8 +60,12 @@ func _render():
 	sprite.texture = data.image
 	is_merging = false
 	
+	if area.monitoring == false: 
+		return
+	
 	for body in area.get_overlapping_bodies():
 		if body != self and body is MinigameObject and not body.is_queued_for_deletion():
 			if body.data.progression == data.progression:
 				call_deferred("_try_merge", body)
 				break
+	

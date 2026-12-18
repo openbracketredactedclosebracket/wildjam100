@@ -40,11 +40,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if to_be_dropped != null:
 		if event is InputEventMouseButton:
 			if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-					to_be_dropped.drop()
+				to_be_dropped.drop()
+		if event is InputEventKey and event.pressed:
+			if event.keycode == KEY_Q:
+				MinigameManager.rotate_gravity(-PI/2.0)
+			elif event.keycode == KEY_E:
+				MinigameManager.rotate_gravity((PI/2.0))
 			
 
 func spawn_new_object():
 	to_be_dropped = OBJECT.instantiate()
-	to_be_dropped.position = Vector2i(clamp(get_global_mouse_position().x, 100.0, 1100.0), 0)
+	to_be_dropped.position = Vector2i(clamp(get_global_mouse_position().x, 100.0, 1100.0), 200)
 	add_child(to_be_dropped)
+	
+	
 	MinigameManager.add_to_objects(to_be_dropped)

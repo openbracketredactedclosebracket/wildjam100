@@ -1,7 +1,9 @@
-extends Node
+extends Node2D
 
 @export var datas : Array[MinigameObjectData]
 @onready var maxProgression = datas.size() - 1
+var gravity_dir: Vector2 = Vector2.DOWN
+
 
 var current_objects : Array[MinigameObject]
 
@@ -16,3 +18,14 @@ func all_objects_stop_moving() -> bool:
 		if is_instance_valid(object) and object.linear_velocity.length() >= 5.0:
 			return false
 	return true
+
+func rotate_gravity(r : float):
+	gravity_dir = gravity_dir.rotated(r).round()
+	PhysicsServer2D.area_set_param(get_world_2d().space, PhysicsServer2D.AREA_PARAM_GRAVITY_VECTOR,
+	gravity_dir
+	)
+	
+	for object in current_objects:
+		if is_instance_valid(object):
+			object.sleeping = false
+	
