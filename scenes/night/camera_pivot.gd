@@ -24,7 +24,6 @@ var zoom_smoothing: float = 10.0
 
 var smoothing_multiplier: float = 1.0
 
-
 var mouse_sensitivity: float = 0.2
 
 @onready var reset_timer: Timer = $ResetTimer

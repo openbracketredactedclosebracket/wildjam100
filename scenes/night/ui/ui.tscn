@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://byn44dkx85xnk" path="res://scenes/night/ui/boss_health.gd" id="1_3mby6"]
 [ext_resource type="PackedScene" uid="uid://ce54hdn21uj5x" path="res://scenes/night/ui/troop_selection.tscn" id="2_pfa80"]
+[ext_resource type="Script" uid="uid://b10d6e5k2af8i" path="res://scenes/night/ui/troop_selections.gd" id="2_ud2wd"]
 [ext_resource type="Script" uid="uid://bjm2tw2a4s6a3" path="res://scenes/night/entities/troops/troop_stack.gd" id="3_s0hds"]
 [ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/night/troop_stats/crossbow/crossbow.tres" id="4_ud2wd"]
 [ext_resource type="Resource" uid="uid://dps5fcwrgi28y" path="res://data/night/troop_stats/heavy_sword/heavy_sword.tres" id="5_oo1fw"]
@@ -10,6 +11,7 @@
 [ext_resource type="Script" uid="uid://4eroq5m7s625" path="res://scenes/night/ui/reload_button.gd" id="7_4h2ki"]
 [ext_resource type="PackedScene" uid="uid://ct06a4kv1oyl5" path="res://scenes/night/entities/troops/heavy_sword_troop/heavy_sword_troop.tscn" id="7_ud2wd"]
 [ext_resource type="Script" uid="uid://44wna71gq3hs" path="res://scenes/night/ui/stats_container.gd" id="8_7s3ec"]
+[ext_resource type="Script" uid="uid://c5mpmaj4swgme" path="res://scenes/night/ui/selection_rect.gd" id="12_oo1fw"]
 
 [sub_resource type="Gradient" id="Gradient_sgp6g"]
 offsets = PackedFloat32Array(0)
@@ -192,12 +194,16 @@ theme_override_font_sizes/font_size = 36
 text = "TROOPS"
 horizontal_alignment = 1
 
-[node name="TroopSelection" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=1595940209 instance=ExtResource("2_pfa80")]
+[node name="TroopSelections" type="VBoxContainer" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=1152930230]
+layout_mode = 2
+script = ExtResource("2_ud2wd")
+
+[node name="TroopSelection" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer/TroopSelections" unique_id=1595940209 instance=ExtResource("2_pfa80")]
 layout_mode = 2
 troop_stack = SubResource("Resource_88q5l")
 troop_scene = ExtResource("5_s0hds")
 
-[node name="TroopSelection2" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=1441635879 instance=ExtResource("2_pfa80")]
+[node name="TroopSelection2" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer/TroopSelections" unique_id=1441635879 instance=ExtResource("2_pfa80")]
 layout_mode = 2
 troop_stack = SubResource("Resource_gwco1")
 troop_scene = ExtResource("7_ud2wd")
@@ -415,6 +421,11 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_choun")
 text = "X"
+
+[node name="SelectionRect" type="Control" parent="." unique_id=482677486]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("12_oo1fw")
 
 [connection signal="pressed" from="MarginContainer/AttackButton" to="MarginContainer/AttackButton" method="_on_pressed"]
 [connection signal="pressed" from="MarginContainer2/ReloadButton" to="MarginContainer2/ReloadButton" method="_on_pressed"]

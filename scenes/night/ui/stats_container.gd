@@ -22,11 +22,9 @@ func _ready() -> void:
 	position -= Vector2(0, size.y)
 
 
-func show_stats() -> void:
+func show_stats(troop: Troop) -> void:
 	if show_tween:
 		show_tween.kill()
-	
-	var troop := GameManager.selected_troop
 	
 	# Populate labels with information about the currently selected troop
 	troop_name_label.text = troop.stats.entity_name

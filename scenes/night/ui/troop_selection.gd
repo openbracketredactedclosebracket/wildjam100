@@ -13,11 +13,14 @@ func _ready() -> void:
 	EventBus.troop_placed.connect(_on_troop_placed)
 	troop_stack = troop_stack.duplicate()
 	
-	troop_name.text = troop_stack.stats.entity_name
+	var temp_troop := troop_scene.instantiate() as Troop
+	troop_name.text = temp_troop.get_stats().entity_name
+	
 	quantity.text = str(troop_stack.quantity)
 
-
 func _on_pressed() -> void:
+	if troop_stack.quantity <= 0:
+		return
 	GameManager.troop_selection = self
 	EventBus.troop_selected.emit()
 

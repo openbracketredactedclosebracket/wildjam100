@@ -15,13 +15,12 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
 size = Vector3(2, 3, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bkt44"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_35w2c"]
 render_priority = 0
 shader = ExtResource("3_ndlev")
 shader_parameter/sprite_texture = ExtResource("4_mirrc")
 shader_parameter/enable_billboard = false
 shader_parameter/enable_outline = true
-shader_parameter/line_color = Color(1, 1, 1, 1)
 shader_parameter/glowSize = 15.0
 shader_parameter/glowDensity = 3
 shader_parameter/glowRadialCoverage = 4
@@ -130,7 +129,8 @@ script = ExtResource("2_dpomg")
 
 [node name="TroopSprite" type="Sprite3D" parent="BillboardContainer" unique_id=677396161]
 transform = Transform3D(0.8, 1.1920929e-08, 0, -1.1920929e-08, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_bkt44")
+material_override = SubResource("ShaderMaterial_35w2c")
+instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 shaded = true
 alpha_cut = 1
 texture = ExtResource("4_mirrc")
@@ -197,6 +197,7 @@ parameters/IdleTimeScale/scale = 2.0
 avoidance_enabled = true
 debug_enabled = true
 
-[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="timeout" from="Components/AttackComponent/AttackCooldownTimer" to="Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]
 [connection signal="area_entered" from="Components/HurtboxComponent" to="Components/HurtboxComponent" method="_on_area_entered"]

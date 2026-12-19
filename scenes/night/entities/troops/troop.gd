@@ -6,15 +6,21 @@ extends BaseEntity
 @export var troop_sprite: Sprite3DOutlineShader
 @export var weapon_pivot: Node3D
 
+
 var target_enemy: Node3D:
 	set(value):
 		target_enemy = value
 		_on_enemy_changed()
 
+var is_mouse_inside: bool
 var is_selected: bool
 var last_valid_position: Vector3
 
+var selected_color: Color = Color(0.168, 0.719, 0.0, 1.0)
+var unselected_color: Color = Color(1.0, 1.0, 1.0, 1.0)
+
 @onready var animation_tree: AnimationTree = $AnimationTree
+@onready var cam: Camera3D = get_viewport().get_camera_3d()
 
 func _ready() -> void:
 	animation_tree.active = true
@@ -23,16 +29,14 @@ func _ready() -> void:
 	attack_component.attacked.connect(_on_attacked)
 	health_component.set_max_health(stats.max_health)
 	
-	target_enemy = GameManager.target_enemy
+	target_enemy = get_tree().get_first_node_in_group("boss")
 	movement_component.set_movement_strategy(stats.movement_strategies[0])
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	_handle_sprite_flip()
 	_handle_weapon_rotation()
-	if is_selected:
-		Util.move_troop_to_mouse_position(self, delta)
 	
 	if velocity.length() > 0.5:
 		animation_tree.set("parameters/transition/transition_request", "walk")
@@ -49,7 +53,6 @@ func _handle_sprite_flip() -> void:
 	if not target_enemy:
 		return
 	
-	var cam: Camera3D = get_viewport().get_camera_3d()
 	billboard_container.flip(global_position.direction_to(
 		target_enemy.global_position).dot(
 			cam.global_transform.basis.x) > 0)
@@ -62,22 +65,37 @@ func get_current_health() -> int:
 func _on_enemy_changed() -> void:
 	movement_component.set_target_entity(target_enemy)
 
-
-func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, 
-		_normal: Vector3, _shape_idx: int) -> void:
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed:
-				is_selected = true
-				GameManager.selected_troop = self
-				last_valid_position = position
-				EventBus.stats_show_requested.emit()
-			else:
-				is_selected = false
-
 func _on_attacked() -> void:
 	animation_tree.set("parameters/attack_one_shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 
 func get_stats() -> TroopStats:
 	return stats as TroopStats
+
+
+func is_in_selection_box(box: Rect2) -> bool:
+	if box.size:
+		var p := cam.unproject_position(global_position)
+		return box.has_point(p)
+	
+	return is_mouse_inside
+
+
+func select() -> void:
+	troop_sprite.set_instance_shader_parameter("line_color", selected_color)
+	add_to_group("selected_troop")
+	is_selected = true
+
+
+func deselect() -> void:
+	troop_sprite.set_instance_shader_parameter("line_color", unselected_color)
+	remove_from_group("selected_troop")
+	is_selected = false
+
+
+func _on_mouse_entered() -> void:
+	is_mouse_inside = true
+
+
+func _on_mouse_exited() -> void:
+	is_mouse_inside = false

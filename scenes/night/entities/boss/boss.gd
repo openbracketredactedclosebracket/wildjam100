@@ -2,9 +2,6 @@ class_name Boss
 extends BaseEntity
 
 
-func _enter_tree() -> void:
-	GameManager.target_enemy = self
-
 
 func _ready() -> void:
 	health_component.health_changed.connect(_on_health_changed)

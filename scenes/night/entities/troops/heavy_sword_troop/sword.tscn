@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://tas1r3oews8n" path="res://scenes/night/entities/troops/heavy_sword_troop/sword.gd" id="1_2hjeg"]
 [ext_resource type="Script" uid="uid://daul2jvnmaer7" path="res://scenes/night/entities/components/hitbox_component.gd" id="2_1pcjl"]
 [ext_resource type="Script" uid="uid://bolrict5nlshi" path="res://scenes/night/entities/troops/billboard_container.gd" id="3_m5ivh"]
-[ext_resource type="Texture2D" uid="uid://dejngpjpm4jht" path="res://assets/sprites/heavy_sword_troop/heavy_sword_weapon.png" id="4_2hjeg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kasp2"]
 size = Vector3(4, 1, 1)
@@ -26,4 +25,3 @@ script = ExtResource("3_m5ivh")
 [node name="Sword" type="Sprite3D" parent="BillboardContainer" unique_id=1654397237]
 transform = Transform3D(-2.1855694e-08, -0.5, 0, 0.5, -2.1855694e-08, 0, 0, 0, 0.5, -1.1499643, 0, 0)
 alpha_cut = 1
-texture = ExtResource("4_2hjeg")

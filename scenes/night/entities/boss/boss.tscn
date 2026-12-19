@@ -16,7 +16,7 @@ size = Vector3(3, 8, 7)
 size = Vector3(4, 9, 8)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_p26gw"]
-graph_offset = Vector2(-313.39786, 523.1039)
+graph_offset = Vector2(-507.10605, 153.27701)
 nodes/output/position = Vector2(1240, 1380)
 
 [node name="Boss" type="CharacterBody3D" unique_id=454112128 node_paths=PackedStringArray("attack_component", "movement_component", "health_component", "hurtbox_component") groups=["boss"]]
