@@ -29,6 +29,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					update_selected_units()
 				if get_tree().get_node_count_in_group("selected_troop") == 1:
 					stats_container.show_stats(get_tree().get_first_node_in_group("selected_troop"))
+				else:
+					stats_container.hide_stats()
 				queue_redraw()
 	
 	if is_selecting and event is InputEventMouseMotion:
