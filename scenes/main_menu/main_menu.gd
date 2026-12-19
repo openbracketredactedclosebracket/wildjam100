@@ -2,12 +2,24 @@ extends Control
 
 const MAIN = "uid://c5guxclukn7v6"
 
-@onready var preview_container: SubViewportContainer = $PreviewContainer
+@export var guidelines: Control
 
-var target_offset: Vector2
+var preview_target_offset: Vector2
 var position_smoothing: float = 5.0
 
+var page_index: int = 0:
+	set(value):
+		page_index = value
+		_on_page_index_changed()
+var page_offset: Vector2 = Vector2(-720 * tan(deg_to_rad(10)), 720)
+
+var page_tween: Tween
+
+@onready var ui: Control = $UI
+@onready var preview_container: SubViewportContainer = $PreviewContainer
+
 func _ready() -> void:
+	guidelines.hide()
 	SceneLoader.load_scene(MAIN, true)
 	AudioManager.play_music("uid://cwhce5bt1tv7n")
 
@@ -22,16 +34,33 @@ func _on_play_button_pressed() -> void:
 		SceneLoader.change_scene_to_resource()
 
 
+func _on_options_button_pressed() -> void:
+	page_index = 1
+
+
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
 
 
 func _process(delta: float) -> void:
 	preview_container.offset_transform_position = \
-		preview_container.offset_transform_position.lerp(target_offset, delta * position_smoothing)
+		preview_container.offset_transform_position.lerp(
+			preview_target_offset, delta * position_smoothing)
 
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		target_offset += event.relative * 0.2
-		target_offset = target_offset.clamp(Vector2(-36, -36), Vector2(36, 36))
+		preview_target_offset += event.relative * 0.2
+		preview_target_offset = preview_target_offset.clamp(
+			Vector2(-36, -36), Vector2(36, 36))
+
+
+func _on_back_to_menu_button_pressed() -> void:
+	page_index = 0
+
+
+func _on_page_index_changed() -> void:
+	if page_tween:
+		page_tween.kill()
+	page_tween = create_tween().set_trans(Tween.TRANS_QUAD)
+	page_tween.tween_property(ui, "position", -page_index * page_offset, 0.5)
