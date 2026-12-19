@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3fhph58xqset"
-path.s3tc="res://.godot/imported/crossbow_weapon_fired.png-4f30f6ef2b46e12135965213e4c1d595.s3tc.ctex"
+uid="uid://dvi5awn2vgaqf"
+path.s3tc="res://.godot/imported/flag_troop_body.png-687206c0eff652a3c732c82eec7d2485.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/sprites/crossbow_troop/crossbow_weapon_fired.png"
-dest_files=["res://.godot/imported/crossbow_weapon_fired.png-4f30f6ef2b46e12135965213e4c1d595.s3tc.ctex"]
+source_file="res://assets/sprites/night/flag_troop/flag_troop_body.png"
+dest_files=["res://.godot/imported/flag_troop_body.png-687206c0eff652a3c732c82eec7d2485.s3tc.ctex"]
 
 [params]
 

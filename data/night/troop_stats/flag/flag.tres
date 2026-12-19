@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="TroopStats" format=3 uid="uid://7oiabrs32gnw"]
+
+[ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_n3gcy"]
+[ext_resource type="Resource" uid="uid://dvuib3st7763m" path="res://data/night/attack_data/sword_attack.tres" id="2_5ynb5"]
+[ext_resource type="Script" uid="uid://deyl63436dfst" path="res://data/night/movement_strategies/movement_strategy.gd" id="3_jpjdk"]
+[ext_resource type="Script" uid="uid://dxt21ifg3713d" path="res://data/night/movement_strategies/chase_strategy.gd" id="4_qxkug"]
+[ext_resource type="Script" uid="uid://cj4boqeorev5w" path="res://data/night/movement_strategies/idle_strategy.gd" id="5_67qjj"]
+[ext_resource type="Script" uid="uid://y7ihi7q5l8w6" path="res://data/night/troop_stats/troop_stats.gd" id="6_gbuxs"]
+[ext_resource type="Texture2D" uid="uid://dvi5awn2vgaqf" path="res://assets/sprites/night/flag_troop/flag_troop_body.png" id="7_l2i25"]
+
+[sub_resource type="Resource" id="Resource_20idf"]
+script = ExtResource("4_qxkug")
+speed = 5.0
+metadata/_custom_type_script = "uid://dxt21ifg3713d"
+
+[sub_resource type="Resource" id="Resource_jk7pc"]
+script = ExtResource("5_67qjj")
+metadata/_custom_type_script = "uid://cj4boqeorev5w"
+
+[resource]
+script = ExtResource("6_gbuxs")
+troop_texture = ExtResource("7_l2i25")
+entity_name = "Flag Troop"
+max_health = 100
+attacks = Array[ExtResource("1_n3gcy")]([ExtResource("2_5ynb5")])
+movement_strategies = Array[ExtResource("3_jpjdk")]([SubResource("Resource_20idf"), SubResource("Resource_jk7pc")])
+metadata/_custom_type_script = "uid://y7ihi7q5l8w6"

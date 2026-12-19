@@ -59,15 +59,23 @@ _data = {
 &"nighttime_clock": SubResource("Animation_ucuv5")
 }
 
-[node name="Node2D" type="Node2D" unique_id=1474856029]
+[node name="Control" type="Control" unique_id=505769956]
+layout_mode = 3
+anchors_preset = 0
 
-[node name="ClockBack" type="Sprite2D" parent="." unique_id=850794294]
-position = Vector2(1, 0)
+[node name="ClockBack" type="TextureRect" parent="." unique_id=1489661564]
+layout_mode = 0
+offset_right = 350.0
+offset_bottom = 285.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("1_kn4uy")
 
-[node name="ClockFront" type="Sprite2D" parent="." unique_id=1610682098]
-position = Vector2(-1, 1)
+[node name="ClockFront" type="TextureRect" parent="." unique_id=78169967]
+layout_mode = 0
+offset_right = 350.0
+offset_bottom = 285.0
 rotation = -1.5707964
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("2_dvhgg")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1339056904]

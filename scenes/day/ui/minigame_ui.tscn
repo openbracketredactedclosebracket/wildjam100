@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://u7eg4sqe586n" path="res://scenes/day/ui/timer.gd" id="1_nxlja"]
 [ext_resource type="Script" uid="uid://dj4rphrk74him" path="res://scenes/day/ui/checklist.gd" id="2_3iefk"]
-[ext_resource type="Texture2D" uid="uid://bqdw53jth3r6s" path="res://assets/sprites/troop_basic.png" id="3_rd8jn"]
-[ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/heavy_sword_troop/heavy_sword_troop.png" id="4_erpxd"]
-[ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/crossbow_troop/crossbow_troop.png" id="5_7bns8"]
+[ext_resource type="Texture2D" uid="uid://bqdw53jth3r6s" path="res://assets/sprites/night/troop_basic.png" id="3_rd8jn"]
+[ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/night/heavy_sword_troop/heavy_sword_troop.png" id="4_erpxd"]
+[ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/night/crossbow_troop/crossbow_troop.png" id="5_7bns8"]
 
 [node name="MinigameUi" type="CanvasLayer" unique_id=1288144079]
 

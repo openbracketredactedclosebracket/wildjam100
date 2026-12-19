@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtbpbpldkywex"]
 
 [ext_resource type="Script" uid="uid://cbktu0hcpmevj" path="res://scenes/day/ui/checklist_item.gd" id="1_q16tc"]
-[ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/heavy_sword_troop/heavy_sword_troop.png" id="1_yre2y"]
+[ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/night/heavy_sword_troop/heavy_sword_troop.png" id="1_yre2y"]
 
 [node name="ChecklistItem" type="Control" unique_id=747187016]
 custom_minimum_size = Vector2(665, 140)

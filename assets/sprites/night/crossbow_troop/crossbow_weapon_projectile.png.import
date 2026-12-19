@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bi3g56oyev64r"
-path.s3tc="res://.godot/imported/crossbow_weapon_projectile.png-e95a7a112ab75be040cf83e38d9b8871.s3tc.ctex"
+path.s3tc="res://.godot/imported/crossbow_weapon_projectile.png-83bab026ac95872f3fef1df86a04fa06.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/sprites/crossbow_troop/crossbow_weapon_projectile.png"
-dest_files=["res://.godot/imported/crossbow_weapon_projectile.png-e95a7a112ab75be040cf83e38d9b8871.s3tc.ctex"]
+source_file="res://assets/sprites/night/crossbow_troop/crossbow_weapon_projectile.png"
+dest_files=["res://.godot/imported/crossbow_weapon_projectile.png-83bab026ac95872f3fef1df86a04fa06.s3tc.ctex"]
 
 [params]
 
