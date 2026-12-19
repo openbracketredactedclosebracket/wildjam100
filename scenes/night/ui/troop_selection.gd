@@ -3,7 +3,9 @@ extends Button
 
 @export var troop_name: Label
 @export var quantity: Label
+
 @export var troop_stack: TroopStack
+@export var troop_scene: PackedScene
 
 
 # Called when the node enters the scene tree for the first time.

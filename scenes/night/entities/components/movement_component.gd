@@ -2,25 +2,21 @@ class_name MovementComponent
 extends Node
 
 @export var entity: BaseEntity
-@export var attack_component: AttackComponent
 @export var navigation_agent_3d: NavigationAgent3D
 
 var active: bool
 
-var movement_strategy: MovementStrategy
+var movement_strategy: MovementStrategy = IdleStrategy.new()
 var context: Dictionary
 
 var target_entity: CharacterBody3D
-
-
-func _ready() -> void:
-	set_movement_strategy((entity.stats as EntityStats).movement_strategies[0])
 
 
 func _physics_process(delta: float) -> void:
 	if not active: return
 	
 	if not entity or not movement_strategy:
+		push_warning("Entity or movement strategy not set.")
 		return
 	
 	setup_context()
@@ -40,8 +36,6 @@ func setup_context() -> void:
 		context["nav_agent"] = navigation_agent_3d
 	if target_entity:
 		context["target"] = target_entity
-	if attack_component and attack_component.current_attack:
-		context["attack_range"] = attack_component.current_attack.attack_range
 
 
 func set_active(p_active: bool) -> void:

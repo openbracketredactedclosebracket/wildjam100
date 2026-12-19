@@ -3,10 +3,8 @@ extends Node
 
 signal attacked
 
-@export var movement_component: MovementComponent
-@export var troop: Troop
+@export var entity: BaseEntity
 @export var animation_player: AnimationPlayer
-@export var billboard_container: BillboardContainer
 
 var active: bool
 
@@ -30,21 +28,22 @@ var is_in_range: bool = false:
 func _ready() -> void:
 	EventBus.boss_died.connect(_on_boss_died)
 	
-	set_current_attack()
-
 
 func _physics_process(_delta: float) -> void:
 	if not active: return
 	
-	if troop and troop.target_enemy:
-		is_in_range = troop.global_position.distance_to(
-			troop.target_enemy.global_position) < current_attack.attack_range
+	if not current_attack: return
+	
+	if entity and entity.target_enemy:
+		is_in_range = entity.global_position.distance_to(
+			entity.target_enemy.global_position) < current_attack.attack_range
 
 
 func set_current_attack() -> void:
-	while attacks.is_empty():
-		await get_tree().physics_frame
+	if attacks.is_empty():
+		return
 	
+	# Hard coded to first attack, fix later
 	current_attack = attacks[0]
 	attack_cooldown_timer.wait_time = current_attack.attack_cooldown
 
@@ -72,9 +71,9 @@ func attack() -> void:
 func melee_attack() -> void:
 	# This is really bad... pls fix
 	var sword: Node3D = _create_weapon()
-	sword.velocity = troop.global_position.direction_to(troop.target_enemy.position) * 10
+	sword.velocity = entity.global_position.direction_to(entity.target_enemy.position) * 10
 	await get_tree().create_timer(.2, false).timeout
-	sword.velocity = -troop.global_position.direction_to(troop.target_enemy.position) * 10
+	sword.velocity = -entity.global_position.direction_to(entity.target_enemy.position) * 10
 	await get_tree().create_timer(.2, false).timeout
 	if is_instance_valid(sword):
 		sword.queue_free()
@@ -83,7 +82,7 @@ func melee_attack() -> void:
 
 func ranged_attack() -> void:
 	var arrow: Node3D = _create_weapon()
-	arrow.velocity = troop.global_position.direction_to(troop.target_enemy.position) * 10
+	arrow.velocity = entity.global_position.direction_to(entity.target_enemy.position) * 10
 	
 	# Just in case it's not freed after some time...
 	await get_tree().create_timer(5).timeout
@@ -96,8 +95,8 @@ func _create_weapon() -> Node3D:
 	get_tree().current_scene.add_child(weapon)
 	
 	weapon.set_damage(current_attack.attack_damage)
-	weapon.global_position = troop.global_position + current_attack.weapon_offset
-	weapon.look_at(troop.target_enemy.position)
+	weapon.global_position = entity.global_position + current_attack.weapon_offset
+	weapon.look_at(entity.target_enemy.position)
 	return weapon
 
 
@@ -107,6 +106,7 @@ func _on_boss_died() -> void:
 
 func set_attacks(p_attacks: Array[AttackData]) -> void:
 	attacks = p_attacks
+	set_current_attack()
 
 
 func set_active(p_active: bool) -> void:

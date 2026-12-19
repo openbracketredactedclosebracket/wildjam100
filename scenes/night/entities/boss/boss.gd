@@ -1,7 +1,7 @@
 class_name Boss
 extends BaseEntity
 
-@export var stats: BossStats
+var target_entity: BaseEntity
 
 
 func _enter_tree() -> void:
@@ -13,10 +13,16 @@ func _ready() -> void:
 	health_component.died.connect(_on_died)
 	
 	health_component.set_max_health(stats.max_health)
+	movement_component.set_movement_strategy(stats.movement_strategies[0])
 	
 	# Fix later, this will do for now
 	await get_tree().physics_frame
 	EventBus.boss_added.emit()
+
+
+func _physics_process(_delta: float) -> void:
+	set_target_to_closest_troop()
+	move_and_slide()
 
 
 func _on_health_changed(new_health: int) -> void:
@@ -29,3 +35,22 @@ func _on_died() -> void:
 
 func get_current_health() -> int:
 	return health_component.current_health
+
+
+func set_target_to_closest_troop() -> void:
+	var current_troops := get_tree().get_nodes_in_group("troop")
+	
+	if current_troops.is_empty():
+		target_entity = null
+		return
+	
+	current_troops.sort_custom(func(a, b):
+		return (global_position.distance_to(a.global_position) < 
+			global_position.distance_to(b.global_position))
+	)
+	
+	target_entity = current_troops.get(0)
+
+
+func get_stats() -> BossStats:
+	return stats as BossStats

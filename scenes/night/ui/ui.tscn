@@ -5,8 +5,10 @@
 [ext_resource type="Script" uid="uid://bjm2tw2a4s6a3" path="res://scenes/night/entities/troops/troop_stack.gd" id="3_s0hds"]
 [ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/night/troop_stats/crossbow/crossbow.tres" id="4_ud2wd"]
 [ext_resource type="Resource" uid="uid://dps5fcwrgi28y" path="res://data/night/troop_stats/heavy_sword/heavy_sword.tres" id="5_oo1fw"]
+[ext_resource type="PackedScene" uid="uid://co3efonjlil8y" path="res://scenes/night/entities/troops/crossbow_troop/crossbow_troop.tscn" id="5_s0hds"]
 [ext_resource type="Script" uid="uid://28rrlqx7r60e" path="res://scenes/night/ui/attack_button.gd" id="6_opy2u"]
 [ext_resource type="Script" uid="uid://4eroq5m7s625" path="res://scenes/night/ui/reload_button.gd" id="7_4h2ki"]
+[ext_resource type="PackedScene" uid="uid://ct06a4kv1oyl5" path="res://scenes/night/entities/troops/heavy_sword_troop/heavy_sword_troop.tscn" id="7_ud2wd"]
 [ext_resource type="Script" uid="uid://44wna71gq3hs" path="res://scenes/night/ui/stats_container.gd" id="8_7s3ec"]
 
 [sub_resource type="Gradient" id="Gradient_sgp6g"]
@@ -193,10 +195,12 @@ horizontal_alignment = 1
 [node name="TroopSelection" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=1595940209 instance=ExtResource("2_pfa80")]
 layout_mode = 2
 troop_stack = SubResource("Resource_88q5l")
+troop_scene = ExtResource("5_s0hds")
 
 [node name="TroopSelection2" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=1441635879 instance=ExtResource("2_pfa80")]
 layout_mode = 2
 troop_stack = SubResource("Resource_gwco1")
+troop_scene = ExtResource("7_ud2wd")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1135592083]
 anchors_preset = 3
@@ -245,6 +249,7 @@ anchor_right = 1.0
 offset_left = -487.0
 offset_bottom = 297.0
 grow_horizontal = 0
+mouse_filter = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
@@ -253,6 +258,7 @@ script = ExtResource("8_7s3ec")
 
 [node name="PanelContainer" type="PanelContainer" parent="StatsContainer" unique_id=589103083]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="StatsContainer/PanelContainer" unique_id=1355792956]
 layout_mode = 2
@@ -263,6 +269,7 @@ theme_override_constants/margin_bottom = 10
 
 [node name="VBoxContainer" type="VBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer" unique_id=1766636034]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="TroopNameLabel" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1753578573]
 unique_name_in_owner = true
@@ -272,6 +279,7 @@ text = "Troop"
 
 [node name="ClassContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1338959652]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/ClassContainer" unique_id=21121959]
@@ -288,6 +296,7 @@ text = "Melee"
 
 [node name="HPContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=987740414]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/HPContainer" unique_id=765096951]
@@ -300,6 +309,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+mouse_filter = 2
 value = 100.0
 show_percentage = false
 
@@ -321,6 +331,7 @@ text = "100/100"
 
 [node name="MvmtContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1887442412]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/MvmtContainer" unique_id=1942323473]
@@ -337,6 +348,7 @@ text = "10.0 m/s"
 
 [node name="RangeContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1800667178]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/RangeContainer" unique_id=258968729]
@@ -353,6 +365,7 @@ text = "10"
 
 [node name="DamageContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1956043200]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/DamageContainer" unique_id=453835918]
@@ -369,6 +382,7 @@ text = "10"
 
 [node name="ReloadContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1427770351]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/ReloadContainer" unique_id=2135656377]
@@ -385,6 +399,7 @@ text = "1.0 sec"
 
 [node name="Control" type="Control" parent="StatsContainer/PanelContainer/MarginContainer" unique_id=990726803]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="CloseButton" type="Button" parent="StatsContainer/PanelContainer/MarginContainer/Control" unique_id=803239451]
 custom_minimum_size = Vector2(34, 34)

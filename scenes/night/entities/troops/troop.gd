@@ -6,13 +6,12 @@ extends BaseEntity
 @export var troop_sprite: Sprite3DOutlineShader
 @export var weapon_pivot: Node3D
 
-@export var stats: TroopStats
-
 var target_enemy: Node3D:
 	set(value):
 		target_enemy = value
 		_on_enemy_changed()
 
+var is_selected: bool
 var last_valid_position: Vector3
 
 @onready var animation_tree: AnimationTree = $AnimationTree
@@ -27,12 +26,15 @@ func _ready() -> void:
 	troop_sprite.texture = stats.entity_texture
 	
 	target_enemy = GameManager.target_enemy
+	movement_component.set_movement_strategy(stats.movement_strategies[0])
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_handle_sprite_flip()
 	_handle_weapon_rotation()
+	if is_selected:
+		Util.move_troop_to_mouse_position(self, delta)
 	
 	if velocity.length() > 0.5:
 		animation_tree.set("parameters/transition/transition_request", "walk")
@@ -66,11 +68,18 @@ func _on_enemy_changed() -> void:
 func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, 
 		_normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
-		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			GameManager.selected_troop = self
-			last_valid_position = position
-			EventBus.stats_show_requested.emit()
-
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				is_selected = true
+				GameManager.selected_troop = self
+				last_valid_position = position
+				EventBus.stats_show_requested.emit()
+			else:
+				is_selected = false
 
 func _on_attacked() -> void:
 	animation_tree.set("parameters/attack_one_shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+
+func get_stats() -> TroopStats:
+	return stats as TroopStats

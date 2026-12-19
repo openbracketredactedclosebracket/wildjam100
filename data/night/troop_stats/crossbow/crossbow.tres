@@ -8,9 +8,11 @@
 [ext_resource type="Script" uid="uid://deyl63436dfst" path="res://data/night/movement_strategies/movement_strategy.gd" id="5_f1ium"]
 [ext_resource type="Script" uid="uid://dxt21ifg3713d" path="res://data/night/movement_strategies/chase_strategy.gd" id="6_4eg2f"]
 [ext_resource type="Script" uid="uid://cj4boqeorev5w" path="res://data/night/movement_strategies/idle_strategy.gd" id="7_4eg2f"]
+[ext_resource type="Texture2D" uid="uid://bjs0mgc46aj5e" path="res://assets/sprites/crossbow_troop/crossbow_2frames.png" id="9_vktpb"]
 
 [sub_resource type="Resource" id="Resource_lff05"]
 script = ExtResource("6_4eg2f")
+target_desired_distance = 12.0
 metadata/_custom_type_script = "uid://dxt21ifg3713d"
 
 [sub_resource type="Resource" id="Resource_vktpb"]
@@ -22,6 +24,7 @@ script = ExtResource("3_xo7tl")
 troop_class = 1
 entity_name = "Crossbow Troop"
 entity_texture = ExtResource("3_w7qmi")
+weapon_texture = ExtResource("9_vktpb")
 entity_animation_library = ExtResource("3_1skbh")
 attacks = Array[ExtResource("1_msswg")]([ExtResource("2_1hy2m")])
 movement_strategies = Array[ExtResource("5_f1ium")]([SubResource("Resource_lff05"), SubResource("Resource_vktpb")])
