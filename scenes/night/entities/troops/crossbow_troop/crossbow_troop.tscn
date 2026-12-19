@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://co3efonjlil8y"]
 
-[ext_resource type="PackedScene" uid="uid://7mjt5q1c1158" path="res://scenes/night/entities/troops/troop.tscn" id="1_wxgkv"]
+[ext_resource type="PackedScene" uid="uid://7mjt5q1c1158" path="res://scenes/night/entities/troops/base_troop.tscn" id="1_wxgkv"]
 [ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/night/troop_stats/crossbow/crossbow.tres" id="2_8kopo"]
 [ext_resource type="Shader" uid="uid://cn8e7v4p8vusq" path="res://assets/shaders/outline.gdshader" id="2_38yqq"]
 [ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/crossbow_troop/crossbow_troop.png" id="3_8kopo"]
@@ -25,10 +25,14 @@ shader_parameter/alphaThreshold = 0.2
 stats = ExtResource("2_8kopo")
 
 [node name="TroopSprite" parent="BillboardContainer" parent_id_path=PackedInt32Array(432710399) index="0" unique_id=677396161]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
 material_override = SubResource("ShaderMaterial_m5vbw")
 texture = ExtResource("3_8kopo")
 
-[node name="WeaponSprite" parent="BillboardContainer/WeaponPivot" parent_id_path=PackedInt32Array(271229863) index="0" unique_id=1439347708]
+[node name="WeaponPivot" parent="BillboardContainer" parent_id_path=PackedInt32Array(432710399) index="1" unique_id=271229863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.766, 1)
+
+[node name="WeaponSprite" parent="BillboardContainer/WeaponPivot" index="0" unique_id=1439347708]
 transform = Transform3D(0.020941189, -0.49956128, 0, 0.49956128, 0.020941189, 0, 0, 0, 0.5, -0.338, 0, 0.01)
 texture = ExtResource("5_8kopo")
 hframes = 2

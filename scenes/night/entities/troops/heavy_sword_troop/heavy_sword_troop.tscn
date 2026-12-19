@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://ct06a4kv1oyl5"]
 
-[ext_resource type="PackedScene" uid="uid://7mjt5q1c1158" path="res://scenes/night/entities/troops/troop.tscn" id="1_cbxhv"]
+[ext_resource type="PackedScene" uid="uid://7mjt5q1c1158" path="res://scenes/night/entities/troops/base_troop.tscn" id="1_cbxhv"]
 [ext_resource type="Shader" uid="uid://cn8e7v4p8vusq" path="res://assets/shaders/outline.gdshader" id="2_1pas1"]
 [ext_resource type="Resource" uid="uid://dps5fcwrgi28y" path="res://data/night/troop_stats/heavy_sword/heavy_sword.tres" id="2_oln2m"]
 [ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/heavy_sword_troop/heavy_sword_troop.png" id="3_7ttx7"]
 [ext_resource type="AnimationLibrary" uid="uid://bcnoo7l8hj72p" path="res://data/night/troop_stats/heavy_sword/heavy_sword_anims.res" id="11_1q8hm"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_sav43"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oln2m"]
 render_priority = 0
 shader = ExtResource("2_1pas1")
 shader_parameter/sprite_texture = ExtResource("3_7ttx7")
@@ -24,11 +24,11 @@ shader_parameter/alphaThreshold = 0.2
 stats = ExtResource("2_oln2m")
 
 [node name="TroopSprite" parent="BillboardContainer" parent_id_path=PackedInt32Array(432710399) index="0" unique_id=677396161]
-material_override = SubResource("ShaderMaterial_sav43")
+material_override = SubResource("ShaderMaterial_oln2m")
 texture = ExtResource("3_7ttx7")
 
 [node name="WeaponPivot" parent="BillboardContainer" parent_id_path=PackedInt32Array(432710399) index="1" unique_id=271229863]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5866339, 0.71916443, 0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.587, 0.719, 1)
 
 [node name="WeaponSprite" parent="BillboardContainer/WeaponPivot" index="0" unique_id=1439347708]
 transform = Transform3D(0.020941189, -0.49956128, 0, 0.49956128, 0.020941189, 0, 0, 0, 0.5, -0.91742575, 0, 0)

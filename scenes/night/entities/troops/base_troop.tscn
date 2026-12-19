@@ -1,24 +1,24 @@
 [gd_scene format=3 uid="uid://7mjt5q1c1158"]
 
-[ext_resource type="Script" uid="uid://pthxkadssr35" path="res://scenes/night/entities/troops/troop.gd" id="1_ficlf"]
-[ext_resource type="Script" uid="uid://bolrict5nlshi" path="res://scenes/night/entities/troops/billboard_container.gd" id="2_gq62g"]
-[ext_resource type="Shader" uid="uid://cn8e7v4p8vusq" path="res://assets/shaders/outline.gdshader" id="3_bkt44"]
-[ext_resource type="Texture2D" uid="uid://bqdw53jth3r6s" path="res://assets/sprites/troop_basic.png" id="4_lff05"]
-[ext_resource type="Script" uid="uid://pga1ructm8rn" path="res://scenes/night/entities/troops/sprite3d_outline_shader.gd" id="5_20idf"]
-[ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/night/entities/components/movement_component.gd" id="6_eftv5"]
-[ext_resource type="Script" uid="uid://dmqe22mxqj1b4" path="res://scenes/night/entities/troops/billboard_pivot.gd" id="6_lff05"]
-[ext_resource type="Texture2D" uid="uid://dejngpjpm4jht" path="res://assets/sprites/heavy_sword_troop/heavy_sword_weapon.png" id="7_20idf"]
-[ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/night/entities/components/health_component.gd" id="7_usihm"]
-[ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="8_8veua"]
-[ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="9_0cds6"]
+[ext_resource type="Script" uid="uid://pthxkadssr35" path="res://scenes/night/entities/troops/troop.gd" id="1_35w2c"]
+[ext_resource type="Script" uid="uid://bolrict5nlshi" path="res://scenes/night/entities/troops/billboard_container.gd" id="2_dpomg"]
+[ext_resource type="Shader" uid="uid://cn8e7v4p8vusq" path="res://assets/shaders/outline.gdshader" id="3_ndlev"]
+[ext_resource type="Texture2D" uid="uid://bqdw53jth3r6s" path="res://assets/sprites/troop_basic.png" id="4_mirrc"]
+[ext_resource type="Script" uid="uid://pga1ructm8rn" path="res://scenes/night/entities/troops/sprite3d_outline_shader.gd" id="5_u4djc"]
+[ext_resource type="Script" uid="uid://dmqe22mxqj1b4" path="res://scenes/night/entities/troops/billboard_pivot.gd" id="6_js6tf"]
+[ext_resource type="Texture2D" uid="uid://dejngpjpm4jht" path="res://assets/sprites/heavy_sword_troop/heavy_sword_weapon.png" id="7_qvil3"]
+[ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/night/entities/components/movement_component.gd" id="8_alw6c"]
+[ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/night/entities/components/health_component.gd" id="9_ek4v3"]
+[ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="10_f16ho"]
+[ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="11_3ebsc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
 size = Vector3(2, 3, 2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bkt44"]
 render_priority = 0
-shader = ExtResource("3_bkt44")
-shader_parameter/sprite_texture = ExtResource("4_lff05")
+shader = ExtResource("3_ndlev")
+shader_parameter/sprite_texture = ExtResource("4_mirrc")
 shader_parameter/enable_billboard = false
 shader_parameter/enable_outline = true
 shader_parameter/line_color = Color(1, 1, 1, 1)
@@ -112,7 +112,7 @@ node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"WalkTi
 
 [node name="BaseTroop" type="CharacterBody3D" unique_id=729959948 node_paths=PackedStringArray("billboard_container", "troop_sprite", "weapon_pivot", "attack_component", "movement_component", "health_component", "hurtbox_component") groups=["troop"]]
 collision_mask = 0
-script = ExtResource("1_ficlf")
+script = ExtResource("1_35w2c")
 billboard_container = NodePath("BillboardContainer")
 troop_sprite = NodePath("BillboardContainer/TroopSprite")
 weapon_pivot = NodePath("BillboardContainer/WeaponPivot")
@@ -126,38 +126,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_ltak4")
 
 [node name="BillboardContainer" type="Node3D" parent="." unique_id=432710399]
-script = ExtResource("2_gq62g")
+script = ExtResource("2_dpomg")
 
 [node name="TroopSprite" type="Sprite3D" parent="BillboardContainer" unique_id=677396161]
 transform = Transform3D(0.8, 1.1920929e-08, 0, -1.1920929e-08, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
 material_override = SubResource("ShaderMaterial_bkt44")
 shaded = true
 alpha_cut = 1
-texture = ExtResource("4_lff05")
-script = ExtResource("5_20idf")
+texture = ExtResource("4_mirrc")
+script = ExtResource("5_u4djc")
 
 [node name="WeaponPivot" type="Node3D" parent="BillboardContainer" unique_id=271229863]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.766, 0.01)
-script = ExtResource("6_lff05")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.766, 1)
+script = ExtResource("6_js6tf")
 
 [node name="WeaponSprite" type="Sprite3D" parent="BillboardContainer/WeaponPivot" unique_id=1439347708]
 transform = Transform3D(0.020941189, -0.49956128, 0, 0.49956128, 0.020941189, 0, 0, 0, 0.5, -0.338, 0, 0)
 alpha_cut = 1
 render_priority = 1
-texture = ExtResource("7_20idf")
+texture = ExtResource("7_qvil3")
 
 [node name="Components" type="Node3D" parent="." unique_id=876570113]
 
 [node name="MovementComponent" type="Node" parent="Components" unique_id=367180843 node_paths=PackedStringArray("entity", "navigation_agent_3d")]
-script = ExtResource("6_eftv5")
+script = ExtResource("8_alw6c")
 entity = NodePath("../..")
 navigation_agent_3d = NodePath("../../NavigationAgent3D")
 
 [node name="HealthComponent" type="Node" parent="Components" unique_id=385198453]
-script = ExtResource("7_usihm")
+script = ExtResource("9_ek4v3")
 
 [node name="AttackComponent" type="Node" parent="Components" unique_id=1899595640 node_paths=PackedStringArray("entity", "animation_player")]
-script = ExtResource("8_8veua")
+script = ExtResource("10_f16ho")
 entity = NodePath("../..")
 animation_player = NodePath("../../AnimationPlayer")
 
@@ -166,7 +166,7 @@ animation_player = NodePath("../../AnimationPlayer")
 [node name="HurtboxComponent" type="Area3D" parent="Components" unique_id=42142866 node_paths=PackedStringArray("health_component")]
 collision_layer = 4
 collision_mask = 32
-script = ExtResource("9_0cds6")
+script = ExtResource("11_3ebsc")
 health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Components/HurtboxComponent" unique_id=674243266]
