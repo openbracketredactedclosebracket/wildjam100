@@ -2,6 +2,10 @@ extends Control
 
 const MAIN = "uid://c5guxclukn7v6"
 
+@onready var preview_container: SubViewportContainer = $PreviewContainer
+
+var target_offset: Vector2
+var position_smoothing: float = 5.0
 
 func _ready() -> void:
 	SceneLoader.load_scene(MAIN, true)
@@ -20,3 +24,14 @@ func _on_play_button_pressed() -> void:
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
+
+
+func _process(delta: float) -> void:
+	preview_container.offset_transform_position = \
+		preview_container.offset_transform_position.lerp(target_offset, delta * position_smoothing)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		target_offset += event.relative * 0.2
+		target_offset = target_offset.clamp(Vector2(-36, -36), Vector2(36, 36))

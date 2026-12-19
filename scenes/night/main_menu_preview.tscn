@@ -1,0 +1,450 @@
+[gd_scene format=3 uid="uid://584e2cksj7qj"]
+
+[ext_resource type="PackedScene" uid="uid://c0mwxjtnbvdsh" path="res://scenes/night/entities/boss/boss.tscn" id="3_ywi58"]
+[ext_resource type="Script" uid="uid://bolrict5nlshi" path="res://scenes/night/entities/troops/billboard_container.gd" id="5_1wsxx"]
+[ext_resource type="Shader" uid="uid://cn8e7v4p8vusq" path="res://assets/shaders/outline.gdshader" id="6_ywi58"]
+[ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/crossbow_troop/crossbow_troop.png" id="7_iay7f"]
+[ext_resource type="Script" uid="uid://pga1ructm8rn" path="res://scenes/night/entities/troops/sprite3d_outline_shader.gd" id="8_tvyhu"]
+[ext_resource type="Script" uid="uid://dmqe22mxqj1b4" path="res://scenes/night/entities/troops/billboard_pivot.gd" id="9_rkfp6"]
+[ext_resource type="Texture2D" uid="uid://bjs0mgc46aj5e" path="res://assets/sprites/crossbow_troop/crossbow_2frames.png" id="10_at6sb"]
+[ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/night/entities/components/movement_component.gd" id="11_n8iqi"]
+[ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/night/entities/components/health_component.gd" id="12_eguao"]
+[ext_resource type="PackedScene" uid="uid://ct06a4kv1oyl5" path="res://scenes/night/entities/troops/heavy_sword_troop/heavy_sword_troop.tscn" id="12_xgisk"]
+[ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="13_2h38i"]
+[ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/heavy_sword_troop/heavy_sword_troop.png" id="13_dnlcq"]
+[ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="14_6qvd7"]
+[ext_resource type="AnimationLibrary" uid="uid://crmiunaeo8q1q" path="res://data/night/troop_stats/crossbow/crossbow_anims.res" id="15_dfpmy"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_sugp2"]
+sky_material = SubResource("ProceduralSkyMaterial_0wfyh")
+
+[sub_resource type="Environment" id="Environment_0wfyh"]
+background_mode = 1
+background_color = Color(0.02126961, 0.12866387, 0.23884803, 1)
+sky = SubResource("Sky_sugp2")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
+size = Vector3(2, 3, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_udod4"]
+render_priority = 0
+shader = ExtResource("6_ywi58")
+shader_parameter/sprite_texture = ExtResource("7_iay7f")
+shader_parameter/enable_billboard = false
+shader_parameter/enable_outline = true
+shader_parameter/glowSize = 15.0
+shader_parameter/glowDensity = 3
+shader_parameter/glowRadialCoverage = 4
+shader_parameter/glowAngle = 1.57
+shader_parameter/glowSharpness = 1.0
+shader_parameter/alphaThreshold = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nxxdp"]
+size = Vector3(1, 3, 1)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_eftv5"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_20idf"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_lff05"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_20idf"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_bkt44"]
+filters = ["BillboardContainer/WeaponSprite:frame", "BillboardContainer/WeaponSprite:position", "BillboardContainer/WeaponSprite:rotation"]
+mix_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_eftv5"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_lff05"]
+xfade_time = 0.2
+input_0/name = "walk"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "idle"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_usihm"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lff05"]
+graph_offset = Vector2(-247.86157, 524.7872)
+nodes/output/position = Vector2(1240, 1380)
+nodes/transition/node = SubResource("AnimationNodeTransition_lff05")
+nodes/transition/position = Vector2(640, 1280)
+nodes/walk/node = SubResource("AnimationNodeAnimation_usihm")
+nodes/walk/position = Vector2(200, 1280)
+nodes/idle/node = SubResource("AnimationNodeAnimation_eftv5")
+nodes/idle/position = Vector2(200, 1480)
+nodes/attack_one_shot/node = SubResource("AnimationNodeOneShot_bkt44")
+nodes/attack_one_shot/position = Vector2(920, 1440)
+nodes/attack/node = SubResource("AnimationNodeAnimation_20idf")
+nodes/attack/position = Vector2(200, 1680)
+nodes/AttackTimeScale/node = SubResource("AnimationNodeTimeScale_eftv5")
+nodes/AttackTimeScale/position = Vector2(420, 1680)
+nodes/WalkTimeScale/node = SubResource("AnimationNodeTimeScale_lff05")
+nodes/WalkTimeScale/position = Vector2(420, 1280)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_20idf")
+nodes/IdleTimeScale/position = Vector2(420, 1460)
+node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"WalkTimeScale", &"transition", 1, &"IdleTimeScale", &"attack_one_shot", 0, &"transition", &"attack_one_shot", 1, &"AttackTimeScale", &"AttackTimeScale", 0, &"attack", &"WalkTimeScale", 0, &"walk", &"IdleTimeScale", 0, &"idle"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a2h7a"]
+render_priority = 0
+shader = ExtResource("6_ywi58")
+shader_parameter/sprite_texture = ExtResource("7_iay7f")
+shader_parameter/enable_billboard = false
+shader_parameter/enable_outline = true
+shader_parameter/glowSize = 15.0
+shader_parameter/glowDensity = 3
+shader_parameter/glowRadialCoverage = 4
+shader_parameter/glowAngle = 1.57
+shader_parameter/glowSharpness = 1.0
+shader_parameter/alphaThreshold = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xgisk"]
+render_priority = 0
+shader = ExtResource("6_ywi58")
+shader_parameter/sprite_texture = ExtResource("7_iay7f")
+shader_parameter/enable_billboard = false
+shader_parameter/enable_outline = true
+shader_parameter/glowSize = 15.0
+shader_parameter/glowDensity = 3
+shader_parameter/glowRadialCoverage = 4
+shader_parameter/glowAngle = 1.57
+shader_parameter/glowSharpness = 1.0
+shader_parameter/alphaThreshold = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1wsxx"]
+render_priority = 0
+shader = ExtResource("6_ywi58")
+shader_parameter/sprite_texture = ExtResource("13_dnlcq")
+shader_parameter/enable_billboard = false
+shader_parameter/enable_outline = true
+shader_parameter/glowSize = 15.0
+shader_parameter/glowDensity = 3
+shader_parameter/glowRadialCoverage = 4
+shader_parameter/glowAngle = 1.57
+shader_parameter/glowSharpness = 1.0
+shader_parameter/alphaThreshold = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
+albedo_color = Color(0.43300003, 1, 0.37, 1)
+
+[node name="MainMenuPreview" type="Node3D" unique_id=2112586577]
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1945293081]
+transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1338311296]
+transform = Transform3D(0.9999983, 0.0018301249, 0.00079520885, -0.001955263, 0.97825104, 0.20741504, -0.00039831782, -0.2074162, 0.9782528, 0.08598982, 6.4963107, 16.820034)
+projection = 1
+size = 12.0
+
+[node name="LightingStuff" type="Node" parent="." unique_id=1620546474]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="LightingStuff" unique_id=2048346447]
+environment = SubResource("Environment_0wfyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="LightingStuff" unique_id=779406420]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.29140002, 0.3625967, 0.62, 1)
+light_energy = 0.1
+shadow_enabled = true
+
+[node name="CrossbowTroop" type="CharacterBody3D" parent="." unique_id=729959948 groups=["troop"]]
+transform = Transform3D(1.065948, 0, -1.0553455, 0, 1.5, 0, 1.0553455, 0, 1.065948, -5.6677084, 9.3877316e-07, 9.597816)
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CrossbowTroop" unique_id=1434069087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_ltak4")
+
+[node name="BillboardContainer" type="Node3D" parent="CrossbowTroop" unique_id=432710399]
+script = ExtResource("5_1wsxx")
+
+[node name="TroopSprite" type="Sprite3D" parent="CrossbowTroop/BillboardContainer" unique_id=677396161]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
+material_override = SubResource("ShaderMaterial_udod4")
+instance_shader_parameters/line_color = Color(1, 1, 1, 1)
+shaded = true
+alpha_cut = 1
+texture = ExtResource("7_iay7f")
+script = ExtResource("8_tvyhu")
+
+[node name="WeaponPivot" type="Node3D" parent="CrossbowTroop/BillboardContainer" unique_id=271229863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.766, 1)
+script = ExtResource("9_rkfp6")
+
+[node name="WeaponSprite" type="Sprite3D" parent="CrossbowTroop/BillboardContainer/WeaponPivot" unique_id=1439347708]
+transform = Transform3D(0.020941189, -0.49956128, 0, 0.49956128, 0.020941189, 0, 0, 0, 0.5, -0.338, 0, 0.01)
+alpha_cut = 1
+render_priority = 1
+texture = ExtResource("10_at6sb")
+hframes = 2
+
+[node name="Components" type="Node3D" parent="CrossbowTroop" unique_id=876570113]
+
+[node name="MovementComponent" type="Node" parent="CrossbowTroop/Components" unique_id=367180843 node_paths=PackedStringArray("entity", "navigation_agent_3d")]
+script = ExtResource("11_n8iqi")
+entity = NodePath("../..")
+navigation_agent_3d = NodePath("../../NavigationAgent3D")
+
+[node name="HealthComponent" type="Node" parent="CrossbowTroop/Components" unique_id=385198453]
+script = ExtResource("12_eguao")
+
+[node name="AttackComponent" type="Node" parent="CrossbowTroop/Components" unique_id=1899595640 node_paths=PackedStringArray("entity", "animation_player")]
+script = ExtResource("13_2h38i")
+entity = NodePath("../..")
+animation_player = NodePath("../../AnimationPlayer")
+
+[node name="AttackCooldownTimer" type="Timer" parent="CrossbowTroop/Components/AttackComponent" unique_id=1060716552]
+
+[node name="HurtboxComponent" type="Area3D" parent="CrossbowTroop/Components" unique_id=42142866 node_paths=PackedStringArray("health_component")]
+collision_layer = 4
+collision_mask = 32
+script = ExtResource("14_6qvd7")
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CrossbowTroop/Components/HurtboxComponent" unique_id=674243266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_nxxdp")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CrossbowTroop" unique_id=1856335308]
+libraries/ = ExtResource("15_dfpmy")
+autoplay = &"idle"
+
+[node name="AnimationTree" type="AnimationTree" parent="CrossbowTroop" unique_id=702144978]
+active = false
+tree_root = SubResource("AnimationNodeBlendTree_lff05")
+anim_player = NodePath("../AnimationPlayer")
+parameters/transition/current_state = "idle"
+parameters/transition/transition_request = ""
+parameters/transition/current_index = 1
+parameters/transition/observer = null
+parameters/attack_one_shot/active = false
+parameters/attack_one_shot/internal_active = false
+parameters/attack_one_shot/request = 0
+parameters/attack_one_shot/observer = null
+parameters/AttackTimeScale/scale = 2.0
+parameters/WalkTimeScale/scale = 2.0
+parameters/IdleTimeScale/scale = 2.0
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="CrossbowTroop" unique_id=1340410864]
+avoidance_enabled = true
+debug_enabled = true
+
+[node name="CrossbowTroop2" type="CharacterBody3D" parent="." unique_id=2000938418 groups=["troop"]]
+transform = Transform3D(0.710632, 0, -0.70356375, 0, 1, 0, 0.70356375, 0, 0.710632, 19.088888, 9.3877316e-07, -16.805834)
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CrossbowTroop2" unique_id=440353601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_ltak4")
+
+[node name="BillboardContainer" type="Node3D" parent="CrossbowTroop2" unique_id=72112723]
+script = ExtResource("5_1wsxx")
+
+[node name="TroopSprite" type="Sprite3D" parent="CrossbowTroop2/BillboardContainer" unique_id=447607737]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
+material_override = SubResource("ShaderMaterial_a2h7a")
+instance_shader_parameters/line_color = Color(1, 1, 1, 1)
+shaded = true
+alpha_cut = 1
+texture = ExtResource("7_iay7f")
+script = ExtResource("8_tvyhu")
+
+[node name="WeaponPivot" type="Node3D" parent="CrossbowTroop2/BillboardContainer" unique_id=716284630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.766, 1)
+script = ExtResource("9_rkfp6")
+
+[node name="WeaponSprite" type="Sprite3D" parent="CrossbowTroop2/BillboardContainer/WeaponPivot" unique_id=482995044]
+transform = Transform3D(0.020941189, -0.49956128, 0, 0.49956128, 0.020941189, 0, 0, 0, 0.5, -0.338, 0, 0.01)
+alpha_cut = 1
+render_priority = 1
+texture = ExtResource("10_at6sb")
+hframes = 2
+
+[node name="Components" type="Node3D" parent="CrossbowTroop2" unique_id=1318736125]
+
+[node name="MovementComponent" type="Node" parent="CrossbowTroop2/Components" unique_id=252859653 node_paths=PackedStringArray("entity", "navigation_agent_3d")]
+script = ExtResource("11_n8iqi")
+entity = NodePath("../..")
+navigation_agent_3d = NodePath("../../NavigationAgent3D")
+
+[node name="HealthComponent" type="Node" parent="CrossbowTroop2/Components" unique_id=620595306]
+script = ExtResource("12_eguao")
+
+[node name="AttackComponent" type="Node" parent="CrossbowTroop2/Components" unique_id=610375735 node_paths=PackedStringArray("entity", "animation_player")]
+script = ExtResource("13_2h38i")
+entity = NodePath("../..")
+animation_player = NodePath("../../AnimationPlayer")
+
+[node name="AttackCooldownTimer" type="Timer" parent="CrossbowTroop2/Components/AttackComponent" unique_id=195631072]
+
+[node name="HurtboxComponent" type="Area3D" parent="CrossbowTroop2/Components" unique_id=1805716119 node_paths=PackedStringArray("health_component")]
+collision_layer = 4
+collision_mask = 32
+script = ExtResource("14_6qvd7")
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CrossbowTroop2/Components/HurtboxComponent" unique_id=1182620421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_nxxdp")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CrossbowTroop2" unique_id=1694102466]
+libraries/ = ExtResource("15_dfpmy")
+autoplay = &"idle"
+
+[node name="AnimationTree" type="AnimationTree" parent="CrossbowTroop2" unique_id=1060819510]
+active = false
+tree_root = SubResource("AnimationNodeBlendTree_lff05")
+anim_player = NodePath("../AnimationPlayer")
+parameters/transition/current_state = "idle"
+parameters/transition/transition_request = ""
+parameters/transition/current_index = 1
+parameters/transition/observer = null
+parameters/attack_one_shot/active = false
+parameters/attack_one_shot/internal_active = false
+parameters/attack_one_shot/request = 0
+parameters/attack_one_shot/observer = null
+parameters/AttackTimeScale/scale = 2.0
+parameters/WalkTimeScale/scale = 2.0
+parameters/IdleTimeScale/scale = 2.0
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="CrossbowTroop2" unique_id=653035782]
+avoidance_enabled = true
+debug_enabled = true
+
+[node name="CrossbowTroop3" type="CharacterBody3D" parent="." unique_id=740495295 groups=["troop"]]
+transform = Transform3D(0.710632, 0, -0.70356375, 0, 1, 0, 0.70356375, 0, 0.710632, 11.382698, 9.3877316e-07, -16.28189)
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CrossbowTroop3" unique_id=1560621723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_ltak4")
+
+[node name="BillboardContainer" type="Node3D" parent="CrossbowTroop3" unique_id=125430343]
+script = ExtResource("5_1wsxx")
+
+[node name="TroopSprite" type="Sprite3D" parent="CrossbowTroop3/BillboardContainer" unique_id=501574302]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
+material_override = SubResource("ShaderMaterial_xgisk")
+instance_shader_parameters/line_color = Color(1, 1, 1, 1)
+flip_h = true
+shaded = true
+alpha_cut = 1
+texture = ExtResource("7_iay7f")
+script = ExtResource("8_tvyhu")
+
+[node name="WeaponPivot" type="Node3D" parent="CrossbowTroop3/BillboardContainer" unique_id=1288522112]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0.766, 1)
+script = ExtResource("9_rkfp6")
+
+[node name="WeaponSprite" type="Sprite3D" parent="CrossbowTroop3/BillboardContainer/WeaponPivot" unique_id=256937649]
+transform = Transform3D(0.020941189, -0.49956128, 0, 0.49956128, 0.020941189, 0, 0, 0, 0.5, -0.338, 0, 0.01)
+alpha_cut = 1
+render_priority = 1
+texture = ExtResource("10_at6sb")
+hframes = 2
+
+[node name="Components" type="Node3D" parent="CrossbowTroop3" unique_id=1140784190]
+
+[node name="MovementComponent" type="Node" parent="CrossbowTroop3/Components" unique_id=255425498 node_paths=PackedStringArray("entity", "navigation_agent_3d")]
+script = ExtResource("11_n8iqi")
+entity = NodePath("../..")
+navigation_agent_3d = NodePath("../../NavigationAgent3D")
+
+[node name="HealthComponent" type="Node" parent="CrossbowTroop3/Components" unique_id=1932700315]
+script = ExtResource("12_eguao")
+
+[node name="AttackComponent" type="Node" parent="CrossbowTroop3/Components" unique_id=1094589328 node_paths=PackedStringArray("entity", "animation_player")]
+script = ExtResource("13_2h38i")
+entity = NodePath("../..")
+animation_player = NodePath("../../AnimationPlayer")
+
+[node name="AttackCooldownTimer" type="Timer" parent="CrossbowTroop3/Components/AttackComponent" unique_id=1876843910]
+
+[node name="HurtboxComponent" type="Area3D" parent="CrossbowTroop3/Components" unique_id=859691179 node_paths=PackedStringArray("health_component")]
+collision_layer = 4
+collision_mask = 32
+script = ExtResource("14_6qvd7")
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CrossbowTroop3/Components/HurtboxComponent" unique_id=2037507684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_nxxdp")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CrossbowTroop3" unique_id=1319659323]
+libraries/ = ExtResource("15_dfpmy")
+autoplay = &"idle"
+
+[node name="AnimationTree" type="AnimationTree" parent="CrossbowTroop3" unique_id=339799382]
+active = false
+tree_root = SubResource("AnimationNodeBlendTree_lff05")
+anim_player = NodePath("../AnimationPlayer")
+parameters/transition/current_state = "idle"
+parameters/transition/transition_request = ""
+parameters/transition/current_index = 1
+parameters/transition/observer = null
+parameters/attack_one_shot/active = false
+parameters/attack_one_shot/internal_active = false
+parameters/attack_one_shot/request = 0
+parameters/attack_one_shot/observer = null
+parameters/AttackTimeScale/scale = 2.0
+parameters/WalkTimeScale/scale = 2.0
+parameters/IdleTimeScale/scale = 2.0
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="CrossbowTroop3" unique_id=452128225]
+avoidance_enabled = true
+debug_enabled = true
+
+[node name="HeavySwordTroop" parent="." unique_id=802845658 instance=ExtResource("12_xgisk")]
+transform = Transform3D(0.710632, 0, -0.70356375, 0, 1, 0, 0.70356375, 0, 0.710632, 12.5821495, 9.3877316e-07, -5.6837263)
+script = null
+metadata/_edit_group_ = true
+
+[node name="TroopSprite" parent="HeavySwordTroop/BillboardContainer" parent_id_path=PackedInt32Array(802845658, 432710399) index="0" unique_id=677396161]
+material_override = SubResource("ShaderMaterial_1wsxx")
+
+[node name="Boss" parent="." unique_id=628308479 instance=ExtResource("3_ywi58")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+script = null
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1327452500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
+light_color = Color(0.28168967, 0.6230619, 1, 1)
+omni_range = 20.0
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=442345712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -50, 0)
+use_collision = true
+collision_layer = 2
+size = Vector3(100, 100, 100)
+material = SubResource("StandardMaterial3D_0wfyh")
+
+[connection signal="mouse_entered" from="CrossbowTroop" to="CrossbowTroop" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CrossbowTroop" to="CrossbowTroop" method="_on_mouse_exited"]
+[connection signal="timeout" from="CrossbowTroop/Components/AttackComponent/AttackCooldownTimer" to="CrossbowTroop/Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]
+[connection signal="area_entered" from="CrossbowTroop/Components/HurtboxComponent" to="CrossbowTroop/Components/HurtboxComponent" method="_on_area_entered"]
+[connection signal="mouse_entered" from="CrossbowTroop2" to="CrossbowTroop2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CrossbowTroop2" to="CrossbowTroop2" method="_on_mouse_exited"]
+[connection signal="timeout" from="CrossbowTroop2/Components/AttackComponent/AttackCooldownTimer" to="CrossbowTroop2/Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]
+[connection signal="area_entered" from="CrossbowTroop2/Components/HurtboxComponent" to="CrossbowTroop2/Components/HurtboxComponent" method="_on_area_entered"]
+[connection signal="mouse_entered" from="CrossbowTroop3" to="CrossbowTroop3" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CrossbowTroop3" to="CrossbowTroop3" method="_on_mouse_exited"]
+[connection signal="timeout" from="CrossbowTroop3/Components/AttackComponent/AttackCooldownTimer" to="CrossbowTroop3/Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]
+[connection signal="area_entered" from="CrossbowTroop3/Components/HurtboxComponent" to="CrossbowTroop3/Components/HurtboxComponent" method="_on_area_entered"]
+
+[editable path="HeavySwordTroop"]
