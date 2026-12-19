@@ -17,7 +17,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if to_be_dropped != null:
 		if not to_be_dropped.dropping:
-			to_be_dropped.global_position.x = lerp(to_be_dropped.global_position.x, clamp(get_global_mouse_position().x, 100.0, 1100.0), speed * delta)
+			to_be_dropped.global_position.x = lerp(to_be_dropped.global_position.x, clamp(get_global_mouse_position().x, 180.0, 1100.0), speed * delta)
 		
 		else:
 			if not has_dropped:
@@ -50,7 +50,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func spawn_new_object():
 	to_be_dropped = OBJECT.instantiate()
-	to_be_dropped.position = Vector2i(clamp(get_global_mouse_position().x, 100.0, 1100.0), 200)
+	to_be_dropped.position = Vector2i(clamp(get_global_mouse_position().x, 180.0, 1100.0), 300)
 	add_child(to_be_dropped)
 	
 	
