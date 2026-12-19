@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MinigameObjectData" format=3 uid="uid://bu5ol56ihfp1q"]
+
+[ext_resource type="Script" uid="uid://cgv27ve2xn17x" path="res://data/day/minigame_object_data/minigame_object_data.gd" id="1_24snp"]
+[ext_resource type="Texture2D" uid="uid://capa04ph1715n" path="res://assets/sprites/day/pumpkin.png" id="1_ij2c6"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_24snp")
+object_name = "pumpkin"
+image = ExtResource("1_ij2c6")
+progression = 4
+physics_radius = 132
+physics_height = 274
+metadata/_custom_type_script = "uid://cgv27ve2xn17x"

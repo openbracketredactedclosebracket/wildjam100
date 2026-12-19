@@ -15,7 +15,7 @@ func remove_object(object : MinigameObject):
 
 func all_objects_stop_moving() -> bool:
 	for object in current_objects:
-		if is_instance_valid(object) and object.linear_velocity.length() >= 5.0:
+		if is_instance_valid(object) and object.linear_velocity.length() >= 10.0:
 			return false
 	return true
 

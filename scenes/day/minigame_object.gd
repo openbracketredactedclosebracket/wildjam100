@@ -4,6 +4,7 @@ extends RigidBody2D
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var physics_collision: CollisionShape2D = $PhysicsCollisionShape
 @onready var area: Area2D = $Area2D
+@onready var area_collision: CollisionShape2D = $Area2D/CollisionShape2D
 
 var data : MinigameObjectData
 var dropping = false
@@ -42,22 +43,35 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	_try_merge(body)
 
 func _try_merge(body):
-	if body == self || not (body is MinigameObject):
+	if body == self or not (body is MinigameObject):
 		return
 	
 	if is_merging:
 		return
 	
-	if body is MinigameObject:
-		if body.data.progression != MinigameManager.maxProgression && body.data.progression == data.progression:
-			body.is_merging = true
-			MinigameManager.remove_object(body)
-			body.queue_free()
-			data = MinigameManager.datas[data.progression + 1]
-			_render()
+	if body.data.progression != MinigameManager.maxProgression && body.data.progression == data.progression:
+		body.is_merging = true
+		
+		MinigameManager.remove_object(body)
+		body.queue_free()
+		
+		data = MinigameManager.datas[data.progression + 1]
+		call_deferred("_render")
 
 func _render():
 	sprite.texture = data.image
+	rotation_degrees = randi_range(0, 360)
+	
+	var shape = physics_collision.shape as CapsuleShape2D
+	if shape:
+		shape.radius = data.physics_radius
+		shape.height = data.physics_height
+	
+	shape = area_collision.shape as CapsuleShape2D
+	if shape:
+		shape.radius = data.area_radius
+		shape.height = data.area_height	
+	
 	is_merging = false
 	
 	if area.monitoring == false: 

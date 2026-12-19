@@ -1,27 +1,31 @@
 [gd_scene format=3 uid="uid://bhmo60p6hl23q"]
 
 [ext_resource type="Script" uid="uid://b0kpcsikb1er4" path="res://scenes/day/minigame_object.gd" id="1_nvm57"]
-[ext_resource type="Texture2D" uid="uid://duxxqcosgcgel" path="res://icon.svg" id="6_3pbkp"]
+[ext_resource type="Texture2D" uid="uid://diss1lydkqqdg" path="res://assets/sprites/day/potato.png" id="2_53efd"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ahssd"]
-radius = 67.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_54buf"]
+resource_local_to_scene = true
+radius = 64.0
+height = 166.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_a4cr3"]
-radius = 78.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0wg7m"]
+resource_local_to_scene = true
+radius = 73.0
+height = 182.0
 
 [node name="MinigameObject" type="RigidBody2D" unique_id=1722580786]
 gravity_scale = 0.5
 script = ExtResource("1_nvm57")
 
 [node name="PhysicsCollisionShape" type="CollisionShape2D" parent="." unique_id=1634303199]
-shape = SubResource("CircleShape2D_ahssd")
+shape = SubResource("CapsuleShape2D_54buf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1431152283]
-texture = ExtResource("6_3pbkp")
+texture = ExtResource("2_53efd")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=557822160]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=315070182]
-shape = SubResource("CircleShape2D_a4cr3")
+shape = SubResource("CapsuleShape2D_0wg7m")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

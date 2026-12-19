@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MinigameObjectData" format=3 uid="uid://dmushs6uofr6h"]
+
+[ext_resource type="Texture2D" uid="uid://2or6s6ir7gy0" path="res://assets/sprites/day/seed.png" id="1_b47gb"]
+[ext_resource type="Script" uid="uid://cgv27ve2xn17x" path="res://data/day/minigame_object_data/minigame_object_data.gd" id="2_dmnyd"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_dmnyd")
+object_name = "seed"
+image = ExtResource("1_b47gb")
+physics_radius = 36
+physics_height = 94
+metadata/_custom_type_script = "uid://cgv27ve2xn17x"
