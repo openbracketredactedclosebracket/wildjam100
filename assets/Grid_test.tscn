@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b2qumloko7y6f"]
+
+[ext_resource type="MeshLibrary" uid="uid://c6x2veooc41t5" path="res://assets/tiles.meshlib" id="1_5f1qp"]
+
+[node name="Node3D" type="Node3D" unique_id=2127206913]
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1681966581]
+mesh_library = ExtResource("1_5f1qp")
+cell_size = Vector3(10, 10, 10)
