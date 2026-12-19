@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://ci6biteuis1e0"]
+
+[ext_resource type="Texture2D" uid="uid://sf1ct0ikcdnw" path="res://assets/sprites/clock_back.png" id="1_kn4uy"]
+[ext_resource type="Texture2D" uid="uid://c7yex73vgc1op" path="res://assets/sprites/clock_front.png" id="2_dvhgg"]
+
+[sub_resource type="Animation" id="Animation_vpldl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ClockFront:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5707964]
+}
+
+[sub_resource type="Animation" id="Animation_kcemm"]
+resource_name = "daytime_clock"
+length = 10.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ClockFront:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-1.5707964, 1.5707964]
+}
+
+[sub_resource type="Animation" id="Animation_ucuv5"]
+resource_name = "nighttime_clock"
+length = 10.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ClockFront:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.5707964, 4.712389]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tylpf"]
+_data = {
+&"RESET": SubResource("Animation_vpldl"),
+&"daytime_clock": SubResource("Animation_kcemm"),
+&"nighttime_clock": SubResource("Animation_ucuv5")
+}
+
+[node name="Node2D" type="Node2D" unique_id=1474856029]
+
+[node name="ClockBack" type="Sprite2D" parent="." unique_id=850794294]
+position = Vector2(1, 0)
+texture = ExtResource("1_kn4uy")
+
+[node name="ClockFront" type="Sprite2D" parent="." unique_id=1610682098]
+position = Vector2(-1, 1)
+rotation = -1.5707964
+texture = ExtResource("2_dvhgg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1339056904]
+libraries/ = SubResource("AnimationLibrary_tylpf")
