@@ -6,4 +6,7 @@
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1681966581]
 mesh_library = ExtResource("1_5f1qp")
-cell_size = Vector3(10, 10, 10)
+cell_scale = 10.0
+data = {
+"cells": PackedInt32Array(2, 3, 0)
+}

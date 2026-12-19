@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cjepys4h65oaw"]
+
+[ext_resource type="Script" uid="uid://dw8g1d86eonm6" path="res://addons/lite_terrain/chunk_terrain.gd" id="1_o3i6r"]
+[ext_resource type="Script" uid="uid://dndrx7ljm5rls" path="res://addons/lite_terrain/terrain_biomes.gd" id="2_chm2y"]
+
+[sub_resource type="Resource" id="Resource_nonsf"]
+script = ExtResource("2_chm2y")
+
+[node name="Node3D" type="Node3D" unique_id=473770101]
+
+[node name="ChunkTerrain" type="StaticBody3D" parent="." unique_id=1046894543]
+script = ExtResource("1_o3i6r")
+biomes = SubResource("Resource_nonsf")
+haze_enabled = false
+canyons_enabled = false
+forced_seed = 6767
+metadata/_custom_type_script = "uid://dw8g1d86eonm6"

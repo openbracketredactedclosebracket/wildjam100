@@ -40,7 +40,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/maaacks_scene_loader/plugin.cfg")
+enabled=PackedStringArray("res://addons/lite_terrain/plugin.cfg", "res://addons/maaacks_scene_loader/plugin.cfg")
 
 [file_customization]
 
@@ -355,3 +355,26 @@ rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
+
+[shader_globals]
+
+world_haze={
+"type": "color",
+"value": Color(0.86, 0.8, 0.7, 1)
+}
+haze_range={
+"type": "vec4",
+"value": Vector4(150, 750, 0.85, 0)
+}
+sun_dir={
+"type": "vec4",
+"value": Vector4(0.836, 0.402, 0.374, 0)
+}
+ground_amb={
+"type": "vec4",
+"value": Vector4(0.24, 0.22, 0.19, 0)
+}
+ground_sun={
+"type": "vec4",
+"value": Vector4(1, 0.93, 0.8, 0)
+}
