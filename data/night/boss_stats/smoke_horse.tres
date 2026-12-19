@@ -10,7 +10,6 @@
 
 [sub_resource type="Resource" id="Resource_20idf"]
 script = ExtResource("4_hquj1")
-target_desired_distance = 3.0
 metadata/_custom_type_script = "uid://dxt21ifg3713d"
 
 [sub_resource type="Resource" id="Resource_eftv5"]

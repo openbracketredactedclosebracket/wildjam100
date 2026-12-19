@@ -1,8 +1,6 @@
 class_name Boss
 extends BaseEntity
 
-var target_entity: BaseEntity
-
 
 func _enter_tree() -> void:
 	GameManager.target_enemy = self
@@ -25,6 +23,9 @@ func _physics_process(_delta: float) -> void:
 		return
 	set_target_to_closest_troop()
 	move_and_slide()
+	
+	if velocity.length() > 0.5:
+		look_at(global_position + Vector3(velocity.x, 0, velocity.z))
 
 
 func _on_health_changed(new_health: int) -> void:
@@ -43,7 +44,7 @@ func set_target_to_closest_troop() -> void:
 	var current_troops := get_tree().get_nodes_in_group("troop")
 	
 	if current_troops.is_empty():
-		target_entity = null
+		movement_component.set_target_entity(null)
 		return
 	
 	current_troops.sort_custom(func(a, b):
@@ -51,7 +52,7 @@ func set_target_to_closest_troop() -> void:
 			global_position.distance_to(b.global_position))
 	)
 	
-	target_entity = current_troops.get(0)
+	movement_component.set_target_entity(current_troops.get(0))
 
 
 func get_stats() -> BossStats:

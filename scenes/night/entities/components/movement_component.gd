@@ -9,7 +9,7 @@ var active: bool
 var movement_strategy: MovementStrategy = IdleStrategy.new()
 var context: Dictionary
 
-var target_entity: CharacterBody3D
+var target_entity: BaseEntity
 
 
 func _physics_process(delta: float) -> void:
