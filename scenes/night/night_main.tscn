@@ -6,17 +6,59 @@
 [ext_resource type="Script" uid="uid://m7d812dw1s2f" path="res://scenes/night/camera_pivot.gd" id="2_keu6l"]
 [ext_resource type="PackedScene" uid="uid://ciiuixp0hkrsq" path="res://scenes/night/ui/ui.tscn" id="4_8723j"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="Gradient" id="Gradient_keu6l"]
+colors = PackedColorArray(0.14185326, 0.121275015, 0.6784314, 1, 0.11328125, 0.090110086, 0.07981179, 1)
 
-[sub_resource type="Sky" id="Sky_sugp2"]
-sky_material = SubResource("ProceduralSkyMaterial_0wfyh")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gv0i6"]
+gradient = SubResource("Gradient_keu6l")
+fill_from = Vector2(1, 0.55128205)
 
-[sub_resource type="Environment" id="Environment_0wfyh"]
-background_mode = 1
-background_color = Color(0.031900004, 0.16094999, 0.29, 1)
-sky = SubResource("Sky_sugp2")
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_wwf70"]
+night_sky = SubResource("GradientTexture2D_gv0i6")
+
+[sub_resource type="Sky" id="Sky_kenqi"]
+sky_material = SubResource("PhysicalSkyMaterial_wwf70")
+
+[sub_resource type="Environment" id="Environment_r6hwc"]
+background_mode = 2
+sky = SubResource("Sky_kenqi")
+
+[sub_resource type="Animation" id="Animation_qc2pu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DirectionalLight3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(3.4906585, 2.6179938, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fgofc"]
+resource_name = "daynight_cycle"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DirectionalLight3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9.866667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(3.4906585, 2.6179938, 0), Vector3(-0.34906584, 2.6179938, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1ry81"]
+_data = {
+&"RESET": SubResource("Animation_qc2pu"),
+&"daynight_cycle": SubResource("Animation_fgofc")
+}
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_b41jn"]
 vertices = PackedVector3Array(-24, 0.5, -5.5, -20, 0.5, -5.5, -20, 0.5, -7.5, -19.25, 0.5, -8.25, -24, 0.5, -24, -8.5, 0.5, -8.25, -8.25, 0.5, -24, -7, 0.5, 8.25, -8.5, 0.5, 8.25, -8.25, 0.5, 24, -7, 0.5, -8.25, -6.25, 0.5, 7.5, 24, 0.5, 24, -6.25, 0.5, -7.5, 24, 0.5, -24, -18, 3, -6.25, -18, 3, 6.25, -8.25, 3, 6.25, -8.25, 3, -6.25, -17.75, 0.5, -6, -17.75, 0.5, 6, -8.5, 0.5, 6, -8.5, 0.5, -6, -24, 0.5, 5.5, -20, 0.5, 5.5, -20, 0.5, 7.5, -19.25, 0.5, 8.25, -24, 0.5, 24)
@@ -46,13 +88,16 @@ autostart = true
 [node name="LightingStuff" type="Node" parent="." unique_id=1620546474]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="LightingStuff" unique_id=2048346447]
-environment = SubResource("Environment_0wfyh")
+environment = SubResource("Environment_r6hwc")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="LightingStuff" unique_id=779406420]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+transform = Transform3D(-0.8660254, -0.17101009, -0.46984637, 0, -0.9396926, 0.34202015, -0.50000006, 0.29619813, 0.81379765, 0, 0, 0)
 light_color = Color(0.46814442, 0.5815311, 1, 1)
 light_energy = 0.1
 shadow_enabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LightingStuff" unique_id=115387119]
+libraries/ = SubResource("AnimationLibrary_1ry81")
 
 [node name="Boss" parent="." unique_id=628308479 instance=ExtResource("1_sugp2")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)

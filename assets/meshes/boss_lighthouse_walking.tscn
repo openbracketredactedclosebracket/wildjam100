@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://d0s6n8bkw3hhv"]
+
+[ext_resource type="PackedScene" uid="uid://5lokbvd4sc5k" path="res://assets/meshes/boss_lighthouse_walking.fbx" id="1_3vli3"]
+[ext_resource type="Texture2D" uid="uid://b2hxs0pmmsvd3" path="res://assets/textures/Lighthouse_boss_tex.png" id="2_2g4m5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hlmfj"]
+albedo_texture = ExtResource("2_2g4m5")
+
+[sub_resource type="Shader" id="Shader_26wg2"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.8.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+
+	vec4 albedo_tex = texture(texture_albedo, base_uv);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_01lp2"]
+render_priority = 0
+shader = SubResource("Shader_26wg2")
+shader_parameter/albedo = Color(0.13671875, 0.123396195, 0.116090015, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="Shader" id="Shader_6igr0"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.8.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+
+	vec4 albedo_tex = texture(texture_albedo, base_uv);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2ylo"]
+render_priority = 0
+shader = SubResource("Shader_6igr0")
+shader_parameter/albedo = Color(1, 0.66353893, 0.36028075, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="Shader" id="Shader_5fix3"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.8.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+
+	vec4 albedo_tex = texture(texture_albedo, base_uv);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ifviq"]
+render_priority = 0
+shader = SubResource("Shader_5fix3")
+shader_parameter/albedo = Color(0.1727905, 0.2728271, 0.58203125, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[node name="boss_lighthouse_walking" unique_id=1457037059 instance=ExtResource("1_3vli3")]
+
+[node name="Skeleton3D" parent="Armature_001" parent_id_path=PackedInt32Array(268364406) index="0" unique_id=1360149519]
+bones/0/position = Vector3(0.017575266, 6.5118546, 0.23970592)
+bones/0/rotation = Quaternion(-0.00023214848, 0.08714095, -0.009943063, 0.9961463)
+bones/1/rotation = Quaternion(0.32675463, -0.0112571195, -0.010773221, 0.94498074)
+bones/2/rotation = Quaternion(0.012043666, -0.007357876, 0.031072931, 0.9994175)
+bones/3/rotation = Quaternion(0.011957416, -0.007343561, 0.031083437, 0.9994184)
+bones/4/rotation = Quaternion(-0.33332714, 0.0004415795, 0.0033344312, 0.94280523)
+bones/5/rotation = Quaternion(-0.058851317, -0.0027410157, -0.022096839, 0.9980185)
+bones/8/rotation = Quaternion(0.5158734, 0.50425, -0.43703938, 0.53721815)
+bones/9/rotation = Quaternion(0.21214288, -0.11653207, 0.33700246, 0.90985984)
+bones/10/rotation = Quaternion(-0.20712957, -0.19291061, 0.2622332, 0.92255986)
+bones/13/rotation = Quaternion(-0.49916926, 0.5011272, -0.5604616, -0.43079528)
+bones/14/rotation = Quaternion(0.4284892, 0.09025035, -0.08296061, 0.8951925)
+bones/15/rotation = Quaternion(-0.025031809, 0.024058495, -0.031601276, 0.99889743)
+bones/18/rotation = Quaternion(0.038065393, 0.028166106, 0.98914605, -0.1390968)
+bones/19/rotation = Quaternion(-0.17495704, 0.4751435, -0.3266305, 0.798086)
+bones/20/rotation = Quaternion(-0.027283508, -0.7935958, 0.266626, 0.5462343)
+bones/21/rotation = Quaternion(0.41217256, -0.20794386, -0.20054157, 0.86409277)
+bones/24/rotation = Quaternion(-0.08109227, 0.14208509, 0.9829689, 0.08371358)
+bones/25/rotation = Quaternion(-0.011249784, -0.5720879, 0.30916926, 0.7596074)
+bones/26/rotation = Quaternion(-0.019244762, 0.81436235, -0.36321148, 0.45224023)
+bones/27/rotation = Quaternion(0.4081197, 0.041957334, 0.11613142, 0.9045393)
+
+[node name="Cube_003" parent="Armature_001/Skeleton3D" index="0" unique_id=1772725269]
+material_override = SubResource("StandardMaterial3D_hlmfj")
+
+[node name="Cylinder_004" parent="Armature_001/Skeleton3D" index="1" unique_id=1026809159]
+material_override = SubResource("ShaderMaterial_01lp2")
+
+[node name="Cylinder_005" parent="Armature_001/Skeleton3D" index="2" unique_id=1192468430]
+material_override = SubResource("ShaderMaterial_h2ylo")
+
+[node name="Plane_002" parent="Armature_001/Skeleton3D" index="3" unique_id=51313376]
+material_override = SubResource("ShaderMaterial_ifviq")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Armature_001/Skeleton3D" index="4" unique_id=2067648567]
+transform = Transform3D(1, 0, 0, 0, 1, -7.5497894e-08, 0, 7.5497894e-08, 1, 0.39552307, 15.056941, 1.1367673e-06)
+light_color = Color(1, 0.66920495, 0.43032998, 1)
+light_energy = 12.755
+light_indirect_energy = 1.48
+light_volumetric_fog_energy = 1.457
+light_size = 0.05
+light_specular = 1.349
