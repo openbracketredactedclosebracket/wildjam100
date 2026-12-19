@@ -11,3 +11,5 @@ signal troop_placed
 
 signal stats_hide_requested
 signal stats_show_requested
+
+signal minigame_over

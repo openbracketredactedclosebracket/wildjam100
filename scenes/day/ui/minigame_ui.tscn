@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bpic8rp584pnc"]
+
+[ext_resource type="Script" uid="uid://u7eg4sqe586n" path="res://scenes/day/ui/timer.gd" id="1_nxlja"]
+[ext_resource type="Script" uid="uid://dj4rphrk74him" path="res://scenes/day/ui/checklist.gd" id="2_3iefk"]
+[ext_resource type="Texture2D" uid="uid://bqdw53jth3r6s" path="res://assets/sprites/troop_basic.png" id="3_rd8jn"]
+[ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/heavy_sword_troop/heavy_sword_troop.png" id="4_erpxd"]
+[ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/crossbow_troop/crossbow_troop.png" id="5_7bns8"]
+
+[node name="MinigameUi" type="CanvasLayer" unique_id=1288144079]
+
+[node name="Label" type="Label" parent="." unique_id=13139967]
+offset_left = 27.0
+offset_top = 22.0
+offset_right = 227.0
+offset_bottom = 116.0
+theme_override_font_sizes/font_size = 30
+script = ExtResource("1_nxlja")
+time = 30
+
+[node name="Timer" type="Timer" parent="Label" unique_id=2383357]
+
+[node name="Panel" type="Panel" parent="." unique_id=621978909]
+offset_left = 1280.0
+offset_top = 39.0
+offset_right = 1969.0
+offset_bottom = 495.0
+script = ExtResource("2_3iefk")
+troops = Array[Texture2D]([ExtResource("3_rd8jn"), ExtResource("4_erpxd"), ExtResource("5_7bns8")])
+
+[node name="Button" type="Button" parent="Panel" unique_id=961651063]
+layout_mode = 0
+offset_left = -55.0
+offset_bottom = 55.0
+
+[node name="TaskContainer" type="VBoxContainer" parent="Panel" unique_id=1679757244]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 607.0
+offset_bottom = 286.0
+
+[connection signal="timeout" from="Label/Timer" to="Label" method="_on_timer_timeout"]
+[connection signal="pressed" from="Panel/Button" to="Panel" method="_on_button_pressed"]

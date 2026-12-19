@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d1laskuxu5dnh"]
+
+[ext_resource type="Texture2D" uid="uid://duxxqcosgcgel" path="res://icon.svg" id="1_lye8h"]
+
+[node name="checklist_item_item" type="TextureRect" unique_id=314188804]
+custom_minimum_size = Vector2(125, 125)
+custom_maximum_size = Vector2(125, 125)
+size_flags_horizontal = 17
+size_flags_vertical = 17
+texture = ExtResource("1_lye8h")
+expand_mode = 1

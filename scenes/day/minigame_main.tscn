@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b04hpol4dn5fv" path="res://scenes/day/minigame_dropper.gd" id="1_glcit"]
 [ext_resource type="Texture2D" uid="uid://004k3abvmak0" path="res://assets/sprites/day/borders.png" id="2_0wg7m"]
+[ext_resource type="PackedScene" uid="uid://bpic8rp584pnc" path="res://scenes/day/ui/minigame_ui.tscn" id="3_gos74"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvwox"]
 size = Vector2(34.75, 744)
@@ -18,33 +19,26 @@ offset_bottom = 715.0
 mouse_filter = 2
 color = Color(0.9246066, 0.8193609, 0.72373945, 1)
 
-[node name="ContainerTemp" type="Node2D" parent="." unique_id=622872430]
-
-[node name="Area2D" type="StaticBody2D" parent="ContainerTemp" unique_id=395250451]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ContainerTemp/Area2D" unique_id=1883189922]
-position = Vector2(22.625, 362)
-shape = SubResource("RectangleShape2D_cvwox")
-
-[node name="Area2D2" type="StaticBody2D" parent="ContainerTemp" unique_id=773582905]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ContainerTemp/Area2D2" unique_id=72402625]
-position = Vector2(1253.25, 367)
-shape = SubResource("RectangleShape2D_cvwox")
-
-[node name="Area2D3" type="StaticBody2D" parent="ContainerTemp" unique_id=568986893]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ContainerTemp/Area2D3" unique_id=578400863]
-position = Vector2(638, 714.5)
-shape = SubResource("RectangleShape2D_4vm41")
-
-[node name="Area2D4" type="StaticBody2D" parent="ContainerTemp" unique_id=286626508]
-position = Vector2(-2, -712)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ContainerTemp/Area2D4" unique_id=2036393885]
-position = Vector2(638, 713.5)
-shape = SubResource("RectangleShape2D_4vm41")
-
 [node name="Borders" type="Sprite2D" parent="." unique_id=136094196]
 position = Vector2(640, 360)
 texture = ExtResource("2_0wg7m")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Borders" unique_id=659843401]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D" unique_id=1883189922]
+position = Vector2(-617.375, 2)
+shape = SubResource("RectangleShape2D_cvwox")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Borders/StaticBody2D" unique_id=72402625]
+position = Vector2(613.25, 7)
+shape = SubResource("RectangleShape2D_cvwox")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Borders/StaticBody2D" unique_id=578400863]
+position = Vector2(-2, 354.5)
+shape = SubResource("RectangleShape2D_4vm41")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Borders/StaticBody2D" unique_id=2036393885]
+position = Vector2(-4, -358.5)
+shape = SubResource("RectangleShape2D_4vm41")
+
+[node name="MinigameUi" parent="." unique_id=1288144079 instance=ExtResource("3_gos74")]

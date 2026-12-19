@@ -24,8 +24,6 @@ func _ready() -> void:
 	
 	data = MinigameManager.datas[randi_range(0, 1)]
 	_render()
-	print("picked: " + data.object_name)
-	print("progression stage: ", data.progression)
 
 func drop():
 	linear_velocity = Vector2.ZERO
@@ -52,10 +50,11 @@ func _try_merge(body):
 	if body.data.progression != MinigameManager.maxProgression && body.data.progression == data.progression:
 		body.is_merging = true
 		
+		data = MinigameManager.datas[data.progression + 1]
+		
 		MinigameManager.remove_object(body)
 		body.queue_free()
 		
-		data = MinigameManager.datas[data.progression + 1]
 		call_deferred("_render")
 
 func _render():

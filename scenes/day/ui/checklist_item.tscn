@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dtbpbpldkywex"]
+
+[ext_resource type="Script" uid="uid://cbktu0hcpmevj" path="res://scenes/day/ui/checklist_item.gd" id="1_q16tc"]
+[ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/heavy_sword_troop/heavy_sword_troop.png" id="1_yre2y"]
+
+[node name="ChecklistItem" type="Control" unique_id=747187016]
+custom_minimum_size = Vector2(665, 140)
+custom_maximum_size = Vector2(665, 140)
+layout_mode = 3
+anchor_right = 0.52000004
+anchor_bottom = 0.194
+offset_right = -0.6000366
+offset_bottom = 0.31999207
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q16tc")
+
+[node name="Panel" type="Panel" parent="." unique_id=706140443]
+layout_mode = 0
+offset_right = 666.0
+offset_bottom = 140.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1173854286]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 11.0
+offset_top = -62.5
+offset_right = 233.0
+offset_bottom = 62.5
+grow_vertical = 2
+theme_override_constants/separation = 13
+
+[node name="TroopType" type="PanelContainer" parent="HBoxContainer" unique_id=685079831]
+custom_minimum_size = Vector2(125, 125)
+custom_maximum_size = Vector2(125, 125)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/TroopType" unique_id=1280854243]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+texture = ExtResource("1_yre2y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=563577369]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "x0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=103253370]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -431.0
+offset_top = -62.5
+offset_bottom = 62.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 13
