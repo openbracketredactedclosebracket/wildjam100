@@ -21,6 +21,8 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if not active:
+		return
 	set_target_to_closest_troop()
 	move_and_slide()
 

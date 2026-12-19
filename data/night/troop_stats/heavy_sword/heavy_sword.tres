@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_hlsa4"]
 [ext_resource type="Resource" uid="uid://dvuib3st7763m" path="res://data/night/attack_data/sword_attack.tres" id="2_k4lku"]
 [ext_resource type="Script" uid="uid://y7ihi7q5l8w6" path="res://data/night/troop_stats/troop_stats.gd" id="3_05f55"]
-[ext_resource type="AnimationLibrary" uid="uid://bcnoo7l8hj72p" path="res://data/night/troop_stats/heavy_sword/heavy_sword_anims.res" id="3_hgi3h"]
-[ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/heavy_sword_troop/heavy_sword_troop.png" id="3_nn4pk"]
 [ext_resource type="Script" uid="uid://deyl63436dfst" path="res://data/night/movement_strategies/movement_strategy.gd" id="5_1ercv"]
 [ext_resource type="Script" uid="uid://dxt21ifg3713d" path="res://data/night/movement_strategies/chase_strategy.gd" id="6_oquok"]
 [ext_resource type="Script" uid="uid://cj4boqeorev5w" path="res://data/night/movement_strategies/idle_strategy.gd" id="7_oquok"]
@@ -21,8 +19,6 @@ metadata/_custom_type_script = "uid://cj4boqeorev5w"
 [resource]
 script = ExtResource("3_05f55")
 entity_name = "Heavy Sword Troop"
-entity_texture = ExtResource("3_nn4pk")
-entity_animation_library = ExtResource("3_hgi3h")
 max_health = 100
 attacks = Array[ExtResource("1_hlsa4")]([ExtResource("2_k4lku")])
 movement_strategies = Array[ExtResource("5_1ercv")]([SubResource("Resource_20idf"), SubResource("Resource_jk7pc")])

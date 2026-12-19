@@ -23,8 +23,6 @@ func _ready() -> void:
 	attack_component.attacked.connect(_on_attacked)
 	health_component.set_max_health(stats.max_health)
 	
-	troop_sprite.texture = stats.entity_texture
-	
 	target_enemy = GameManager.target_enemy
 	movement_component.set_movement_strategy(stats.movement_strategies[0])
 

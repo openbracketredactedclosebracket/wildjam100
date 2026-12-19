@@ -2,13 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_msswg"]
 [ext_resource type="Resource" uid="uid://cosjpsv1x0l68" path="res://data/night/attack_data/bow_attack.tres" id="2_1hy2m"]
-[ext_resource type="AnimationLibrary" uid="uid://crmiunaeo8q1q" path="res://data/night/troop_stats/crossbow/crossbow_anims.res" id="3_1skbh"]
-[ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/crossbow_troop/crossbow_troop.png" id="3_w7qmi"]
 [ext_resource type="Script" uid="uid://y7ihi7q5l8w6" path="res://data/night/troop_stats/troop_stats.gd" id="3_xo7tl"]
 [ext_resource type="Script" uid="uid://deyl63436dfst" path="res://data/night/movement_strategies/movement_strategy.gd" id="5_f1ium"]
 [ext_resource type="Script" uid="uid://dxt21ifg3713d" path="res://data/night/movement_strategies/chase_strategy.gd" id="6_4eg2f"]
 [ext_resource type="Script" uid="uid://cj4boqeorev5w" path="res://data/night/movement_strategies/idle_strategy.gd" id="7_4eg2f"]
-[ext_resource type="Texture2D" uid="uid://bjs0mgc46aj5e" path="res://assets/sprites/crossbow_troop/crossbow_2frames.png" id="9_vktpb"]
 
 [sub_resource type="Resource" id="Resource_lff05"]
 script = ExtResource("6_4eg2f")
@@ -23,9 +20,6 @@ metadata/_custom_type_script = "uid://cj4boqeorev5w"
 script = ExtResource("3_xo7tl")
 troop_class = 1
 entity_name = "Crossbow Troop"
-entity_texture = ExtResource("3_w7qmi")
-weapon_texture = ExtResource("9_vktpb")
-entity_animation_library = ExtResource("3_1skbh")
 attacks = Array[ExtResource("1_msswg")]([ExtResource("2_1hy2m")])
 movement_strategies = Array[ExtResource("5_f1ium")]([SubResource("Resource_lff05"), SubResource("Resource_vktpb")])
 metadata/_custom_type_script = "uid://y7ihi7q5l8w6"
