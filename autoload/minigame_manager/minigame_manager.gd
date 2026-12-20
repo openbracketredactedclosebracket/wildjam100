@@ -7,6 +7,9 @@ var gravity_dir: Vector2 = Vector2.DOWN
 var current_objects : Array[MinigameObject]
 signal current_objects_changed
 signal task_complete
+signal rotating(degrees: float)
+
+var seen_tutorial = false
 
 func add_to_objects(object : MinigameObject):
 	current_objects.append(object)
@@ -27,6 +30,8 @@ func rotate_gravity(r : float):
 	PhysicsServer2D.area_set_param(get_world_2d().space, PhysicsServer2D.AREA_PARAM_GRAVITY_VECTOR,
 	gravity_dir
 	)
+	
+	rotating.emit(r)
 	
 	for object in current_objects:
 		if is_instance_valid(object):

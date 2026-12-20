@@ -153,4 +153,4 @@ waterDefinition = SubResource("WaterResource_1enmr")
 snowDefinition = SubResource("SnowResource_hxjnn")
 terrainZones = SubResource("ZonesResource_bvueo")
 physics_interpolation_mode = 2
-metadata/_edit_lock_ = true
+metadata/_edit_lock_ = false

@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cbktu0hcpmevj" path="res://scenes/day/ui/checklist_item.gd" id="1_q16tc"]
 [ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/night/heavy_sword_troop/heavy_sword_troop.png" id="1_yre2y"]
+[ext_resource type="Texture2D" uid="uid://bxpwqutouxnv7" path="res://assets/sprites/day/checklistitem.png" id="2_q16tc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_at8qu"]
 
 [node name="Task" type="Control" unique_id=747187016]
 custom_minimum_size = Vector2(665, 140)
@@ -16,11 +19,12 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_q16tc")
 
-[node name="Panel" type="Panel" parent="." unique_id=706140443]
+[node name="Panel" type="TextureRect" parent="." unique_id=1091714486]
 layout_mode = 0
 offset_right = 666.0
 offset_bottom = 140.0
 mouse_filter = 2
+texture = ExtResource("2_q16tc")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1173854286]
 layout_mode = 1
@@ -40,6 +44,7 @@ custom_minimum_size = Vector2(125, 125)
 custom_maximum_size = Vector2(125, 125)
 layout_mode = 2
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_at8qu")
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer/TroopType" unique_id=1280854243]
 layout_mode = 2
@@ -70,4 +75,4 @@ offset_bottom = 62.5
 grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 13
+theme_override_constants/separation = 0

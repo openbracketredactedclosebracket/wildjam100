@@ -55,16 +55,30 @@ nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_20idf")
 nodes/IdleTimeScale/position = Vector2(420, 1460)
 node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"WalkTimeScale", &"transition", 1, &"IdleTimeScale", &"attack_one_shot", 0, &"transition", &"attack_one_shot", 1, &"AttackTimeScale", &"AttackTimeScale", 0, &"attack", &"WalkTimeScale", 0, &"walk", &"IdleTimeScale", 0, &"idle"]
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6vg4d"]
+radius = 8.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6tl70"]
+transparency = 1
+albedo_color = Color(0.51, 0, 0, 0.4392157)
+emission_enabled = true
+emission = Color(0.22139508, 0.021378063, 0.02133854, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6tl70"]
+top_radius = 8.0
+bottom_radius = 8.0
+height = 1.0
+
 [node name="SmokeHorse" unique_id=454112128 instance=ExtResource("1_wtt53")]
 stats = ExtResource("2_6tl70")
 
 [node name="enemy_smokehorse" parent="." index="2" unique_id=1072960492 instance=ExtResource("3_6tl70")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -1.744, 0)
 
-[node name="Armature" parent="enemy_smokehorse" index="0" unique_id=278417748]
-transform = Transform3D(100, -5.022266e-06, 7.911317e-06, -7.911317e-06, -90.49492, 42.55197, 5.022266e-06, -42.55197, -90.49492, 1.0272392e-16, 3.0090797, 1.2150937)
+[node name="Armature" parent="enemy_smokehorse" index="0" unique_id=1869101915]
+transform = Transform3D(100, -5.0222666e-06, 7.911318e-06, -7.911317e-06, -90.49493, 42.551975, 5.022266e-06, -42.551975, -90.49493, 1.0272392e-16, 3.0090797, 1.2150937)
 
-[node name="Skeleton3D" parent="enemy_smokehorse/Armature" index="0" unique_id=1059979067]
+[node name="Skeleton3D" parent="enemy_smokehorse/Armature" index="0" unique_id=304649306]
 bones/4/rotation = Quaternion(0.0042984667, 1.7752449e-15, -1.0248343e-09, 0.99999076)
 bones/11/rotation = Quaternion(0.007474518, -0.088300414, 0.022745967, 0.9958061)
 bones/12/rotation = Quaternion(-0.101119466, -0.006220355, -0.0021993036, 0.9948524)
@@ -118,5 +132,16 @@ parameters/attack_one_shot/observer = null
 parameters/AttackTimeScale/scale = 2.0
 parameters/WalkTimeScale/scale = 2.0
 parameters/IdleTimeScale/scale = 2.0
+
+[node name="Area3D" type="Area3D" parent="." index="5" unique_id=1488993205]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=381698786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_6vg4d")
+
+[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="Area3D" index="1" unique_id=1927835156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_6tl70")
+mesh = SubResource("CylinderMesh_6tl70")
 
 [editable path="enemy_smokehorse"]

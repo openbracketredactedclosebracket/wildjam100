@@ -55,7 +55,7 @@ waterDefinition = SubResource("WaterResource_f6656")
 snowDefinition = SubResource("SnowResource_rpwsl")
 terrainZones = SubResource("ZonesResource_tppv5")
 physics_interpolation_mode = 2
-metadata/_edit_lock_ = true
+metadata/_edit_lock_ = false
 
 [node name="GridMap" type="GridMap" parent="." unique_id=347305128]
 mesh_library = ExtResource("2_uc5uy")

@@ -4,6 +4,7 @@ extends BaseEntity
 
 func _ready() -> void:
 	health_component.set_max_health(stats.max_health)
+	health_component.died.connect(_on_died)
 
 
 func _physics_process(_delta: float) -> void:
@@ -44,3 +45,7 @@ func _get_closest_troop() -> Troop:
 			global_position.distance_to(b.global_position))
 	)
 	return troops.get(0)
+
+
+func _on_died() -> void:
+	queue_free()
