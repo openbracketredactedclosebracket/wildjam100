@@ -15,8 +15,10 @@ var movement_strategy: MovementStrategy
 
 
 func _ready() -> void:
-	context.entity = entity
-	context.nav_agent = navigation_agent_3d
+	if entity:
+		context.entity = entity
+	if navigation_agent_3d:
+		context.nav_agent = navigation_agent_3d
 	if initial_strategy:
 		set_movement_strategy(initial_strategy)
 	else:

@@ -1,9 +1,20 @@
 [gd_resource type="Resource" script_class="TroopStats" format=3 uid="uid://7oiabrs32gnw"]
 
 [ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_n3gcy"]
-[ext_resource type="Resource" uid="uid://dvuib3st7763m" path="res://data/night/attack_data/sword_attack.tres" id="2_5ynb5"]
+[ext_resource type="Script" uid="uid://c3h6hpudv4q2" path="res://data/night/attack_data/melee_attack_data.gd" id="2_tt7ew"]
+[ext_resource type="PackedScene" uid="uid://st04yythy4l2" path="res://scenes/night/entities/troops/heavy_sword_troop/sword.tscn" id="3_ulvxj"]
 [ext_resource type="Texture2D" uid="uid://b8y0y5a2j2eyt" path="res://assets/sprites/night/flag_troop/flag_full.png" id="4_5kucp"]
 [ext_resource type="Script" uid="uid://y7ihi7q5l8w6" path="res://data/night/troop_stats/troop_stats.gd" id="6_gbuxs"]
+
+[sub_resource type="Resource" id="Resource_l2i25"]
+script = ExtResource("2_tt7ew")
+attack_name = "Sword Attack"
+attack_range = 12.0
+attack_damage = 10
+attack_cooldown = 1.5
+weapon_scene = ExtResource("3_ulvxj")
+weapon_offset = Vector3(0, 3, -1)
+metadata/_custom_type_script = "uid://cx1f20ot5y8kj"
 
 [resource]
 resource_local_to_scene = true
@@ -12,5 +23,5 @@ troop_type = 2
 troop_texture = ExtResource("4_5kucp")
 entity_name = "Flag Troop"
 movement_speed = 20.0
-attacks = Array[ExtResource("1_n3gcy")]([ExtResource("2_5ynb5")])
+attacks = Array[ExtResource("1_n3gcy")]([SubResource("Resource_l2i25")])
 metadata/_custom_type_script = "uid://y7ihi7q5l8w6"

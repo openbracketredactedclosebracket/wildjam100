@@ -1,9 +1,19 @@
 [gd_resource type="Resource" script_class="TroopStats" format=3 uid="uid://dh7gnqqmx5vao"]
 
 [ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_776nk"]
-[ext_resource type="Resource" uid="uid://dvuib3st7763m" path="res://data/night/attack_data/sword_attack.tres" id="2_5q1ef"]
+[ext_resource type="Script" uid="uid://c32frg3f0s6m1" path="res://data/night/attack_data/ranged_attack_data.gd" id="2_ufybo"]
+[ext_resource type="PackedScene" uid="uid://dt47nfsv3p40u" path="res://scenes/night/entities/troops/torch_troop/fire.tscn" id="3_kmv3o"]
 [ext_resource type="Script" uid="uid://y7ihi7q5l8w6" path="res://data/night/troop_stats/troop_stats.gd" id="6_xklxk"]
 [ext_resource type="Texture2D" uid="uid://b71tya3hmolm7" path="res://assets/sprites/night/torch_troop/torch_troop.png" id="7_4yfjo"]
+
+[sub_resource type="Resource" id="Resource_kmv3o"]
+script = ExtResource("2_ufybo")
+attack_range = 12.0
+attack_damage = 2
+attack_cooldown = 0.5
+attack_type = 1
+weapon_scene = ExtResource("3_kmv3o")
+metadata/_custom_type_script = "uid://c32frg3f0s6m1"
 
 [resource]
 resource_local_to_scene = true
@@ -12,5 +22,5 @@ troop_type = 4
 troop_texture = ExtResource("7_4yfjo")
 entity_name = "Torch Troop"
 max_health = 100
-attacks = Array[ExtResource("1_776nk")]([ExtResource("2_5q1ef")])
+attacks = Array[ExtResource("1_776nk")]([SubResource("Resource_kmv3o")])
 metadata/_custom_type_script = "uid://y7ihi7q5l8w6"

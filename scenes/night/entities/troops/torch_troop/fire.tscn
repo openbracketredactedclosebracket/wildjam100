@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dt47nfsv3p40u"]
+
+[ext_resource type="Script" uid="uid://ba35tnasoa147" path="res://scenes/night/entities/troops/crossbow_troop/arrow.gd" id="1_gljd2"]
+[ext_resource type="Script" uid="uid://daul2jvnmaer7" path="res://scenes/night/entities/components/hitbox_component.gd" id="2_tj8xu"]
+[ext_resource type="Script" uid="uid://bolrict5nlshi" path="res://scenes/night/entities/troops/billboard_container.gd" id="3_vw3rr"]
+[ext_resource type="Shader" uid="uid://2asnhee3kjws" path="res://assets/shaders/smoke_shader.tres" id="4_gljd2"]
+[ext_resource type="Texture2D" uid="uid://b8juewm53y3mm" path="res://assets/shaders/T_Noise_001R.png" id="5_mek4d"]
+[ext_resource type="ArrayMesh" uid="uid://b5cbbkq3xbsbv" path="res://assets/meshes/static_cloud.obj" id="6_n0kwf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kasp2"]
+size = Vector3(4, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1uupp"]
+render_priority = 0
+shader = ExtResource("4_gljd2")
+shader_parameter/Texture_Scale = Vector2(0.6, 0.6)
+shader_parameter/Dissolver_Tex = ExtResource("5_mek4d")
+
+[sub_resource type="Curve" id="Curve_b8ff6"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.96610165), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_memsp"]
+texture_mode = 1
+curve = SubResource("Curve_b8ff6")
+
+[sub_resource type="Gradient" id="Gradient_kh6f7"]
+offsets = PackedFloat32Array(0.14841849, 0.8783455, 0.95620435)
+colors = PackedColorArray(0.1640625, 0.07048682, 0.07171081, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5n54s"]
+gradient = SubResource("Gradient_kh6f7")
+
+[sub_resource type="Curve" id="Curve_n1lri"]
+_data = [Vector2(0.020594966, 0.29378527), 0.0, 0.0, 0, 0, Vector2(0.9816933, 0.72316384), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5nfu2"]
+curve = SubResource("Curve_n1lri")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x3mri"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.5
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(-0.3, 1, 0)
+spread = 0.0
+initial_velocity_min = 3.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+scale_min = 1.1999999
+scale_max = 1.4
+scale_curve = SubResource("CurveTexture_5nfu2")
+color = Color(0.47265625, 0.0678454, 0.10629115, 1)
+color_ramp = SubResource("GradientTexture1D_5n54s")
+alpha_curve = SubResource("CurveTexture_memsp")
+
+[node name="Fire" type="Node3D" unique_id=70069427 node_paths=PackedStringArray("hitbox_component")]
+script = ExtResource("1_gljd2")
+hitbox_component = NodePath("HitboxComponent")
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=1107531090]
+collision_layer = 8
+collision_mask = 16
+script = ExtResource("2_tj8xu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=1679577381]
+shape = SubResource("BoxShape3D_kasp2")
+
+[node name="BillboardContainer" type="Node3D" parent="." unique_id=720524562]
+visible = false
+script = ExtResource("3_vw3rr")
+
+[node name="Sword" type="Sprite3D" parent="BillboardContainer" unique_id=1654397237]
+transform = Transform3D(-2.1855694e-08, -0.5, 0, 0.5, -2.1855694e-08, 0, 0, 0, 0.5, -1.1499643, 0, 0)
+alpha_cut = 1
+
+[node name="SmokeEffect" type="GPUParticles3D" parent="." unique_id=82525562]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_1uupp")
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_x3mri")
+draw_pass_1 = ExtResource("6_n0kwf")

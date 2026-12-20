@@ -29,6 +29,8 @@ var troops_scenes: Dictionary[TroopType, PackedScene] = {
 }
 
 func add_troop_to_revolution(troop_type: TroopType) -> void:
+	if troops_scenes[troop_type] not in troop_count.keys():
+		troop_count[troops_scenes.get(troop_type)] = 0
 	troop_count[troops_scenes.get(troop_type)] += 1
 
 
