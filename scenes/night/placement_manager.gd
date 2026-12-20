@@ -13,8 +13,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if placing and troop_preview:
-		var result: Dictionary = Util.check_raycast(get_viewport().get_mouse_position())
-		if result.has("position") and result.has("collider") and result.collider.get_collision_layer() == 2:
+		var result: Dictionary = Util.check_raycast(get_viewport().get_mouse_position(), Util.ALL_LAYERS & ~1)
+		if result.has("position"):
+			print(result.collider.get_collision_layer())
 			can_place = true
 			troop_preview.global_position = \
 				troop_preview.global_position.lerp(result.position, delta * position_smoothing)
@@ -37,4 +38,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_troop_selected(troop_scene: PackedScene) -> void:
 	troop_preview = troop_scene.instantiate()
 	add_child(troop_preview)
+	var result: Dictionary = Util.check_raycast(get_viewport().get_mouse_position())
+	if result.has("position"):
+		troop_preview.global_position = result.position
 	placing = true

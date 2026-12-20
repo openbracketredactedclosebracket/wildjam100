@@ -17,7 +17,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_dfpmy"]
 size = Vector3(2, 3, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dpomg"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ndlev"]
 render_priority = 0
 shader = ExtResource("3_ndlev")
 shader_parameter/sprite_texture = ExtResource("4_mirrc")
@@ -140,7 +140,7 @@ script = ExtResource("2_dpomg")
 
 [node name="TroopSprite" type="Sprite3D" parent="BillboardContainer" unique_id=677396161]
 transform = Transform3D(0.8, 1.1920929e-08, 0, -1.1920929e-08, 0.8, 0, 0, 0, 0.8, 0.36786413, 2.150875, 0)
-material_override = SubResource("ShaderMaterial_dpomg")
+material_override = SubResource("ShaderMaterial_ndlev")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 shaded = true
 alpha_cut = 1
@@ -187,7 +187,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_3x3ia")
 
 [node name="HealthBar" type="Sprite3D" parent="Components" unique_id=1312589980]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4189024, 0)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 4, 0)
 billboard = 1
 texture = SubResource("ViewportTexture_ndlev")
 
