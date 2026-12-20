@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c0mwxjtnbvdsh"]
+
+[ext_resource type="PackedScene" uid="uid://b3t2yyrcil5e2" path="res://scenes/night/entities/enemies/enemy.tscn" id="1_fkfki"]
+[ext_resource type="Script" uid="uid://d13ilt2em44n4" path="res://scenes/night/entities/enemies/boss/boss.gd" id="1_rpu1o"]
+
+[node name="Boss" unique_id=454112128 groups=["boss"] instance=ExtResource("1_fkfki")]
+script = ExtResource("1_rpu1o")
+
+[editable path="enemy_smokehorse"]

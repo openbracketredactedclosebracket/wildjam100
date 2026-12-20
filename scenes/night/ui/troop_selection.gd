@@ -21,12 +21,11 @@ func _ready() -> void:
 func _on_pressed() -> void:
 	if troop_stack.quantity <= 0:
 		return
-	GameManager.troop_selection = self
-	EventBus.troop_selected.emit()
+	EventBus.troop_selected.emit(troop_scene)
 
 
-func _on_troop_placed() -> void:
-	if GameManager.troop_selection != self:
+func _on_troop_placed(troop: Troop) -> void:
+	if troop.stats != troop_stack.stats:
 		return
 	
 	troop_stack.quantity -= 1

@@ -49,8 +49,8 @@ func _draw() -> void:
 	if not is_selecting:
 		return
 	
-	draw_rect(selection_box, Color(0.068, 0.396, 0.072, 0.443))
-	draw_rect(selection_box, Color(0.105, 0.55, 0.112, 1.0), false, 5.0)
+	draw_rect(selection_box, Color(0.15, 0.533, 1.0, 0.5))
+	draw_rect(selection_box, Color(0.15, 0.533, 1.0, 1.0), false, 5.0)
 
 
 func update_selected_units() -> void:

@@ -128,7 +128,7 @@ shape = SubResource("BoxShape3D_ltak4")
 script = ExtResource("2_dpomg")
 
 [node name="TroopSprite" type="Sprite3D" parent="BillboardContainer" unique_id=677396161]
-transform = Transform3D(0.8, 1.1920929e-08, 0, -1.1920929e-08, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
+transform = Transform3D(0.8, 1.1920929e-08, 0, -1.1920929e-08, 0.8, 0, 0, 0, 0.8, 0.36786413, 2.150875, 0)
 material_override = SubResource("ShaderMaterial_35w2c")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 shaded = true
@@ -137,21 +137,22 @@ texture = ExtResource("4_mirrc")
 script = ExtResource("5_u4djc")
 
 [node name="WeaponPivot" type="Node3D" parent="BillboardContainer" unique_id=271229863]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.766, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1446834, 1)
 script = ExtResource("6_js6tf")
 
 [node name="WeaponSprite" type="Sprite3D" parent="BillboardContainer/WeaponPivot" unique_id=1439347708]
-transform = Transform3D(0.020941189, -0.49956128, 0, 0.49956128, 0.020941189, 0, 0, 0, 0.5, -0.338, 0, 0)
+transform = Transform3D(0.020941189, -0.49956128, 0, 0.49956128, 0.020941189, 0, 0, 0, 0.5, -0.42455643, -0.032458544, 0)
 alpha_cut = 1
 render_priority = 1
 texture = ExtResource("7_qvil3")
 
 [node name="Components" type="Node3D" parent="." unique_id=876570113]
 
-[node name="MovementComponent" type="Node" parent="Components" unique_id=367180843 node_paths=PackedStringArray("entity", "navigation_agent_3d")]
+[node name="MovementComponent" type="Node" parent="Components" unique_id=367180843 node_paths=PackedStringArray("entity", "navigation_agent_3d", "attack_component")]
 script = ExtResource("8_alw6c")
 entity = NodePath("../..")
 navigation_agent_3d = NodePath("../../NavigationAgent3D")
+attack_component = NodePath("../AttackComponent")
 
 [node name="HealthComponent" type="Node" parent="Components" unique_id=385198453]
 script = ExtResource("9_ek4v3")
@@ -195,7 +196,6 @@ parameters/IdleTimeScale/scale = 2.0
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1340410864]
 avoidance_enabled = true
-debug_enabled = true
 
 [node name="SFXPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1922912365]
 

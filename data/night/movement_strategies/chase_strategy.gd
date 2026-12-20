@@ -1,12 +1,15 @@
 class_name ChaseStrategy
 extends MovementStrategy
 
-@export var speed: float = 10.0
 @export var target_desired_distance: float = 5.0
+
+var strategy: Strategy = Strategy.CHASE
 
 func calculate_velocity(entity: BaseEntity, delta: float, context: Dictionary = {}) -> Vector3:
 	var target_entity: BaseEntity = context.get("target")
 	var nav_agent: NavigationAgent3D = context.get("nav_agent")
+	var speed: float = context.get("speed")
+	target_desired_distance = context.get("attack_range", target_desired_distance)
 	
 	if not target_entity:
 		return Vector3.ZERO

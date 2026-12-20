@@ -66,6 +66,9 @@ func restart_timer() -> void:
 
 ## Resets the camera to the default position.
 func _on_reset_timer_timeout() -> void:
+	# Reset to a reasonable multiple of the rotation before lerping back to original
+	rotation_degrees.y = wrapf(rotation_degrees.y, -180, 180)
+	
 	move_target = original_position
 	rotation_target = original_rotation
 	zoom_target = original_zoom

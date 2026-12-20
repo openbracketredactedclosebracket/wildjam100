@@ -8,10 +8,10 @@
 [ext_resource type="Resource" uid="uid://dps5fcwrgi28y" path="res://data/night/troop_stats/heavy_sword/heavy_sword.tres" id="5_oo1fw"]
 [ext_resource type="PackedScene" uid="uid://co3efonjlil8y" path="res://scenes/night/entities/troops/crossbow_troop/crossbow_troop.tscn" id="5_s0hds"]
 [ext_resource type="Script" uid="uid://28rrlqx7r60e" path="res://scenes/night/ui/attack_button.gd" id="6_opy2u"]
-[ext_resource type="Script" uid="uid://4eroq5m7s625" path="res://scenes/night/ui/reload_button.gd" id="7_4h2ki"]
 [ext_resource type="PackedScene" uid="uid://ct06a4kv1oyl5" path="res://scenes/night/entities/troops/heavy_sword_troop/heavy_sword_troop.tscn" id="7_ud2wd"]
 [ext_resource type="Script" uid="uid://44wna71gq3hs" path="res://scenes/night/ui/stats_container.gd" id="8_7s3ec"]
 [ext_resource type="Script" uid="uid://c5mpmaj4swgme" path="res://scenes/night/ui/selection_rect.gd" id="12_oo1fw"]
+[ext_resource type="Script" uid="uid://dsi0w3idqa062" path="res://scenes/night/ui/troop_mover.gd" id="12_opy2u"]
 
 [sub_resource type="Gradient" id="Gradient_sgp6g"]
 offsets = PackedFloat32Array(0)
@@ -42,6 +42,9 @@ script = ExtResource("3_s0hds")
 stats = ExtResource("5_oo1fw")
 quantity = 2
 metadata/_custom_type_script = "uid://bjm2tw2a4s6a3"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opy2u"]
+bg_color = Color(0, 0.048999988, 0.14, 0.5647059)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choun"]
 bg_color = Color(0.74, 0, 0, 1)
@@ -229,25 +232,6 @@ theme_override_font_sizes/font_size = 32
 text = "Attack!"
 script = ExtResource("6_opy2u")
 
-[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=250325404]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -150.5
-offset_right = 150.5
-offset_bottom = 113.0
-grow_horizontal = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 30
-
-[node name="ReloadButton" type="Button" parent="MarginContainer2" unique_id=1816576286]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "reload scene :p"
-script = ExtResource("7_4h2ki")
-
 [node name="StatsContainer" type="MarginContainer" parent="." unique_id=624542680]
 anchors_preset = 1
 anchor_left = 1.0
@@ -265,6 +249,7 @@ script = ExtResource("8_7s3ec")
 [node name="PanelContainer" type="PanelContainer" parent="StatsContainer" unique_id=589103083]
 layout_mode = 2
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_opy2u")
 
 [node name="MarginContainer" type="MarginContainer" parent="StatsContainer/PanelContainer" unique_id=1355792956]
 layout_mode = 2
@@ -276,6 +261,12 @@ theme_override_constants/margin_bottom = 10
 [node name="VBoxContainer" type="VBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer" unique_id=1766636034]
 layout_mode = 2
 mouse_filter = 2
+
+[node name="SelectedLabel" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1541078849]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Selected"
+horizontal_alignment = 1
 
 [node name="TroopNameLabel" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1753578573]
 unique_name_in_owner = true
@@ -427,6 +418,10 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("12_oo1fw")
 
+[node name="TroopMover" type="Control" parent="." unique_id=901145475]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("12_opy2u")
+
 [connection signal="pressed" from="MarginContainer/AttackButton" to="MarginContainer/AttackButton" method="_on_pressed"]
-[connection signal="pressed" from="MarginContainer2/ReloadButton" to="MarginContainer2/ReloadButton" method="_on_pressed"]
 [connection signal="pressed" from="StatsContainer/PanelContainer/MarginContainer/Control/CloseButton" to="StatsContainer" method="_on_close_button_pressed"]

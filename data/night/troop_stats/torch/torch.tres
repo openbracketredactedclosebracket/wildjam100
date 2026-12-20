@@ -3,19 +3,8 @@
 [ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_776nk"]
 [ext_resource type="Resource" uid="uid://dvuib3st7763m" path="res://data/night/attack_data/sword_attack.tres" id="2_5q1ef"]
 [ext_resource type="Script" uid="uid://deyl63436dfst" path="res://data/night/movement_strategies/movement_strategy.gd" id="3_7fgpk"]
-[ext_resource type="Script" uid="uid://dxt21ifg3713d" path="res://data/night/movement_strategies/chase_strategy.gd" id="4_f7nq4"]
-[ext_resource type="Script" uid="uid://cj4boqeorev5w" path="res://data/night/movement_strategies/idle_strategy.gd" id="5_3ogvs"]
 [ext_resource type="Script" uid="uid://y7ihi7q5l8w6" path="res://data/night/troop_stats/troop_stats.gd" id="6_xklxk"]
 [ext_resource type="Texture2D" uid="uid://b71tya3hmolm7" path="res://assets/sprites/night/torch_troop/torch_troop.png" id="7_4yfjo"]
-
-[sub_resource type="Resource" id="Resource_20idf"]
-script = ExtResource("4_f7nq4")
-speed = 5.0
-metadata/_custom_type_script = "uid://dxt21ifg3713d"
-
-[sub_resource type="Resource" id="Resource_jk7pc"]
-script = ExtResource("5_3ogvs")
-metadata/_custom_type_script = "uid://cj4boqeorev5w"
 
 [resource]
 script = ExtResource("6_xklxk")
@@ -23,5 +12,4 @@ troop_texture = ExtResource("7_4yfjo")
 entity_name = "Torch Troop"
 max_health = 100
 attacks = Array[ExtResource("1_776nk")]([ExtResource("2_5q1ef")])
-movement_strategies = Array[ExtResource("3_7fgpk")]([SubResource("Resource_20idf"), SubResource("Resource_jk7pc")])
 metadata/_custom_type_script = "uid://y7ihi7q5l8w6"

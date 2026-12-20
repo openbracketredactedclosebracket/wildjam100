@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://584e2cksj7qj"]
 
-[ext_resource type="PackedScene" uid="uid://c0mwxjtnbvdsh" path="res://scenes/night/entities/boss/boss.tscn" id="3_ywi58"]
 [ext_resource type="Script" uid="uid://bolrict5nlshi" path="res://scenes/night/entities/troops/billboard_container.gd" id="5_1wsxx"]
 [ext_resource type="Shader" uid="uid://cn8e7v4p8vusq" path="res://assets/shaders/outline.gdshader" id="6_ywi58"]
 [ext_resource type="Texture2D" uid="uid://djbxviq5nxb13" path="res://assets/sprites/night/crossbow_troop/crossbow_troop.png" id="7_iay7f"]
@@ -13,6 +12,7 @@
 [ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="13_2h38i"]
 [ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/night/heavy_sword_troop/heavy_sword_troop.png" id="13_dnlcq"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="14_6qvd7"]
+[ext_resource type="PackedScene" uid="uid://bgclxn7utqt7o" path="res://scenes/night/entities/enemies/smoke_horse/smoke_horse.tscn" id="14_dnlcq"]
 [ext_resource type="AnimationLibrary" uid="uid://crmiunaeo8q1q" path="res://data/night/troop_stats/crossbow/crossbow_anims.res" id="15_dfpmy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
@@ -30,7 +30,7 @@ sky = SubResource("Sky_sugp2")
 [sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
 size = Vector3(2, 3, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_udod4"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dnlcq"]
 render_priority = 0
 shader = ExtResource("6_ywi58")
 shader_parameter/sprite_texture = ExtResource("7_iay7f")
@@ -97,33 +97,33 @@ nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_20idf")
 nodes/IdleTimeScale/position = Vector2(420, 1460)
 node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"WalkTimeScale", &"transition", 1, &"IdleTimeScale", &"attack_one_shot", 0, &"transition", &"attack_one_shot", 1, &"AttackTimeScale", &"AttackTimeScale", 0, &"attack", &"WalkTimeScale", 0, &"walk", &"IdleTimeScale", 0, &"idle"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_a2h7a"]
-render_priority = 0
-shader = ExtResource("6_ywi58")
-shader_parameter/sprite_texture = ExtResource("7_iay7f")
-shader_parameter/enable_billboard = false
-shader_parameter/enable_outline = true
-shader_parameter/glowSize = 15.0
-shader_parameter/glowDensity = 3
-shader_parameter/glowRadialCoverage = 4
-shader_parameter/glowAngle = 1.57
-shader_parameter/glowSharpness = 1.0
-shader_parameter/alphaThreshold = 0.2
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xgisk"]
-render_priority = 0
-shader = ExtResource("6_ywi58")
-shader_parameter/sprite_texture = ExtResource("7_iay7f")
-shader_parameter/enable_billboard = false
-shader_parameter/enable_outline = true
-shader_parameter/glowSize = 15.0
-shader_parameter/glowDensity = 3
-shader_parameter/glowRadialCoverage = 4
-shader_parameter/glowAngle = 1.57
-shader_parameter/glowSharpness = 1.0
-shader_parameter/alphaThreshold = 0.2
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1wsxx"]
+render_priority = 0
+shader = ExtResource("6_ywi58")
+shader_parameter/sprite_texture = ExtResource("7_iay7f")
+shader_parameter/enable_billboard = false
+shader_parameter/enable_outline = true
+shader_parameter/glowSize = 15.0
+shader_parameter/glowDensity = 3
+shader_parameter/glowRadialCoverage = 4
+shader_parameter/glowAngle = 1.57
+shader_parameter/glowSharpness = 1.0
+shader_parameter/alphaThreshold = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tvyhu"]
+render_priority = 0
+shader = ExtResource("6_ywi58")
+shader_parameter/sprite_texture = ExtResource("7_iay7f")
+shader_parameter/enable_billboard = false
+shader_parameter/enable_outline = true
+shader_parameter/glowSize = 15.0
+shader_parameter/glowDensity = 3
+shader_parameter/glowRadialCoverage = 4
+shader_parameter/glowAngle = 1.57
+shader_parameter/glowSharpness = 1.0
+shader_parameter/alphaThreshold = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rkfp6"]
 render_priority = 0
 shader = ExtResource("6_ywi58")
 shader_parameter/sprite_texture = ExtResource("13_dnlcq")
@@ -174,7 +174,7 @@ script = ExtResource("5_1wsxx")
 
 [node name="TroopSprite" type="Sprite3D" parent="CrossbowTroop/BillboardContainer" unique_id=677396161]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_udod4")
+material_override = SubResource("ShaderMaterial_dnlcq")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 shaded = true
 alpha_cut = 1
@@ -257,7 +257,7 @@ script = ExtResource("5_1wsxx")
 
 [node name="TroopSprite" type="Sprite3D" parent="CrossbowTroop2/BillboardContainer" unique_id=447607737]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_a2h7a")
+material_override = SubResource("ShaderMaterial_1wsxx")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 shaded = true
 alpha_cut = 1
@@ -340,7 +340,7 @@ script = ExtResource("5_1wsxx")
 
 [node name="TroopSprite" type="Sprite3D" parent="CrossbowTroop3/BillboardContainer" unique_id=501574302]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_xgisk")
+material_override = SubResource("ShaderMaterial_tvyhu")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 flip_h = true
 shaded = true
@@ -416,9 +416,10 @@ script = null
 metadata/_edit_group_ = true
 
 [node name="TroopSprite" parent="HeavySwordTroop/BillboardContainer" parent_id_path=PackedInt32Array(802845658, 432710399) index="0" unique_id=677396161]
-material_override = SubResource("ShaderMaterial_1wsxx")
+transform = Transform3D(0.8, 1.1920929e-08, 0, -1.1920929e-08, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
+material_override = SubResource("ShaderMaterial_rkfp6")
 
-[node name="Boss" parent="." unique_id=628308479 instance=ExtResource("3_ywi58")]
+[node name="SmokeHorse" parent="." unique_id=454112128 instance=ExtResource("14_dnlcq")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 script = null
 

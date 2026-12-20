@@ -17,6 +17,10 @@ var active: bool = false:
 	attack_component, movement_component, health_component, hurtbox_component
 ]
 
+func _ready() -> void:
+	stats = stats.duplicate(true)
+
+
 func _on_active_changed() -> void:
 	for component: Node in components:
 		if component and component.has_method("set_active"):

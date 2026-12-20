@@ -3,13 +3,21 @@ extends Node
 
 @export var entity: BaseEntity
 @export var navigation_agent_3d: NavigationAgent3D
+@export var attack_component: AttackComponent
 
 var active: bool
 
-var movement_strategy: MovementStrategy = IdleStrategy.new()
+## Context for the movement strategy to determine what velocity to go in
 var context: Dictionary
 
+var movement_strategy: MovementStrategy
+
 var target_entity: BaseEntity
+var target_position: Vector3
+
+
+func _ready() -> void:
+	set_movement_strategy(IdleStrategy.new())
 
 
 func _physics_process(delta: float) -> void:
@@ -32,10 +40,15 @@ func set_movement_strategy(strategy: MovementStrategy) -> void:
 
 
 func setup_context() -> void:
+	context["speed"] = entity.stats.movement_speed
 	if navigation_agent_3d:
 		context["nav_agent"] = navigation_agent_3d
 	if target_entity:
 		context["target"] = target_entity
+	if target_position:
+		context["target_position"] = target_position
+	if attack_component:
+		context["attack_range"] = attack_component.current_attack.attack_range
 
 
 func set_active(p_active: bool) -> void:
