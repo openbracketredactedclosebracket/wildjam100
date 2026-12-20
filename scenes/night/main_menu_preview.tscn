@@ -15,22 +15,27 @@
 [ext_resource type="PackedScene" uid="uid://bgclxn7utqt7o" path="res://scenes/night/entities/enemies/smoke_horse/smoke_horse.tscn" id="14_dnlcq"]
 [ext_resource type="AnimationLibrary" uid="uid://crmiunaeo8q1q" path="res://data/night/troop_stats/crossbow/crossbow_anims.res" id="15_dfpmy"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="Gradient" id="Gradient_dnlcq"]
+colors = PackedColorArray(0.14185326, 0.121275015, 0.6784314, 1, 0.11328125, 0.090110086, 0.07981179, 1)
 
-[sub_resource type="Sky" id="Sky_sugp2"]
-sky_material = SubResource("ProceduralSkyMaterial_0wfyh")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1wsxx"]
+gradient = SubResource("Gradient_dnlcq")
+fill_from = Vector2(1, 0.55128205)
 
-[sub_resource type="Environment" id="Environment_0wfyh"]
-background_mode = 1
-background_color = Color(0.02126961, 0.12866387, 0.23884803, 1)
-sky = SubResource("Sky_sugp2")
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_tvyhu"]
+night_sky = SubResource("GradientTexture2D_1wsxx")
+
+[sub_resource type="Sky" id="Sky_rkfp6"]
+sky_material = SubResource("PhysicalSkyMaterial_tvyhu")
+
+[sub_resource type="Environment" id="Environment_at6sb"]
+background_mode = 2
+sky = SubResource("Sky_rkfp6")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
 size = Vector3(2, 3, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dnlcq"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n8iqi"]
 render_priority = 0
 shader = ExtResource("6_ywi58")
 shader_parameter/sprite_texture = ExtResource("7_iay7f")
@@ -97,7 +102,7 @@ nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_20idf")
 nodes/IdleTimeScale/position = Vector2(420, 1460)
 node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"WalkTimeScale", &"transition", 1, &"IdleTimeScale", &"attack_one_shot", 0, &"transition", &"attack_one_shot", 1, &"AttackTimeScale", &"AttackTimeScale", 0, &"attack", &"WalkTimeScale", 0, &"walk", &"IdleTimeScale", 0, &"idle"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1wsxx"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eguao"]
 render_priority = 0
 shader = ExtResource("6_ywi58")
 shader_parameter/sprite_texture = ExtResource("7_iay7f")
@@ -110,7 +115,7 @@ shader_parameter/glowAngle = 1.57
 shader_parameter/glowSharpness = 1.0
 shader_parameter/alphaThreshold = 0.2
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tvyhu"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2h38i"]
 render_priority = 0
 shader = ExtResource("6_ywi58")
 shader_parameter/sprite_texture = ExtResource("7_iay7f")
@@ -123,7 +128,7 @@ shader_parameter/glowAngle = 1.57
 shader_parameter/glowSharpness = 1.0
 shader_parameter/alphaThreshold = 0.2
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_rkfp6"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6qvd7"]
 render_priority = 0
 shader = ExtResource("6_ywi58")
 shader_parameter/sprite_texture = ExtResource("13_dnlcq")
@@ -151,8 +156,8 @@ size = 12.0
 
 [node name="LightingStuff" type="Node" parent="." unique_id=1620546474]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="LightingStuff" unique_id=2048346447]
-environment = SubResource("Environment_0wfyh")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="LightingStuff" unique_id=903667861]
+environment = SubResource("Environment_at6sb")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="LightingStuff" unique_id=779406420]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -174,7 +179,7 @@ script = ExtResource("5_1wsxx")
 
 [node name="TroopSprite" type="Sprite3D" parent="CrossbowTroop/BillboardContainer" unique_id=677396161]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_dnlcq")
+material_override = SubResource("ShaderMaterial_n8iqi")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 shaded = true
 alpha_cut = 1
@@ -257,7 +262,7 @@ script = ExtResource("5_1wsxx")
 
 [node name="TroopSprite" type="Sprite3D" parent="CrossbowTroop2/BillboardContainer" unique_id=447607737]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_1wsxx")
+material_override = SubResource("ShaderMaterial_eguao")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 shaded = true
 alpha_cut = 1
@@ -340,7 +345,7 @@ script = ExtResource("5_1wsxx")
 
 [node name="TroopSprite" type="Sprite3D" parent="CrossbowTroop3/BillboardContainer" unique_id=501574302]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_tvyhu")
+material_override = SubResource("ShaderMaterial_2h38i")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 flip_h = true
 shaded = true
@@ -417,7 +422,7 @@ metadata/_edit_group_ = true
 
 [node name="TroopSprite" parent="HeavySwordTroop/BillboardContainer" parent_id_path=PackedInt32Array(802845658, 432710399) index="0" unique_id=677396161]
 transform = Transform3D(0.8, 1.1920929e-08, 0, -1.1920929e-08, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_rkfp6")
+material_override = SubResource("ShaderMaterial_6qvd7")
 
 [node name="SmokeHorse" parent="." unique_id=454112128 instance=ExtResource("14_dnlcq")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)

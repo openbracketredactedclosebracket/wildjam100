@@ -1,6 +1,11 @@
+class_name Task
 extends Control
 
 const OBJECT = preload("res://scenes/day/ui/checklist_item_item.tscn")
+
+var troop_type: GameManager.TroopType
+
+
 @onready var h_box_container_2: HBoxContainer = $HBoxContainer2
 @onready var texture_rect: TextureRect = $HBoxContainer/TroopType/TextureRect
 @onready var label: Label = $HBoxContainer/Label
@@ -46,11 +51,15 @@ func check_completion() -> bool:
 
 func _on_task_completed():
 	MinigameManager.task_complete.emit()
+	GameManager.add_troop_to_revolution(troop_type)
 	print("task completed")
 	queue_free()
 
-func change_troop_img(img : Texture2D):
-	texture_rect.texture = img
+func set_troop_type(p_troop_type: GameManager.TroopType) -> void:
+	troop_type = p_troop_type
+	texture_rect.texture = \
+		(GameManager.troops_scenes.get(troop_type).instantiate() as Troop).get_stats().troop_texture
+
 
 func change_troop_amount(num : int):
 	label.text = "x" + str(num)

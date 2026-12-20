@@ -6,4 +6,6 @@
 [node name="Boss" unique_id=454112128 groups=["boss"] instance=ExtResource("1_fkfki")]
 script = ExtResource("1_rpu1o")
 
-[editable path="enemy_smokehorse"]
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." index="3" unique_id=1508760250]
+
+[connection signal="screen_entered" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_entered"]

@@ -4,11 +4,88 @@
 [ext_resource type="Resource" uid="uid://3l3ia00du01d" path="res://data/night/enemy_stats/smoke_horse/smoke_horse.tres" id="2_6tl70"]
 [ext_resource type="PackedScene" uid="uid://cewnmg0aqbpuj" path="res://assets/meshes/enemy_smokehorse.tscn" id="3_6tl70"]
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_eftv5"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_20idf"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_lff05"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_20idf"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_bkt44"]
+filters = ["BillboardContainer/WeaponSprite:frame", "BillboardContainer/WeaponSprite:position", "BillboardContainer/WeaponSprite:rotation"]
+mix_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_eftv5"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_lff05"]
+xfade_time = 0.2
+input_0/name = "walk"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "idle"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_usihm"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_6tl70"]
+graph_offset = Vector2(-235.38464, 718.91284)
+nodes/output/position = Vector2(1240, 1380)
+nodes/transition/node = SubResource("AnimationNodeTransition_lff05")
+nodes/transition/position = Vector2(640, 1280)
+nodes/walk/node = SubResource("AnimationNodeAnimation_usihm")
+nodes/walk/position = Vector2(200, 1280)
+nodes/idle/node = SubResource("AnimationNodeAnimation_eftv5")
+nodes/idle/position = Vector2(200, 1480)
+nodes/attack_one_shot/node = SubResource("AnimationNodeOneShot_bkt44")
+nodes/attack_one_shot/position = Vector2(920, 1440)
+nodes/attack/node = SubResource("AnimationNodeAnimation_20idf")
+nodes/attack/position = Vector2(200, 1680)
+nodes/AttackTimeScale/node = SubResource("AnimationNodeTimeScale_eftv5")
+nodes/AttackTimeScale/position = Vector2(420, 1680)
+nodes/WalkTimeScale/node = SubResource("AnimationNodeTimeScale_lff05")
+nodes/WalkTimeScale/position = Vector2(420, 1280)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_20idf")
+nodes/IdleTimeScale/position = Vector2(420, 1460)
+node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"WalkTimeScale", &"transition", 1, &"IdleTimeScale", &"attack_one_shot", 0, &"transition", &"attack_one_shot", 1, &"AttackTimeScale", &"AttackTimeScale", 0, &"attack", &"WalkTimeScale", 0, &"walk", &"IdleTimeScale", 0, &"idle"]
+
 [node name="SmokeHorse" unique_id=454112128 instance=ExtResource("1_wtt53")]
 stats = ExtResource("2_6tl70")
 
 [node name="enemy_smokehorse" parent="." index="2" unique_id=1072960492 instance=ExtResource("3_6tl70")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -1.744, 0)
+
+[node name="Armature" parent="enemy_smokehorse" index="0" unique_id=278417748]
+transform = Transform3D(100, -5.022266e-06, 7.911317e-06, -7.911317e-06, -90.49492, 42.55197, 5.022266e-06, -42.55197, -90.49492, 1.0272392e-16, 3.0090797, 1.2150937)
+
+[node name="Skeleton3D" parent="enemy_smokehorse/Armature" index="0" unique_id=1059979067]
+bones/4/rotation = Quaternion(0.0042984667, 1.7752449e-15, -1.0248343e-09, 0.99999076)
+bones/11/rotation = Quaternion(0.007474518, -0.088300414, 0.022745967, 0.9958061)
+bones/12/rotation = Quaternion(-0.101119466, -0.006220355, -0.0021993036, 0.9948524)
+bones/13/rotation = Quaternion(0.0114214085, 4.6624585e-08, 0.049658008, 0.998701)
+bones/16/rotation = Quaternion(0.43370616, 0.059458412, -0.011815024, 0.8990129)
+bones/17/rotation = Quaternion(-0.45521355, 0.0055666887, 0.009900712, 0.8903099)
+bones/18/rotation = Quaternion(-0.35703373, 0.04976013, -0.08317224, 0.92904973)
+bones/20/rotation = Quaternion(0.9429161, 0.08504793, 0.02529364, -0.3209927)
+bones/21/rotation = Quaternion(-0.2137908, -0.04093561, 0.07381032, 0.9732266)
+bones/22/rotation = Quaternion(0.2652715, -0.0004527872, 0.021849522, 0.963926)
+bones/23/rotation = Quaternion(0.03755684, -5.873066e-09, -0.013965726, 0.99919695)
+bones/25/rotation = Quaternion(0.9439532, -0.072639145, -0.029402139, -0.32064232)
+bones/26/rotation = Quaternion(0.023757696, 0.007595987, -0.070128985, 0.99722606)
+bones/27/rotation = Quaternion(0.33324343, 0.00044271938, -0.027448129, 0.9424411)
+bones/28/rotation = Quaternion(0.0375568, 6.141728e-10, 0.013965738, 0.99919695)
+bones/30/position = Vector3(-0.003165802, 0.018677965, -0.006182523)
+bones/32/position = Vector3(0.003165802, 0.015086669, -0.011982487)
+bones/32/rotation = Quaternion(0.83384186, 0.0062304623, -0.009413541, -0.5518879)
+bones/38/position = Vector3(0.0042416085, 0.026534524, 0.010926498)
+bones/44/position = Vector3(-0.0042416085, 0.025291178, 0.01655157)
+bones/44/rotation = Quaternion(-0.8424492, -0.034995355, 0.055126347, 0.5348043)
 
 [node name="SmokeEffect" parent="enemy_smokehorse" index="1" unique_id=66999715]
 transform = Transform3D(0.42011526, 0, 0, 0, -0.08636981, -0.9962631, 0, 0.9962631, -0.08636981, 0, 3.40896, 0.481786)
@@ -24,5 +101,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23904231, 4.0056353, -1.41
 light_color = Color(0.72265625, 0, 0.010073725, 1)
 light_energy = 12.0
 light_volumetric_fog_energy = 10.0
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="4" unique_id=716314058]
+active = false
+root_node = NodePath("../enemy_smokehorse")
+tree_root = SubResource("AnimationNodeBlendTree_6tl70")
+anim_player = NodePath("../enemy_smokehorse/AnimationPlayer")
+parameters/transition/current_state = "idle"
+parameters/transition/transition_request = ""
+parameters/transition/current_index = 1
+parameters/transition/observer = null
+parameters/attack_one_shot/active = false
+parameters/attack_one_shot/internal_active = false
+parameters/attack_one_shot/request = 0
+parameters/attack_one_shot/observer = null
+parameters/AttackTimeScale/scale = 2.0
+parameters/WalkTimeScale/scale = 2.0
+parameters/IdleTimeScale/scale = 2.0
 
 [editable path="enemy_smokehorse"]

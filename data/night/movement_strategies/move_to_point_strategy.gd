@@ -1,8 +1,6 @@
 class_name MoveToPointStrategy
 extends MovementStrategy
 
-var strategy: Strategy = Strategy.MOVE_TO_POINT
-
 
 func calculate_velocity(entity: BaseEntity, delta: float, context: Dictionary = {}) -> Vector3:
 	var target_position: Vector3 = context.get("target_position")

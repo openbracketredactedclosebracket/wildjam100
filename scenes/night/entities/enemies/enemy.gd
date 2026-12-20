@@ -20,10 +20,6 @@ func get_current_health() -> int:
 	return health_component.current_health
 
 
-func set_target_to_closest_troop() -> void:
-	movement_component.set_target_entity(_get_closest_troop())
-
-
 func get_stats() -> EnemyStats:
 	return stats as EnemyStats
 
@@ -31,8 +27,11 @@ func get_stats() -> EnemyStats:
 func _on_active_changed() -> void:
 	super._on_active_changed()
 	$CollisionShape3D.disabled = not active
-	set_target_to_closest_troop()
-	movement_component.set_movement_strategy(ChaseStrategy.new())
+	movement_component.wander()
+
+
+func set_target_to_closest_troop() -> void:
+	movement_component.set_target_entity(_get_closest_troop())
 
 
 func _get_closest_troop() -> Troop:

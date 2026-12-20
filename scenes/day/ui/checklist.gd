@@ -1,7 +1,6 @@
 extends Panel
 
 const OBJECT = preload("res://scenes/day/ui/checklist_item.tscn")
-@export var troops : Array[Texture2D]
 
 @onready var task_container: VBoxContainer = $TaskContainer
 
@@ -29,5 +28,5 @@ func _on_button_pressed() -> void:
 func _generate_tasks():
 	var task = OBJECT.instantiate()
 	task_container.add_child(task)
-	task.change_troop_img(troops.pick_random())
+	task.set_troop_type(GameManager.TroopType.values().pick_random())
 	task.change_troop_amount(randi_range(1, 3))

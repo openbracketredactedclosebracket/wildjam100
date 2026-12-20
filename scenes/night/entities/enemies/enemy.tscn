@@ -5,16 +5,12 @@
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/night/entities/components/health_component.gd" id="4_hs6b7"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="5_3orc7"]
 [ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/night/entities/components/movement_component.gd" id="6_nniuq"]
-[ext_resource type="AnimationLibrary" uid="uid://ddb3llrnc1tyg" path="res://data/night/enemy_stats/smoke_horse/smoke_horse_anims.res" id="8_y4vnp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p72g2"]
 size = Vector3(3, 8, 7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xsdri"]
 size = Vector3(4, 9, 8)
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_p26gw"]
-nodes/output/position = Vector2(1240, 1380)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=454112128 node_paths=PackedStringArray("attack_component", "movement_component", "health_component", "hurtbox_component") groups=["enemy"]]
 script = ExtResource("1_s16ql")
@@ -32,7 +28,7 @@ shape = SubResource("BoxShape3D_p72g2")
 [node name="AttackComponent" type="Node" parent="Components" unique_id=1998650473 node_paths=PackedStringArray("entity", "animation_player")]
 script = ExtResource("3_beoeo")
 entity = NodePath("../..")
-animation_player = NodePath("../../AnimationPlayer")
+animation_player = NodePath("")
 
 [node name="AttackCooldownTimer" type="Timer" parent="Components/AttackComponent" unique_id=1872681872]
 
@@ -55,16 +51,10 @@ script = ExtResource("6_nniuq")
 entity = NodePath("../..")
 navigation_agent_3d = NodePath("../../NavigationAgent3D")
 
+[node name="WanderTimer" type="Timer" parent="Components/MovementComponent" unique_id=1763704874]
+autostart = true
+
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1546783643]
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1998757241]
-libraries/ = ExtResource("8_y4vnp")
-autoplay = &"idle"
-
-[node name="AnimationTree" type="AnimationTree" parent="." unique_id=50192011]
-active = false
-tree_root = SubResource("AnimationNodeBlendTree_p26gw")
-anim_player = NodePath("../AnimationPlayer")
 
 [connection signal="timeout" from="Components/AttackComponent/AttackCooldownTimer" to="Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]
 [connection signal="area_entered" from="Components/HurtboxComponent" to="Components/HurtboxComponent" method="_on_area_entered"]

@@ -12,6 +12,9 @@ var tween_duration: float = 0.6
 func _ready() -> void:
 	EventBus.boss_health_changed.connect(_on_boss_health_changed)
 	EventBus.boss_added.connect(_on_boss_added)
+	EventBus.boss_visible.connect(_on_boss_visible)
+	
+	visible = false
 
 
 func _on_boss_health_changed(new_health: int) -> void:
@@ -36,3 +39,7 @@ func _on_boss_added() -> void:
 	health_number.text = "%d/%d" % [
 		target_boss.get_current_health(), 
 		target_boss.stats.max_health]
+
+
+func _on_boss_visible() -> void:
+	visible = true

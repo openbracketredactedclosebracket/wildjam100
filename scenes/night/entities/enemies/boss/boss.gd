@@ -15,3 +15,7 @@ func _on_health_changed(new_health: int) -> void:
 
 func _on_died() -> void:
 	EventBus.boss_died.emit()
+
+
+func _on_visible_on_screen_notifier_3d_screen_entered() -> void:
+	EventBus.boss_visible.emit()

@@ -53,3 +53,12 @@ func setup_context() -> void:
 
 func set_active(p_active: bool) -> void:
 	active = p_active
+
+
+func chase() -> void:
+	set_movement_strategy(ChaseStrategy.new())
+
+
+func wander() -> void:
+	set_movement_strategy(MoveToPointStrategy.new())
+	target_position = entity.global_position + Vector3(randf_range(-5, 5), 0, randf_range(-5, 5))

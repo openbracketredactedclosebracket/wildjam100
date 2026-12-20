@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://b1gpv5eb3v60u"]
+
+[ext_resource type="PackedScene" uid="uid://c0mwxjtnbvdsh" path="res://scenes/night/entities/enemies/boss/boss.tscn" id="1_r57x7"]
+[ext_resource type="PackedScene" uid="uid://danwe7nx7g2t4" path="res://assets/meshes/boss_smokehorse_walking.tscn" id="3_wgh40"]
+
+[node name="SmokeHorseBoss" unique_id=454112128 instance=ExtResource("1_r57x7")]
+
+[node name="AttackComponent" parent="Components" parent_id_path=PackedInt32Array(1980083177) index="0" unique_id=1998650473 node_paths=PackedStringArray("animation_player")]
+animation_player = NodePath("")
+
+[node name="boss_smokehorse_walking" parent="." index="3" unique_id=86525622 instance=ExtResource("3_wgh40")]
+
+[node name="Skeleton3D" parent="boss_smokehorse_walking/Armature_001" parent_id_path=PackedInt32Array(86525622, 1022493155) index="0" unique_id=1669225950]
+bones/0/position = Vector3(-0.119382896, 4.8861737, -0.03976265)
+bones/0/rotation = Quaternion(0.003517424, 0.018572493, -0.017968388, 0.9996599)
+bones/1/rotation = Quaternion(0.057574518, 0.010532497, 0.0029656426, 0.9982813)
+bones/2/rotation = Quaternion(0.054332506, 0.020849966, -0.0070681586, 0.99828017)
+bones/3/rotation = Quaternion(0.054384004, 0.020940907, -0.006258222, 0.9982809)
+bones/4/rotation = Quaternion(-0.17859508, -0.006150492, 0.0040381453, 0.98389524)
+bones/5/rotation = Quaternion(-0.13372514, -0.023231706, -0.025276002, 0.9904236)
+bones/8/rotation = Quaternion(0.65918136, 0.32511064, -0.5817287, 0.34838906)
+bones/9/rotation = Quaternion(0.31352112, -0.113901556, 0.21179022, 0.9186272)
+bones/10/rotation = Quaternion(-0.0051393937, -0.0053087105, 0.06683933, 0.9977364)
+bones/11/rotation = Quaternion(0.011954114, 0.10750479, 0.05364333, 0.99268436)
+bones/12/rotation = Quaternion(0.1803159, -0.06601665, 0.42182, 0.88611275)
+bones/13/rotation = Quaternion(0.0036517233, -0.014621493, -0.6711886, 0.7411335)
+bones/14/rotation = Quaternion(-0.12591663, -0.035620414, 0.2615215, 0.95628595)
+bones/17/rotation = Quaternion(0.11814519, -0.013427765, 0.014635153, 0.99279773)
+bones/18/rotation = Quaternion(0.1672369, -0.0013861863, 0.004547843, 0.9859053)
+bones/19/rotation = Quaternion(0.082902886, -0.0006379051, -0.03485607, 0.99594766)
+bones/22/rotation = Quaternion(0.6582376, -0.33678812, 0.5663927, 0.36400044)
+bones/23/rotation = Quaternion(0.28345624, 0.17620876, -0.27532873, 0.9015527)
+bones/24/rotation = Quaternion(-0.005402332, 0.0070735905, -0.06677428, 0.9977284)
+bones/25/rotation = Quaternion(-0.06896634, -0.24546914, 0.0384005, 0.9661853)
+bones/26/rotation = Quaternion(0.0950059, 0.021760004, -0.49393576, 0.86401844)
+bones/28/rotation = Quaternion(-0.062355965, -0.017437203, -0.19985645, 0.9776836)
+bones/31/rotation = Quaternion(0.1616701, 0.03095021, -0.06794468, 0.9840165)
+bones/32/rotation = Quaternion(0.19175187, 0.0020612704, 0.0024387068, 0.98143834)
+bones/33/rotation = Quaternion(0.07971844, -0.0012460978, -0.008150925, 0.9967833)
+bones/36/rotation = Quaternion(-0.0013897696, 0.24446124, 0.9678448, -0.05927307)
+bones/37/rotation = Quaternion(-0.44747436, -0.036027394, -0.002232213, 0.89356804)
+bones/38/rotation = Quaternion(0.3917913, -0.057798304, 0.121068425, 0.9102206)
+bones/39/rotation = Quaternion(0.49274445, -0.15682454, 0.020084454, 0.8556901)
+bones/42/rotation = Quaternion(-0.015154832, 0.12259948, 0.99142975, -0.04250749)
+bones/43/rotation = Quaternion(-0.20679584, 0.080253586, -0.00096007885, 0.9750867)
+bones/44/rotation = Quaternion(0.45828018, 0.19061597, -0.08017084, 0.8644174)
+bones/45/rotation = Quaternion(0.38328707, 0.1199408, -0.04996136, 0.9144447)
+
+[editable path="boss_smokehorse_walking"]
