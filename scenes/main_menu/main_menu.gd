@@ -22,6 +22,7 @@ func _ready() -> void:
 	guidelines.hide()
 	SceneLoader.load_scene(MAIN, true)
 	AudioManager.play_music("uid://cwhce5bt1tv7n")
+	AudioManager.set_music_reverb(false)
 
 
 func _on_play_button_pressed() -> void:

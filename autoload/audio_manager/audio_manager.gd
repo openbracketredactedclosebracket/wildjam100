@@ -5,8 +5,15 @@ extends Node
 
 
 func play_music(file: String) -> void:
+	if music_player.stream and music_player.stream.resource_path == file:
+		return
 	music_player.stream = load(file)
 	music_player.play()
+
+
+func set_music_reverb(enabled: bool) -> void:
+	var music_idx := AudioServer.get_bus_index("Music")
+	AudioServer.set_bus_effect_enabled(music_idx, 0, enabled)
 
 
 func stop_music() -> void:

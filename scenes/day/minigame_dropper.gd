@@ -11,6 +11,8 @@ signal finished_dropping
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	AudioManager.play_music("uid://bq1vkf3svcsqf")
+	AudioManager.set_music_reverb(false)
 	spawn_new_object()
 	finished_dropping.connect(_on_finished_dropping)
 
