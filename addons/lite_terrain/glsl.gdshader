@@ -189,32 +189,32 @@ const vec3 RIP_SAND = vec3(0.24, 0.30, 0.40);
 const vec3 RIP_SNOW = vec3(0.22, 0.16, 0.06);         // world x, z - the detail fetch and the shadow lookup
 
 float hash2D(vec2 p) {
-    p = fract(p * vec2(123.34, 456.21));
-    p += dot(p, p + 45.32);
-    return fract(p.x * p.y);
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
 }
 
 // Value noise on the hash lattice: vertex work only (a few per vertex), never per pixel.
 float vnoise(vec2 p) {
-    vec2 i = floor(p);
-    vec2 f = fract(p);
-    f = f * f * (3.0 - 2.0 * f);
-    return mix(mix(hash2D(i), hash2D(i + vec2(1.0, 0.0)), f.x),
-               mix(hash2D(i + vec2(0.0, 1.0)), hash2D(i + vec2(1.0, 1.0)), f.x), f.y);
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash2D(i), hash2D(i + vec2(1.0, 0.0)), f.x),
+			   mix(hash2D(i + vec2(0.0, 1.0)), hash2D(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
 // THE BLADE AT ONE WORLD POINT: whether it grows (the hash against the meadow share) and how far
 // the trample map presses it down. A function of the point and nothing else.
 float blade_at(vec2 p, float amount) {
-    if (hash2D(p) >= grass_density * amount) {
-        return 0.0;
-    }
-    float h = grass_height * amount;
-    vec2 t_uv = (p - trample_center) / trample_size + vec2(0.5);
-    if (trample_on && t_uv.x >= 0.0 && t_uv.x <= 1.0 && t_uv.y >= 0.0 && t_uv.y <= 1.0) {
-        h -= clamp(textureLod(trample_map, t_uv, 0.0).r, 0.0, 1.0) * grass_height * amount * 2.0;
-    }
-    return h;
+	if (hash2D(p) >= grass_density * amount) {
+		return 0.0;
+	}
+	float h = grass_height * amount;
+	vec2 t_uv = (p - trample_center) / trample_size + vec2(0.5);
+	if (trample_on && t_uv.x >= 0.0 && t_uv.x <= 1.0 && t_uv.y >= 0.0 && t_uv.y <= 1.0) {
+		h -= clamp(textureLod(trample_map, t_uv, 0.0).r, 0.0, 1.0) * grass_height * amount * 2.0;
+	}
+	return h;
 }
 
 // THE SNOW CRUST ON THE PEAKS (the player's call: "lift the vertices on the mountains like the grass,
@@ -225,215 +225,215 @@ float blade_at(vec2 p, float amount) {
 uniform float snow_height : hint_range(0.0, 1.0) = 0.3;
 
 float drift_at(vec2 p, float amount) {
-    return snow_height * amount * (0.45 + 0.55 * hash2D(p + vec2(17.1, 3.7)));
+	return snow_height * amount * (0.45 + 0.55 * hash2D(p + vec2(17.1, 3.7)));
 }
 
 #ifdef FAST_GROUND
 // How far past its hand-over line `p` stands in the window `u` (< 0: inside it), in metres.
 float sh_out(vec2 p, vec4 u, float band) {
-    vec2 d = abs(p - (vec2(0.5) - u.yz) * (2.0 * u.w));
-    return max(d.x, d.y) - (u.w - band);
+	vec2 d = abs(p - (vec2(0.5) - u.yz) * (2.0 * u.w));
+	return max(d.x, d.y) - (u.w - band);
 }
 #endif
 
 void vertex() {
-    vec4 world_pos = MODEL_MATRIX * vec4(VERTEX, 1.0);
-    float wy = world_pos.y;
-    vec3 wn       = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
-    v_wpos     = world_pos.xz;
-    // Distance is measured ALONG THE GROUND, without height: otherwise a mountain under the camera, a hundred
-    // metres down, would drown in the haze on a par with the horizon.
-    float ground_d = length(world_pos.xz - CAMERA_POSITION_WORLD.xz);
-    float v_haze = smoothstep(haze_range.x, haze_range.y, ground_d) * haze_range.z;   // the strength folded in: linear, so exact
-    float v_det = 1.0 - smoothstep(DETAIL_FAR - DETAIL_FADE, DETAIL_FAR, ground_d);
+	vec4 world_pos = MODEL_MATRIX * vec4(VERTEX, 1.0);
+	float wy = world_pos.y;
+	vec3 wn       = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	v_wpos     = world_pos.xz;
+	// Distance is measured ALONG THE GROUND, without height: otherwise a mountain under the camera, a hundred
+	// metres down, would drown in the haze on a par with the horizon.
+	float ground_d = length(world_pos.xz - CAMERA_POSITION_WORLD.xz);
+	float v_haze = smoothstep(haze_range.x, haze_range.y, ground_d) * haze_range.z;   // the strength folded in: linear, so exact
+	float v_det = 1.0 - smoothstep(DETAIL_FAR - DETAIL_FADE, DETAIL_FAR, ground_d);
 #ifdef FAST_GROUND
-    // `ground_sun.a` wraps the lambert term: the lit path's slopes turned from the sun came out lighter
-    // than a plain max(n.l, 0) gives (fitted on the real driver, day_cycle.GROUND_WRAP)
-    float ndl = dot(wn, normalize(sun_dir.xyz));
-    v_sun = clamp((ndl + ground_sun.a) / (1.0 + ground_sun.a), 0.0, 1.0);
-    v_shsel = vec4(1.0, 1.0, 1.0, 0.0);
-    if (sun_shadow_strength > 0.0 && sun_shadow_uv0.w > 0.0) {
-        vec2 sp = world_pos.xz;
-        float dith = (hash2D(floor(sp) + vec2(31.7, 9.3)) - 0.5) * SH_DITHER;
-        bool has1 = sun_shadow_uv1.w > 0.0;
-        bool has2 = sun_shadow_uv2.w > 0.0;
-        v_shsel.x = sh_out(sp, sun_shadow_uv0, (has1 || has2) ? SH_BAND - dith : 0.0);
-        v_shsel.y = has1 ? sh_out(sp, sun_shadow_uv1, has2 ? SH_BAND - dith : 0.0) : 1.0;
-        v_shsel.z = has2 ? sh_out(sp, sun_shadow_uv2, 0.0) : 1.0;
-        vec4 last = has2 ? sun_shadow_uv2 : (has1 ? sun_shadow_uv1 : sun_shadow_uv0);
-        v_shsel.w = clamp(-sh_out(sp, last, 0.0) / (last.w * SH_FADE), 0.0, 1.0);
-    }
+	// `ground_sun.a` wraps the lambert term: the lit path's slopes turned from the sun came out lighter
+	// than a plain max(n.l, 0) gives (fitted on the real driver, day_cycle.GROUND_WRAP)
+	float ndl = dot(wn, normalize(sun_dir.xyz));
+	v_sun = clamp((ndl + ground_sun.a) / (1.0 + ground_sun.a), 0.0, 1.0);
+	v_shsel = vec4(1.0, 1.0, 1.0, 0.0);
+	if (sun_shadow_strength > 0.0 && sun_shadow_uv0.w > 0.0) {
+		vec2 sp = world_pos.xz;
+		float dith = (hash2D(floor(sp) + vec2(31.7, 9.3)) - 0.5) * SH_DITHER;
+		bool has1 = sun_shadow_uv1.w > 0.0;
+		bool has2 = sun_shadow_uv2.w > 0.0;
+		v_shsel.x = sh_out(sp, sun_shadow_uv0, (has1 || has2) ? SH_BAND - dith : 0.0);
+		v_shsel.y = has1 ? sh_out(sp, sun_shadow_uv1, has2 ? SH_BAND - dith : 0.0) : 1.0;
+		v_shsel.z = has2 ? sh_out(sp, sun_shadow_uv2, 0.0) : 1.0;
+		vec4 last = has2 ? sun_shadow_uv2 : (has1 ? sun_shadow_uv1 : sun_shadow_uv0);
+		v_shsel.w = clamp(-sh_out(sp, last, 0.0) / (last.w * SH_FADE), 0.0, 1.0);
+	}
 #endif
 
 
-    // The biome masks are baked into the vertex COLOR by the terrain (chunk_terrain._biome_colour).
-    float biome_grass = COLOR.b;
-    float canyon  = COLOR.g;
-    float mountain = COLOR.a;                                          // MOUNTAIN biome (snowy, high)
-    // THE STRATA ARE PAINTED: a band by height (a flat tread gets one), each a colour of a short
-    // palette round color_canyon - orange-red, deep red, a dusty purple-brown and, rarer, a salmon -
-    // and a shade of its own. One terracotta a little lighter or darker read as one red mass.
-    // hash2D is NOT used here: on whole numbers it clusters (a quarter of the bands came out over
-    // 0.9), and the rare pale band painted whole canyon floors sand-coloured.
-    // Only a canyon vertex pays for its band (two sin and the palette): everywhere else canyon_col is
-    // weighted by canyon (or cliff_c, canyon times something) = 0, so the result is the same.
-    vec3  canyon_col = color_canyon.rgb;
-    if (canyon > 0.0) {
-        float band_id    = floor(wy / canyon_band_h);
-        float bh         = fract(sin(band_id * 91.7 + 7.3) * 43758.5453);   // 0..1 per band, stable
-        vec3  cc         = color_canyon.rgb;
-        canyon_col = bh < 0.40 ? cc * vec3(1.10, 1.12, 1.00)
-                   : bh < 0.72 ? cc * vec3(0.86, 0.80, 0.86)
-                   : bh < 0.90 ? cc * vec3(0.74, 0.86, 1.36)
-                   :             cc * vec3(1.12, 1.42, 1.55);
-        canyon_col      *= 0.90 + 0.18 * fract(sin(band_id * 47.3 + 2.1) * 43758.5453);
-    }
-    // Colour channels are 8-bit: the code is read with a margin, the salt is what is left over.
-    float edge    = floor(COLOR.r * 3.0 + 0.05);
-    float salt    = clamp((COLOR.r - edge / 3.0) / SALT_SPAN, 0.0, 1.0);
-    vec3  zone    = mix(color_sand.rgb, color_grass.rgb, biome_grass);  // desert ↔ meadow
-    zone          = mix(zone,           color_salt.rgb,   salt);        // the salt flat on the desert
-    zone          = mix(zone,           canyon_col,       canyon);      // canyon on top
-    float snow    = mountain * smoothstep(snow_line - snow_blend, snow_line + snow_blend, wy);
-    zone          = mix(zone,           color_snow.rgb,   snow);        // snow only up high
-    // snow clings to steeper ground than bare earth (SNOW_HOLD): a far mountain's coarse normals
-    // otherwise read a whole flank as rock - a grey smudge over the snow
-    float rock_at = rock_threshold - SNOW_HOLD * snow;
-    float rock_t  = 1.0 - smoothstep(rock_at - rock_blend, rock_at + rock_blend, wn.y);
-    // a canyon cliff is its stratum in shade, so the bands run on up the walls (a flat dark brown
-    // hid them where they show best); over the snow line a cliff is the mountain's grey rock, or a
-    // canyon under a mountain put brown blots on its snow
-    float cliff_c = canyon * (1.0 - snow);
-    vec3  rock_col = mix(color_rock.rgb, canyon_col * vec3(0.70, 0.64, 0.74), cliff_c);
-    vec3 v_base_col = mix(zone, rock_col, rock_t);
+	// The biome masks are baked into the vertex COLOR by the terrain (chunk_terrain._biome_colour).
+	float biome_grass = COLOR.b;
+	float canyon  = COLOR.g;
+	float mountain = COLOR.a;                                          // MOUNTAIN biome (snowy, high)
+	// THE STRATA ARE PAINTED: a band by height (a flat tread gets one), each a colour of a short
+	// palette round color_canyon - orange-red, deep red, a dusty purple-brown and, rarer, a salmon -
+	// and a shade of its own. One terracotta a little lighter or darker read as one red mass.
+	// hash2D is NOT used here: on whole numbers it clusters (a quarter of the bands came out over
+	// 0.9), and the rare pale band painted whole canyon floors sand-coloured.
+	// Only a canyon vertex pays for its band (two sin and the palette): everywhere else canyon_col is
+	// weighted by canyon (or cliff_c, canyon times something) = 0, so the result is the same.
+	vec3  canyon_col = color_canyon.rgb;
+	if (canyon > 0.0) {
+		float band_id    = floor(wy / canyon_band_h);
+		float bh         = fract(sin(band_id * 91.7 + 7.3) * 43758.5453);   // 0..1 per band, stable
+		vec3  cc         = color_canyon.rgb;
+		canyon_col = bh < 0.40 ? cc * vec3(1.10, 1.12, 1.00)
+				   : bh < 0.72 ? cc * vec3(0.86, 0.80, 0.86)
+				   : bh < 0.90 ? cc * vec3(0.74, 0.86, 1.36)
+				   :             cc * vec3(1.12, 1.42, 1.55);
+		canyon_col      *= 0.90 + 0.18 * fract(sin(band_id * 47.3 + 2.1) * 43758.5453);
+	}
+	// Colour channels are 8-bit: the code is read with a margin, the salt is what is left over.
+	float edge    = floor(COLOR.r * 3.0 + 0.05);
+	float salt    = clamp((COLOR.r - edge / 3.0) / SALT_SPAN, 0.0, 1.0);
+	vec3  zone    = mix(color_sand.rgb, color_grass.rgb, biome_grass);  // desert ↔ meadow
+	zone          = mix(zone,           color_salt.rgb,   salt);        // the salt flat on the desert
+	zone          = mix(zone,           canyon_col,       canyon);      // canyon on top
+	float snow    = mountain * smoothstep(snow_line - snow_blend, snow_line + snow_blend, wy);
+	zone          = mix(zone,           color_snow.rgb,   snow);        // snow only up high
+	// snow clings to steeper ground than bare earth (SNOW_HOLD): a far mountain's coarse normals
+	// otherwise read a whole flank as rock - a grey smudge over the snow
+	float rock_at = rock_threshold - SNOW_HOLD * snow;
+	float rock_t  = 1.0 - smoothstep(rock_at - rock_blend, rock_at + rock_blend, wn.y);
+	// a canyon cliff is its stratum in shade, so the bands run on up the walls (a flat dark brown
+	// hid them where they show best); over the snow line a cliff is the mountain's grey rock, or a
+	// canyon under a mountain put brown blots on its snow
+	float cliff_c = canyon * (1.0 - snow);
+	vec3  rock_col = mix(color_rock.rgb, canyon_col * vec3(0.70, 0.64, 0.74), cliff_c);
+	vec3 v_base_col = mix(zone, rock_col, rock_t);
 
-    // the painted pair, assembled in the colours' own order
-    vec3 pd = mix(sand_dark,  mix(vec3(1.0), stroke_dark,  grass_detail), biome_grass);
-    vec3 pl = mix(sand_light, mix(vec3(1.0), stroke_light, grass_detail), biome_grass);
-    pd = mix(pd, salt_dark, salt);      pl = mix(pl, salt_light, salt);
-    pd = mix(pd, canyon_dark, canyon);  pl = mix(pl, canyon_light, canyon);
-    pd = mix(pd, snow_dark, snow);      pl = mix(pl, snow_light, snow);
-    pd = mix(pd, mix(rock_dark, canyon_dark, cliff_c), rock_t);
-    pl = mix(pl, mix(rock_light, canyon_light, cliff_c), rock_t);
+	// the painted pair, assembled in the colours' own order
+	vec3 pd = mix(sand_dark,  mix(vec3(1.0), stroke_dark,  grass_detail), biome_grass);
+	vec3 pl = mix(sand_light, mix(vec3(1.0), stroke_light, grass_detail), biome_grass);
+	pd = mix(pd, salt_dark, salt);      pl = mix(pl, salt_light, salt);
+	pd = mix(pd, canyon_dark, canyon);  pl = mix(pl, canyon_light, canyon);
+	pd = mix(pd, snow_dark, snow);      pl = mix(pl, snow_light, snow);
+	pd = mix(pd, mix(rock_dark, canyon_dark, cliff_c), rock_t);
+	pl = mix(pl, mix(rock_light, canyon_light, cliff_c), rock_t);
 
-    // THE MEADOW'S TONE COMES FROM THE BIOME, NOT FROM WHETHER THIS VERTEX WAS LIFTED: only the near
-    // level lifts, and only by a hash's roll, so a tone by the lift gave the near meadow two tones
-    // in patches and the far one a third (the player: "two colours, and a third in the distance").
-    // Every level knows the masks and the slope; the lift below stays geometry, seen only near.
-    float grass_amount = mix(sand_grass, 1.0, biome_grass)
-            * (1.0 - rock_t) * (1.0 - canyon) * (1.0 - mountain) * (1.0 - salt);
-    // the grass's colour share: the meadow's tone at the root (grass_shade) against the 0.78 of
-    // every other ground. Per vertex: it was a multiply a pixel.
-    float grass_col = clamp(biome_grass * (1.0 - rock_t) * (1.0 - canyon) * (1.0 - salt) * (1.0 - snow), 0.0, 1.0);
-    v_base_col *= mix(0.78, grass_shade, grass_col);
-    // a slow change of tone (~25 m) between the biome's cool shade and its warm light - the dabs'
-    // pair, softened - so the 9 m tile never reads as a tile
+	// THE MEADOW'S TONE COMES FROM THE BIOME, NOT FROM WHETHER THIS VERTEX WAS LIFTED: only the near
+	// level lifts, and only by a hash's roll, so a tone by the lift gave the near meadow two tones
+	// in patches and the far one a third (the player: "two colours, and a third in the distance").
+	// Every level knows the masks and the slope; the lift below stays geometry, seen only near.
+	float grass_amount = mix(sand_grass, 1.0, biome_grass)
+			* (1.0 - rock_t) * (1.0 - canyon) * (1.0 - mountain) * (1.0 - salt);
+	// the grass's colour share: the meadow's tone at the root (grass_shade) against the 0.78 of
+	// every other ground. Per vertex: it was a multiply a pixel.
+	float grass_col = clamp(biome_grass * (1.0 - rock_t) * (1.0 - canyon) * (1.0 - salt) * (1.0 - snow), 0.0, 1.0);
+	v_base_col *= mix(0.78, grass_shade, grass_col);
+	// a slow change of tone (~25 m) between the biome's cool shade and its warm light - the dabs'
+	// pair, softened - so the 9 m tile never reads as a tile
 #ifdef PROBE_NO_TONE
-    float tone = 0.5;
+	float tone = 0.5;
 #else
-    float tone = vnoise(world_pos.xz * 0.04 + vec2(5.0, 9.0));
+	float tone = vnoise(world_pos.xz * 0.04 + vec2(5.0, 9.0));
 #endif
-    v_base_col *= sqrt(mix(pd, pl, tone));
-    vec3 v_pd = mix(vec3(1.0), pd, v_det);
-    vec3 v_pl = mix(vec3(1.0), pl, v_det);
-    // RIPPLES on bare sand and, softer, on snow (wind-blown): a tint, not a shade - on sand the crest
-    // pale and the trough a deeper ochre, on snow the trough blue
-    float bare = (1.0 - canyon) * (1.0 - rock_t) * (1.0 - salt);
-    float sand_w = clamp((1.0 - biome_grass) * (1.0 - snow) * bare, 0.0, 1.0);
-    float snow_w = clamp(snow * (1.0 - rock_t), 0.0, 1.0);
-    vec2 v_rip = vec2(sand_w, snow_w) * (ripple_strength * v_det);
-    // CRACKS: the salt flat's deep ones, the rock's light facets (mix(lo, 1.08, R) each, as 1 + x + y R)
-    float salt_w = clamp(salt * (1.0 - canyon) * (1.0 - rock_t), 0.0, 1.0) * crack_strength;
-    float rock_w = rock_t * mix(1.0, 0.5, cliff_c) * rock_facets;
-    vec2 v_crack = (salt_w * vec2(0.35 - 1.0, 1.08 - 0.35) + rock_w * vec2(0.62 - 1.0, 1.08 - 0.62)) * v_det;
-    // THE GRASS IS A FUNCTION OF THE WORLD POINT, ON EVERY LEVEL, so two nodes meeting on a seam
-    // lift their shared vertices alike whatever their levels and whenever each was built. It used to
-    // be the near level only, with the border rows flagged flat where the neighbour was coarser -
-    // a flag baked from the neighbours at build time, and stale whenever a neighbour changed level
-    // before this node was rebuilt: one side up 0.3 m, the other flat, the sky through the slit
-    // (measured: half the frames of a drive had one). Hence straight up, not along NORMAL (a coarse
-    // node's normals differ), and THE BORDER RULE: a vertex on a node's border at an odd metre
-    // takes the mean of its two neighbours along the border - exactly what a level-1 neighbour,
-    // whose edge runs straight between those two, draws there. Inside a node every vertex is its
-    // own blade, as before. Grass grows in the meadow and, sparser, on sand (sand_grass), none on
-    // rock, in the canyon or on mountains; amount scales both height and density.
-    float amount = grass_amount;
-    float drift = clamp(snow * (1.0 - rock_t), 0.0, 1.0);   // snow is painted over a canyon too
-    float fade = 1.0 - smoothstep(grass_fade.x, grass_fade.y, ground_d);
+	v_base_col *= sqrt(mix(pd, pl, tone));
+	vec3 v_pd = mix(vec3(1.0), pd, v_det);
+	vec3 v_pl = mix(vec3(1.0), pl, v_det);
+	// RIPPLES on bare sand and, softer, on snow (wind-blown): a tint, not a shade - on sand the crest
+	// pale and the trough a deeper ochre, on snow the trough blue
+	float bare = (1.0 - canyon) * (1.0 - rock_t) * (1.0 - salt);
+	float sand_w = clamp((1.0 - biome_grass) * (1.0 - snow) * bare, 0.0, 1.0);
+	float snow_w = clamp(snow * (1.0 - rock_t), 0.0, 1.0);
+	vec2 v_rip = vec2(sand_w, snow_w) * (ripple_strength * v_det);
+	// CRACKS: the salt flat's deep ones, the rock's light facets (mix(lo, 1.08, R) each, as 1 + x + y R)
+	float salt_w = clamp(salt * (1.0 - canyon) * (1.0 - rock_t), 0.0, 1.0) * crack_strength;
+	float rock_w = rock_t * mix(1.0, 0.5, cliff_c) * rock_facets;
+	vec2 v_crack = (salt_w * vec2(0.35 - 1.0, 1.08 - 0.35) + rock_w * vec2(0.62 - 1.0, 1.08 - 0.62)) * v_det;
+	// THE GRASS IS A FUNCTION OF THE WORLD POINT, ON EVERY LEVEL, so two nodes meeting on a seam
+	// lift their shared vertices alike whatever their levels and whenever each was built. It used to
+	// be the near level only, with the border rows flagged flat where the neighbour was coarser -
+	// a flag baked from the neighbours at build time, and stale whenever a neighbour changed level
+	// before this node was rebuilt: one side up 0.3 m, the other flat, the sky through the slit
+	// (measured: half the frames of a drive had one). Hence straight up, not along NORMAL (a coarse
+	// node's normals differ), and THE BORDER RULE: a vertex on a node's border at an odd metre
+	// takes the mean of its two neighbours along the border - exactly what a level-1 neighbour,
+	// whose edge runs straight between those two, draws there. Inside a node every vertex is its
+	// own blade, as before. Grass grows in the meadow and, sparser, on sand (sand_grass), none on
+	// rock, in the canyon or on mountains; amount scales both height and density.
+	float amount = grass_amount;
+	float drift = clamp(snow * (1.0 - rock_t), 0.0, 1.0);   // snow is painted over a canyon too
+	float fade = 1.0 - smoothstep(grass_fade.x, grass_fade.y, ground_d);
 #ifdef PROBE_NO_LIFT
-    fade = 0.0;
+	fade = 0.0;
 #endif
-    if (fade > 0.0 && (amount > 0.03 || drift > 0.03)) {
-        vec2 p = floor(world_pos.xz + 0.5);           // vertices stand on whole metres
-        float lift;
-        if (edge > 0.5 && mod(edge > 1.5 ? p.y : p.x, 2.0) > 0.5) {
-            vec2 along = edge > 1.5 ? vec2(0.0, 1.0) : vec2(1.0, 0.0);
-            lift = 0.5 * (blade_at(p - along, amount) + blade_at(p + along, amount)
-                    + drift_at(p - along, drift) + drift_at(p + along, drift));
-        } else {
-            lift = blade_at(p, amount) + drift_at(p, drift);
-        }
-        // the crust has no normals of its own (the lift is straight up), so its lumps are TONED: a
-        // high vertex brighter, a low one a shade blue - without it a white crust on white snow
-        // showed only on the skyline. Per vertex, into the colour it rides on: the tone is the
-        // vertex's own, and a varying of it was a multiply a pixel.
-        float lump = drift * fade * (hash2D(p + vec2(17.1, 3.7)) - 0.5);
-        v_base_col *= vec3(1.0) + lump * vec3(0.30, 0.24, 0.10);
-        VERTEX.y += lift * fade;
-    }
-    v_bd = v_base_col * v_pd;
-    v_bl = v_base_col * v_pl;
+	if (fade > 0.0 && (amount > 0.03 || drift > 0.03)) {
+		vec2 p = floor(world_pos.xz + 0.5);           // vertices stand on whole metres
+		float lift;
+		if (edge > 0.5 && mod(edge > 1.5 ? p.y : p.x, 2.0) > 0.5) {
+			vec2 along = edge > 1.5 ? vec2(0.0, 1.0) : vec2(1.0, 0.0);
+			lift = 0.5 * (blade_at(p - along, amount) + blade_at(p + along, amount)
+					+ drift_at(p - along, drift) + drift_at(p + along, drift));
+		} else {
+			lift = blade_at(p, amount) + drift_at(p, drift);
+		}
+		// the crust has no normals of its own (the lift is straight up), so its lumps are TONED: a
+		// high vertex brighter, a low one a shade blue - without it a white crust on white snow
+		// showed only on the skyline. Per vertex, into the colour it rides on: the tone is the
+		// vertex's own, and a varying of it was a multiply a pixel.
+		float lump = drift * fade * (hash2D(p + vec2(17.1, 3.7)) - 0.5);
+		v_base_col *= vec3(1.0) + lump * vec3(0.30, 0.24, 0.10);
+		VERTEX.y += lift * fade;
+	}
+	v_bd = v_base_col * v_pd;
+	v_bl = v_base_col * v_pl;
 #ifdef PROBE_FLAT_VERTEX
-    v_bd = vec3(0.5); v_bl = vec3(0.5); v_rip = vec2(0.0); v_crack = vec2(0.0);
+	v_bd = vec3(0.5); v_bl = vec3(0.5); v_rip = vec2(0.0); v_crack = vec2(0.0);
 #endif
-    v_rc = vec4(v_rip, v_crack);
-    v_hd = vec2(v_haze, v_det);
+	v_rc = vec4(v_rip, v_crack);
+	v_hd = vec2(v_haze, v_det);
 }
 
 void fragment() {
-    mediump vec3 base_col = v_bd;
-    mediump float v_det = v_hd.y;
-    mediump vec2 v_rip = v_rc.xy;
-    mediump vec2 v_crack = v_rc.zw;
+	mediump vec3 base_col = v_bd;
+	mediump float v_det = v_hd.y;
+	mediump vec2 v_rip = v_rc.xy;
+	mediump vec2 v_crack = v_rc.zw;
 
 #ifndef PROBE_NO_DETAIL
-    // The detail masks, one fetch on the ground's plane (DETAIL_FAR above); every strength comes
-    // from the vertex with the fade in it.
-    // past a fade of 1/255 the detail cannot change a byte of the colour: no fetch there (the 40 m band
-    // before DETAIL_FAR), and the divide by a uniform is a multiply the driver can hoist
-    if (v_det > 0.004) {
-        mediump vec4 dt = texture(ground_detail, v_wpos * (1.0 / detail_world_size));
-        // the patches' strength is the uniform times v_det - a varying of it was one more slot a vertex
-        mediump float k = (1.0 + (dt.a - 0.5) * (2.0 * patch_strength * v_det)) * (1.0 + v_crack.x + v_crack.y * dt.r);
-        // each dab shifts the hue: dark ones toward the biome's cool shade, light ones its warm light
-        mediump vec3 rip = RIP_SAND * v_rip.x + RIP_SNOW * v_rip.y;
-        base_col = clamp(k * (vec3(1.0) + rip * (dt.g - 0.53)) * mix(v_bd, v_bl, dt.b), 0.0, 1.0);
-    }
+	// The detail masks, one fetch on the ground's plane (DETAIL_FAR above); every strength comes
+	// from the vertex with the fade in it.
+	// past a fade of 1/255 the detail cannot change a byte of the colour: no fetch there (the 40 m band
+	// before DETAIL_FAR), and the divide by a uniform is a multiply the driver can hoist
+	if (v_det > 0.004) {
+		mediump vec4 dt = texture(ground_detail, v_wpos * (1.0 / detail_world_size));
+		// the patches' strength is the uniform times v_det - a varying of it was one more slot a vertex
+		mediump float k = (1.0 + (dt.a - 0.5) * (2.0 * patch_strength * v_det)) * (1.0 + v_crack.x + v_crack.y * dt.r);
+		// each dab shifts the hue: dark ones toward the biome's cool shade, light ones its warm light
+		mediump vec3 rip = RIP_SAND * v_rip.x + RIP_SNOW * v_rip.y;
+		base_col = clamp(k * (vec3(1.0) + rip * (dt.g - 0.53)) * mix(v_bd, v_bl, dt.b), 0.0, 1.0);
+	}
 #endif
 
-    ALBEDO    = base_col;
+	ALBEDO    = base_col;
 #ifdef FAST_GROUND
-    mediump float shade = 0.0;
+	mediump float shade = 0.0;
 #ifndef PROBE_NO_SHADOW
-    if (sun_shadow_strength > 0.0 && v_shsel.w > 0.0) {
-        vec2 sp = v_wpos;
-        mediump float s = 0.0;
-        if (v_shsel.x < 0.0) {
-            s = textureLod(sun_shadow_map, sp * sun_shadow_uv0.x + sun_shadow_uv0.yz, 0.0).r;
-        } else if (v_shsel.y < 0.0) {
-            s = textureLod(sun_shadow_map1, sp * sun_shadow_uv1.x + sun_shadow_uv1.yz, 0.0).r;
-        } else if (v_shsel.z < 0.0) {
-            s = textureLod(sun_shadow_map2, sp * sun_shadow_uv2.x + sun_shadow_uv2.yz, 0.0).r;
-        }
-        shade = s * v_shsel.w * sun_shadow_strength;
-    }
+	if (sun_shadow_strength > 0.0 && v_shsel.w > 0.0) {
+		vec2 sp = v_wpos;
+		mediump float s = 0.0;
+		if (v_shsel.x < 0.0) {
+			s = textureLod(sun_shadow_map, sp * sun_shadow_uv0.x + sun_shadow_uv0.yz, 0.0).r;
+		} else if (v_shsel.y < 0.0) {
+			s = textureLod(sun_shadow_map1, sp * sun_shadow_uv1.x + sun_shadow_uv1.yz, 0.0).r;
+		} else if (v_shsel.z < 0.0) {
+			s = textureLod(sun_shadow_map2, sp * sun_shadow_uv2.x + sun_shadow_uv2.yz, 0.0).r;
+		}
+		shade = s * v_shsel.w * sun_shadow_strength;
+	}
 #endif
-    ALBEDO   *= ground_amb.rgb + ground_sun.rgb * (v_sun * (1.0 - shade));   // mediump: a colour
+	ALBEDO   *= ground_amb.rgb + ground_sun.rgb * (v_sun * (1.0 - shade));   // mediump: a colour
 #endif
-    ROUGHNESS = 0.9;
+	ROUGHNESS = 0.9;
 
-    // the haze last, over everything: the air between the camera and the surface
+	// the haze last, over everything: the air between the camera and the surface
 #ifndef PROBE_NO_HAZE
-    FOG = vec4(world_haze.rgb, v_hd.x);
+	FOG = vec4(world_haze.rgb, v_hd.x);
 #endif
 }

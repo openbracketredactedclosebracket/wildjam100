@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xei1ewx5y5nm"]
 
-[ext_resource type="Shader" uid="uid://5i7xcxh1aa51" path="res://new_shader.gdshader" id="1_hrgg8"]
+[ext_resource type="Shader" uid="uid://5i7xcxh1aa51" path="res://assets/shaders/new_shader.gdshader" id="1_hrgg8"]
 
 [sub_resource type="Animation" id="Animation_hrgg8"]
 length = 0.001

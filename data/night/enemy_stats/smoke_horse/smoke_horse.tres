@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://3l3ia00du01d"]
+
+[ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_aqil1"]
+[ext_resource type="Resource" uid="uid://cosjpsv1x0l68" path="res://data/night/attack_data/bow_attack.tres" id="2_5m5dq"]
+[ext_resource type="Script" uid="uid://hgmc3qc8xpkv" path="res://data/night/enemy_stats/enemy_stats.gd" id="6_bt41f"]
+
+[resource]
+script = ExtResource("6_bt41f")
+entity_name = "Smoke Horse"
+max_health = 200
+movement_speed = 5.0
+attacks = Array[ExtResource("1_aqil1")]([ExtResource("2_5m5dq")])
+metadata/_custom_type_script = "uid://hgmc3qc8xpkv"

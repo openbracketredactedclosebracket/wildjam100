@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bgclxn7utqt7o"]
+
+[ext_resource type="PackedScene" uid="uid://b3t2yyrcil5e2" path="res://scenes/night/entities/enemies/enemy.tscn" id="1_wtt53"]
+[ext_resource type="Resource" uid="uid://3l3ia00du01d" path="res://data/night/enemy_stats/smoke_horse/smoke_horse.tres" id="2_6tl70"]
+[ext_resource type="PackedScene" uid="uid://cewnmg0aqbpuj" path="res://assets/meshes/enemy_smokehorse.tscn" id="3_6tl70"]
+
+[node name="SmokeHorse" unique_id=454112128 instance=ExtResource("1_wtt53")]
+stats = ExtResource("2_6tl70")
+
+[node name="enemy_smokehorse" parent="." index="2" unique_id=1072960492 instance=ExtResource("3_6tl70")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -1.744, 0)
+
+[node name="SmokeEffect" parent="enemy_smokehorse" index="1" unique_id=66999715]
+transform = Transform3D(0.42011526, 0, 0, 0, -0.08636981, -0.9962631, 0, 0.9962631, -0.08636981, 0, 3.40896, 0.481786)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="enemy_smokehorse" index="4" unique_id=1530405563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21397763, 4.0162706, -1.4053737)
+light_color = Color(0.72265625, 0, 0.010073725, 1)
+light_energy = 12.0
+light_volumetric_fog_energy = 10.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="enemy_smokehorse" index="5" unique_id=1491912764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23904231, 4.0056353, -1.4128158)
+light_color = Color(0.72265625, 0, 0.010073725, 1)
+light_energy = 12.0
+light_volumetric_fog_energy = 10.0
+
+[editable path="enemy_smokehorse"]

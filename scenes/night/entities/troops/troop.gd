@@ -12,11 +12,13 @@ var target_enemy: Node3D:
 		target_enemy = value
 		_on_enemy_changed()
 
+
 var is_mouse_inside: bool
 var is_selected: bool
 var last_valid_position: Vector3
 
-var selected_color: Color = Color(0.168, 0.719, 0.0, 1.0)
+
+var selected_color: Color = Color(0.15, 0.533, 1.0, 1.0)
 var unselected_color: Color = Color(1.0, 1.0, 1.0, 1.0)
 
 @onready var animation_tree: AnimationTree = $AnimationTree
@@ -29,8 +31,7 @@ func _ready() -> void:
 	attack_component.attacked.connect(_on_attacked)
 	health_component.set_max_health(stats.max_health)
 	
-	target_enemy = get_tree().get_first_node_in_group("boss")
-	movement_component.set_movement_strategy(stats.movement_strategies[0])
+	target_enemy = get_closest_enemy()
 
 
 func _physics_process(_delta: float) -> void:
@@ -45,6 +46,10 @@ func _physics_process(_delta: float) -> void:
 
 
 func _handle_weapon_rotation() -> void:
+	if not target_enemy:
+		weapon_pivot.rotation.z = 0
+		return
+	
 	var dir := Util.get_2d_direction_to(global_position, target_enemy.global_position)
 	weapon_pivot.rotation.z = Vector2(abs(dir.x), dir.y).angle()
 
@@ -66,7 +71,9 @@ func _on_enemy_changed() -> void:
 	movement_component.set_target_entity(target_enemy)
 
 func _on_attacked() -> void:
-	animation_tree.set("parameters/attack_one_shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	animation_tree.set(
+		"parameters/attack_one_shot/request", 
+		AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 
 func get_stats() -> TroopStats:
@@ -99,3 +106,35 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	is_mouse_inside = false
+
+
+func _on_active_changed() -> void:
+	super._on_active_changed()
+	$CollisionShape3D.disabled = not active
+	set_target_to_closest_enemy()
+	chase()
+
+
+func move_to(target_position: Vector3) -> void:
+	movement_component.target_position = target_position
+	movement_component.set_movement_strategy(MoveToPointStrategy.new())
+
+
+func chase() -> void:
+	movement_component.set_movement_strategy(ChaseStrategy.new())
+
+
+func set_target_to_closest_enemy() -> void:
+	target_enemy = get_closest_enemy()
+
+
+func get_closest_enemy() -> Enemy:
+	var enemies := get_tree().get_nodes_in_group("enemy")
+	if enemies.is_empty():
+		return
+	
+	enemies.sort_custom(func(a, b):
+		return (global_position.distance_to(a.global_position) < 
+			global_position.distance_to(b.global_position))
+	)
+	return enemies.get(0)

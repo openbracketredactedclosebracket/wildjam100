@@ -1,5 +1,6 @@
 extends Node
 
+const ALL_LAYERS = 0xFFFFFFFF
 
 func get_2d_direction_to(from: Vector3, to: Vector3) -> Vector2:
 	var cam = get_viewport().get_camera_3d()
@@ -9,16 +10,7 @@ func get_2d_direction_to(from: Vector3, to: Vector3) -> Vector2:
 	return cam.unproject_position(from).direction_to(cam.unproject_position(to))
 
 
-func move_troop_to_mouse_position(troop: Troop, delta: float) -> void:
-	var position_smoothing: float = 20.0
-	
-	var result = check_raycast(get_viewport().get_mouse_position(), 2)
-	
-	if result.has("position"):
-		troop.global_position = troop.global_position.lerp(result.position, delta * position_smoothing)
-
-
-func check_raycast(mouse_pos: Vector2, collision_mask: int = 2) -> Dictionary:
+func check_raycast(mouse_pos: Vector2, collision_mask: int = ALL_LAYERS) -> Dictionary:
 	var camera := get_viewport().get_camera_3d()
 	
 	# Where the raycast starts, mouse 3D position based on the camera's plane
@@ -27,7 +19,5 @@ func check_raycast(mouse_pos: Vector2, collision_mask: int = 2) -> Dictionary:
 	var end := origin + camera.project_ray_normal(mouse_pos) * 1000.0
 	
 	var space_state = camera.get_world_3d().direct_space_state
-	var query = PhysicsRayQueryParameters3D.create(origin, end)
-	# Placeable collision mask
-	query.collision_mask = collision_mask
+	var query = PhysicsRayQueryParameters3D.create(origin, end, collision_mask)
 	return space_state.intersect_ray(query)

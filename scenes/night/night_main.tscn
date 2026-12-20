@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c5guxclukn7v6"]
 
-[ext_resource type="PackedScene" uid="uid://c0mwxjtnbvdsh" path="res://scenes/night/entities/boss/boss.tscn" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://jfxsvwfoekc1" path="res://scenes/night/night_main.gd" id="1_tbgi4"]
 [ext_resource type="Script" uid="uid://5dt57oe82isb" path="res://scenes/night/placement_manager.gd" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://m7d812dw1s2f" path="res://scenes/night/camera_pivot.gd" id="2_keu6l"]
+[ext_resource type="PackedScene" uid="uid://bgclxn7utqt7o" path="res://scenes/night/entities/enemies/smoke_horse/smoke_horse.tscn" id="3_qc2pu"]
 [ext_resource type="PackedScene" uid="uid://ciiuixp0hkrsq" path="res://scenes/night/ui/ui.tscn" id="4_8723j"]
 [ext_resource type="MeshLibrary" uid="uid://c6x2veooc41t5" path="res://assets/tiles.meshlib" id="6_qc2pu"]
 
@@ -62,8 +62,8 @@ _data = {
 }
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_b41jn"]
-vertices = PackedVector3Array(-24, 0.5, -24, -24, 0.5, 24, 24, 0.5, 24, 24, 0.5, -24)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+vertices = PackedVector3Array(-15.5903015, 0.5, -21.127323, -13.5903015, 0.5, -21.127323, -13.5903015, 0.5, -49.127323, -16.340302, 0.5, -20.377323, -49.0903, 0.5, -49.127323, -49.0903, 0.5, -19.127323, -16.340302, 0.5, -18.877323, -7.5903015, 0.5, -16.127323, -5.5903015, 0.5, -16.127323, -5.5903015, 0.5, -17.627323, -7.5903015, 0.5, -18.627323, 0.9096985, 0.5, -18.377323, 1.4096985, 0.5, -17.877323, 1.4096985, 0.5, -49.127323, -10.8403015, 0.5, -20.377323, -10.8403015, 0.5, -19.377323, -8.3403015, 0.5, -19.377323, -4.8403015, 0.5, -18.377323, -11.5903015, 0.5, -21.127323, 1.6596985, 0.5, -16.127323, 48.9097, 0.5, -16.127323, 48.9097, 0.5, -49.127323, -49.0903, 0.5, -14.627323, -16.340302, 0.5, -14.877323, -5.5903015, 0.5, -14.877323, -7.5903015, 0.5, -13.877323, 1.6596985, 0.5, -14.877323, -4.8403015, 0.5, -14.127323, -8.3403015, 0.5, -13.127323, 0.9096985, 0.5, -14.127323, -15.3403015, 0.5, -12.627323, -15.5903015, 0.5, -3.6273232, -14.3403015, 0.5, -2.6273232, -14.3403015, 0.5, -1.3773232, -15.8403015, 0.5, -0.37732315, -15.8403015, 0.5, 49.122677, 48.9097, 0.5, 49.122677, -16.590302, 0.5, -3.6273232, -16.340302, 0.5, -13.377323, -49.0903, 0.5, -1.8773232, -17.590302, 0.5, -1.8773232, -17.590302, 0.5, -2.6273232, -16.840302, 0.5, -0.62732315, -49.0903, 0.5, 49.122677)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 4), PackedInt32Array(4, 3, 5), PackedInt32Array(3, 6, 5), PackedInt32Array(8, 7, 9), PackedInt32Array(9, 7, 10), PackedInt32Array(13, 12, 11), PackedInt32Array(16, 15, 14), PackedInt32Array(9, 10, 17), PackedInt32Array(17, 10, 16), PackedInt32Array(18, 1, 2), PackedInt32Array(16, 14, 18), PackedInt32Array(16, 18, 17), PackedInt32Array(17, 18, 11), PackedInt32Array(11, 18, 13), PackedInt32Array(13, 18, 2), PackedInt32Array(12, 13, 19), PackedInt32Array(19, 13, 20), PackedInt32Array(20, 13, 21), PackedInt32Array(23, 22, 6), PackedInt32Array(6, 22, 5), PackedInt32Array(8, 24, 7), PackedInt32Array(7, 24, 25), PackedInt32Array(26, 19, 20), PackedInt32Array(25, 24, 27), PackedInt32Array(25, 27, 28), PackedInt32Array(28, 27, 29), PackedInt32Array(29, 26, 20), PackedInt32Array(31, 30, 32), PackedInt32Array(32, 30, 28), PackedInt32Array(35, 34, 33), PackedInt32Array(33, 32, 28), PackedInt32Array(28, 29, 33), PackedInt32Array(33, 29, 20), PackedInt32Array(33, 20, 35), PackedInt32Array(35, 20, 36), PackedInt32Array(31, 37, 30), PackedInt32Array(30, 37, 38), PackedInt32Array(41, 40, 39), PackedInt32Array(37, 41, 38), PackedInt32Array(38, 41, 23), PackedInt32Array(23, 41, 22), PackedInt32Array(22, 41, 39), PackedInt32Array(42, 39, 40), PackedInt32Array(42, 34, 39), PackedInt32Array(39, 34, 35), PackedInt32Array(39, 35, 43)]
 agent_radius = 1.0
 agent_max_climb = 0.2
 
@@ -100,7 +100,7 @@ shadow_enabled = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="LightingStuff" unique_id=115387119]
 libraries/ = SubResource("AnimationLibrary_1ry81")
 
-[node name="Boss" parent="." unique_id=628308479 instance=ExtResource("1_sugp2")]
+[node name="SmokeHorse" parent="." unique_id=454112128 instance=ExtResource("3_qc2pu")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
 [node name="PlacementManager" type="Node3D" parent="." unique_id=523548418]
@@ -120,7 +120,7 @@ navigation_mesh = SubResource("NavigationMesh_b41jn")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -50, 0)
 use_collision = true
 collision_layer = 2
-size = Vector3(50, 100, 50)
+size = Vector3(100, 100, 100)
 material = SubResource("StandardMaterial3D_0wfyh")
 
 [node name="GridMap" type="GridMap" parent="NavigationRegion3D" unique_id=1625961938]

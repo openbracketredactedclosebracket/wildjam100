@@ -20,19 +20,19 @@ func _on_boss_health_changed(new_health: int) -> void:
 	health_tween = create_tween().set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 	health_tween.tween_property(boss_health_bar, "value", new_health, tween_duration)
 	
-	var target_enemy := get_tree().get_first_node_in_group("boss")
+	var target_boss := get_tree().get_first_node_in_group("boss")
 	health_number.text = "%d/%d" % [
-		target_enemy.get_current_health(), 
-		target_enemy.stats.max_health]
+		target_boss.get_current_health(), 
+		target_boss.stats.max_health]
 
 
 func _on_boss_added() -> void:
-	var target_enemy := get_tree().get_first_node_in_group("boss")
-	print("Boss added: %s" % target_enemy.stats.entity_name)
-	boss_name.text = target_enemy.stats.entity_name
-	boss_health_bar.max_value = target_enemy.stats.max_health
+	var target_boss := get_tree().get_first_node_in_group("boss")
+	print("Boss added: %s" % target_boss.stats.entity_name)
+	boss_name.text = target_boss.stats.entity_name
+	boss_health_bar.max_value = target_boss.stats.max_health
 	boss_health_bar.value = boss_health_bar.max_value
 	
 	health_number.text = "%d/%d" % [
-		target_enemy.get_current_health(), 
-		target_enemy.stats.max_health]
+		target_boss.get_current_health(), 
+		target_boss.stats.max_health]
