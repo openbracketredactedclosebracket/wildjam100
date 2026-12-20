@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dq8uh7nrw8mii"]
+[gd_scene format=3 uid="uid://dmdxlod1gvlwe"]
 
 [ext_resource type="Texture2D" uid="uid://cstkxlsucq1t4" path="res://assets/textures/terrain_textures/grass.png" id="1_50xa0"]
 [ext_resource type="ArrayMesh" uid="uid://db7knio1haanf" path="res://assets/meshes/objects/grass_lowpoly.obj" id="2_dmi3f"]

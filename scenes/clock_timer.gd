@@ -12,7 +12,8 @@ enum ClockTime {
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 func _ready() -> void:
-	animation_player.animation_finished.connect(_on_animation_player_animation_finished)
+	if not animation_player.animation_finished.is_connected(_on_animation_player_animation_finished):
+		animation_player.animation_finished.connect(_on_animation_player_animation_finished)
 	animation_player.speed_scale = 10.0 / clock_time
 	match time:
 		ClockTime.DAY:

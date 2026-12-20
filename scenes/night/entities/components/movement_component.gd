@@ -43,7 +43,7 @@ func setup_context() -> void:
 	context["speed"] = entity.stats.movement_speed
 	if navigation_agent_3d:
 		context["nav_agent"] = navigation_agent_3d
-	if target_entity:
+	if is_instance_valid(target_entity):
 		context["target"] = target_entity
 	if target_position:
 		context["target_position"] = target_position

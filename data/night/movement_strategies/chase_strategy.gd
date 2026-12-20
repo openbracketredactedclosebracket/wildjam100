@@ -4,12 +4,12 @@ extends MovementStrategy
 @export var target_desired_distance: float = 5.0
 
 func calculate_velocity(entity: BaseEntity, delta: float, context: Dictionary = {}) -> Vector3:
-	var target_entity: BaseEntity = context.get("target")
-	var nav_agent: NavigationAgent3D = context.get("nav_agent")
+	var target_entity := context.get("target") as BaseEntity
+	var nav_agent := context.get("nav_agent") as NavigationAgent3D
 	var speed: float = context.get("speed")
 	target_desired_distance = context.get("attack_range", target_desired_distance)
 	
-	if not target_entity:
+	if not target_entity or not nav_agent:
 		return Vector3.ZERO
 	
 	nav_agent.target_position = target_entity.global_position

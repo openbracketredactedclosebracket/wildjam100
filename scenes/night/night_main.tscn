@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://m7d812dw1s2f" path="res://scenes/night/camera_pivot.gd" id="2_keu6l"]
 [ext_resource type="PackedScene" uid="uid://bgclxn7utqt7o" path="res://scenes/night/entities/enemies/smoke_horse/smoke_horse.tscn" id="3_qc2pu"]
 [ext_resource type="PackedScene" uid="uid://ciiuixp0hkrsq" path="res://scenes/night/ui/ui.tscn" id="4_8723j"]
+[ext_resource type="Script" uid="uid://5dt57oe82isb" path="res://scenes/night/placement_manager.gd" id="6_fgofc"]
 [ext_resource type="MeshLibrary" uid="uid://c6x2veooc41t5" path="res://assets/tiles.meshlib" id="6_qc2pu"]
 
 [sub_resource type="Gradient" id="Gradient_keu6l"]
@@ -126,5 +127,8 @@ cell_center_z = false
 data = {
 "cells": PackedInt32Array(65485, 65508, 2, 65530, 65526, 0, 65531, 65528, 3, 65528, 65535, 524290, 65534, 65528, 524289, 65535, 65528, 524289, 0, 65528, 524289)
 }
+
+[node name="PlacementManager" type="Node3D" parent="." unique_id=759318232]
+script = ExtResource("6_fgofc")
 
 [connection signal="timeout" from="CameraPivot/ResetTimer" to="CameraPivot" method="_on_reset_timer_timeout"]

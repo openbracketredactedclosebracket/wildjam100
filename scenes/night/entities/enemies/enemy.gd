@@ -48,4 +48,5 @@ func _get_closest_troop() -> Troop:
 
 
 func _on_died() -> void:
+	await get_tree().physics_frame
 	queue_free()

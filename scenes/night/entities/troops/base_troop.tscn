@@ -11,11 +11,12 @@
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/night/entities/components/health_component.gd" id="9_ek4v3"]
 [ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="10_f16ho"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="11_3ebsc"]
+[ext_resource type="PackedScene" uid="uid://dswv5ry3abnav" path="res://scenes/night/health_bar.tscn" id="12_dpomg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
 size = Vector3(2, 3, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_35w2c"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dpomg"]
 render_priority = 0
 shader = ExtResource("3_ndlev")
 shader_parameter/sprite_texture = ExtResource("4_mirrc")
@@ -30,6 +31,9 @@ shader_parameter/alphaThreshold = 0.2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nxxdp"]
 size = Vector3(1, 3, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ndlev"]
+viewport_path = NodePath("Components/HealthBar/SubViewport")
 
 [sub_resource type="Animation" id="Animation_atx15"]
 length = 0.001
@@ -130,7 +134,7 @@ script = ExtResource("2_dpomg")
 
 [node name="TroopSprite" type="Sprite3D" parent="BillboardContainer" unique_id=677396161]
 transform = Transform3D(0.8, 1.1920929e-08, 0, -1.1920929e-08, 0.8, 0, 0, 0, 0.8, 0.36786413, 2.150875, 0)
-material_override = SubResource("ShaderMaterial_35w2c")
+material_override = SubResource("ShaderMaterial_dpomg")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 shaded = true
 alpha_cut = 1
@@ -155,8 +159,9 @@ entity = NodePath("../..")
 navigation_agent_3d = NodePath("../../NavigationAgent3D")
 attack_component = NodePath("../AttackComponent")
 
-[node name="HealthComponent" type="Node" parent="Components" unique_id=385198453]
+[node name="HealthComponent" type="Node" parent="Components" unique_id=385198453 node_paths=PackedStringArray("health_bar")]
 script = ExtResource("9_ek4v3")
+health_bar = NodePath("../HealthBar")
 
 [node name="AttackComponent" type="Node" parent="Components" unique_id=1899595640 node_paths=PackedStringArray("entity", "animation_player")]
 script = ExtResource("10_f16ho")
@@ -174,6 +179,16 @@ health_component = NodePath("../HealthComponent")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Components/HurtboxComponent" unique_id=674243266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_nxxdp")
+
+[node name="HealthBar" type="Sprite3D" parent="Components" unique_id=1312589980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4189024, 0)
+billboard = 1
+texture = SubResource("ViewportTexture_ndlev")
+
+[node name="SubViewport" type="SubViewport" parent="Components/HealthBar" unique_id=553530778]
+transparent_bg = true
+
+[node name="HealthBar" parent="Components/HealthBar/SubViewport" unique_id=1006803219 instance=ExtResource("12_dpomg")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1856335308]
 libraries/ = SubResource("AnimationLibrary_bkt44")

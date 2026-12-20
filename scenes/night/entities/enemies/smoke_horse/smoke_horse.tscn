@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b3t2yyrcil5e2" path="res://scenes/night/entities/enemies/enemy.tscn" id="1_wtt53"]
 [ext_resource type="Resource" uid="uid://3l3ia00du01d" path="res://data/night/enemy_stats/smoke_horse/smoke_horse.tres" id="2_6tl70"]
 [ext_resource type="PackedScene" uid="uid://cewnmg0aqbpuj" path="res://assets/meshes/enemy_smokehorse.tscn" id="3_6tl70"]
+[ext_resource type="Script" uid="uid://daul2jvnmaer7" path="res://scenes/night/entities/components/hitbox_component.gd" id="4_eroui"]
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_eftv5"]
 
@@ -35,7 +36,6 @@ input_1/reset = true
 animation = &"walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_6tl70"]
-graph_offset = Vector2(-235.38464, 718.91284)
 nodes/output/position = Vector2(1240, 1380)
 nodes/transition/node = SubResource("AnimationNodeTransition_lff05")
 nodes/transition/position = Vector2(640, 1280)
@@ -56,6 +56,7 @@ nodes/IdleTimeScale/position = Vector2(420, 1460)
 node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"WalkTimeScale", &"transition", 1, &"IdleTimeScale", &"attack_one_shot", 0, &"transition", &"attack_one_shot", 1, &"AttackTimeScale", &"AttackTimeScale", 0, &"attack", &"WalkTimeScale", 0, &"walk", &"IdleTimeScale", 0, &"idle"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_6vg4d"]
+height = 1.0
 radius = 8.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6tl70"]
@@ -67,7 +68,7 @@ emission = Color(0.22139508, 0.021378063, 0.02133854, 1)
 [sub_resource type="CylinderMesh" id="CylinderMesh_6tl70"]
 top_radius = 8.0
 bottom_radius = 8.0
-height = 1.0
+height = 0.5
 
 [node name="SmokeHorse" unique_id=454112128 instance=ExtResource("1_wtt53")]
 stats = ExtResource("2_6tl70")
@@ -133,14 +134,16 @@ parameters/AttackTimeScale/scale = 2.0
 parameters/WalkTimeScale/scale = 2.0
 parameters/IdleTimeScale/scale = 2.0
 
-[node name="Area3D" type="Area3D" parent="." index="5" unique_id=1488993205]
+[node name="StompArea3D" type="Area3D" parent="." index="5" unique_id=1488993205]
+script = ExtResource("4_eroui")
+damage = 20
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=381698786]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StompArea3D" index="0" unique_id=381698786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CylinderShape3D_6vg4d")
 
-[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="Area3D" index="1" unique_id=1927835156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StompArea3D" index="1" unique_id=1927835156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 material_override = SubResource("StandardMaterial3D_6tl70")
 mesh = SubResource("CylinderMesh_6tl70")
 

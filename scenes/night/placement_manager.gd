@@ -27,13 +27,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if not is_instance_valid(troop_preview):
 				return
-			troop_preview.queue_free()
 			placing = false
 			
-			var new_troop: Troop = troop_preview.duplicate()
-			get_tree().current_scene.add_child(new_troop)
-			new_troop.global_position = troop_preview.global_position
-			EventBus.troop_placed.emit(new_troop)
+			troop_preview.reparent(get_tree().current_scene)
+			EventBus.troop_placed.emit(troop_preview)
+			troop_preview = null
 
 
 func _on_troop_selected(troop_scene: PackedScene) -> void:

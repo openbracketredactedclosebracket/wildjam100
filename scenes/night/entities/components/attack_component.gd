@@ -69,6 +69,11 @@ func attack() -> void:
 	attacked.emit()
 
 
+func stomp_attack() -> void:
+	
+	pass
+
+
 func melee_attack() -> void:
 	# This is really bad... pls fix
 	var sword: Node3D = _create_weapon()
@@ -82,6 +87,7 @@ func melee_attack() -> void:
 
 func ranged_attack() -> void:
 	var arrow: Node3D = _create_weapon()
+	if not arrow or not entity.target_enemy: return
 	arrow.velocity = entity.global_position.direction_to(entity.target_enemy.position) * 10
 	
 	# Just in case it's not freed after some time...
@@ -91,7 +97,7 @@ func ranged_attack() -> void:
 
 
 func _create_weapon() -> Node3D:
-	if not current_attack or not current_attack.weapon_scene:
+	if not current_attack or not current_attack.weapon_scene or not is_instance_valid(entity.target_enemy):
 		return
 	var weapon: Node3D = current_attack.weapon_scene.instantiate()
 	get_tree().current_scene.add_child(weapon)
