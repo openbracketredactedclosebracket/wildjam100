@@ -219,7 +219,7 @@ thickness, so it never comes back. Keep such a body frozen (or off) until
 ```gdscript
 await terrain.terrain_ready
 while not terrain.has_collision_at(body.global_position):
-    await get_tree().physics_frame
+	await get_tree().physics_frame
 body.freeze = false
 ```
 

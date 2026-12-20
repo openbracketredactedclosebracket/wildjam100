@@ -2,11 +2,34 @@
 
 [ext_resource type="MeshLibrary" uid="uid://c6x2veooc41t5" path="res://assets/tiles.meshlib" id="1_5f1qp"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_5f1qp"]
+size = Vector3(659.50134, 1, 864.156)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_5f1qp"]
+data = PackedVector3Array(-329.7507, 0.5, 432.078, 329.7507, 0.5, 432.078, -329.7507, -0.5, 432.078, 329.7507, 0.5, 432.078, 329.7507, -0.5, 432.078, -329.7507, -0.5, 432.078, 329.7507, 0.5, -432.078, -329.7507, 0.5, -432.078, 329.7507, -0.5, -432.078, -329.7507, 0.5, -432.078, -329.7507, -0.5, -432.078, 329.7507, -0.5, -432.078, 329.7507, 0.5, 432.078, 329.7507, 0.5, -432.078, 329.7507, -0.5, 432.078, 329.7507, 0.5, -432.078, 329.7507, -0.5, -432.078, 329.7507, -0.5, 432.078, -329.7507, 0.5, -432.078, -329.7507, 0.5, 432.078, -329.7507, -0.5, -432.078, -329.7507, 0.5, 432.078, -329.7507, -0.5, 432.078, -329.7507, -0.5, -432.078, 329.7507, 0.5, 432.078, -329.7507, 0.5, 432.078, 329.7507, 0.5, -432.078, -329.7507, 0.5, 432.078, -329.7507, 0.5, -432.078, 329.7507, 0.5, -432.078, -329.7507, -0.5, 432.078, 329.7507, -0.5, 432.078, -329.7507, -0.5, -432.078, 329.7507, -0.5, 432.078, 329.7507, -0.5, -432.078, -329.7507, -0.5, -432.078)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_ojevg"]
+vertices = PackedVector3Array(-329.75067, 0.5, 432.078, 329.75067, 0.5, -432.078, 329.75067, 0.5, 432.078, -329.75067, 0.5, -432.078, -329.75067, -0.5, 432.078, 329.75067, -0.5, -432.078, 329.75067, -0.5, 432.078, -329.75067, -0.5, -432.078, 329.75067, 0.5, 432.078, -329.75067, 0.5, -432.078, 329.75067, 0.5, -432.078, -329.75067, 0.5, 432.078, 329.75067, -0.5, 432.078, -329.75067, -0.5, -432.078, 329.75067, -0.5, -432.078, -329.75067, -0.5, 432.078, 329.75067, 0.5, 432.078, -329.75067, -0.5, 432.078, -329.75067, 0.5, 432.078, 329.75067, -0.5, 432.078, 329.75067, 0.5, -432.078, -329.75067, -0.5, -432.078, -329.75067, 0.5, -432.078, 329.75067, -0.5, -432.078)
+polygons = [PackedInt32Array(0, 2, 4), PackedInt32Array(2, 6, 4), PackedInt32Array(1, 3, 5), PackedInt32Array(3, 7, 5), PackedInt32Array(8, 10, 12), PackedInt32Array(10, 14, 12), PackedInt32Array(9, 11, 13), PackedInt32Array(11, 15, 13), PackedInt32Array(16, 18, 20), PackedInt32Array(18, 22, 20), PackedInt32Array(17, 19, 21), PackedInt32Array(19, 23, 21)]
+
 [node name="Node3D" type="Node3D" unique_id=2127206913]
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1681966581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0267413, 0)
 mesh_library = ExtResource("1_5f1qp")
 cell_scale = 10.0
 data = {
-"cells": PackedInt32Array(2, 3, 0)
+"cells": PackedInt32Array(2, 3, 0, 19, 53, 524290, 22, 41, 655366, 31, 36, 655365, 33, 45, 655364, 46, 49, 4, 34, 57, 1441798, 42, 52, 1441799, 45, 52, 655367, 43, 56, 655368, 55, 46, 655368, 9, 70, 1048586, 29, 75, 983050, 17, 69, 983051, 23, 56, 983051, 65510, 53, 1048577, 65507, 59, 1048577, 65504, 66, 1048577, 61, 57, 1, 69, 57, 7, 52, 51, 12, 6, 35, 12, 65510, 6, 3, 65531, 105, 3)
 }
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=572455613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.612732, -2.526741, 29.551636)
+mesh = SubResource("BoxMesh_5f1qp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=774250521]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1832020396]
+shape = SubResource("ConcavePolygonShape3D_5f1qp")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="MeshInstance3D" unique_id=1611267810]
+navigation_mesh = SubResource("NavigationMesh_ojevg")
