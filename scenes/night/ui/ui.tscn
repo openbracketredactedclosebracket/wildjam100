@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://byn44dkx85xnk" path="res://scenes/night/ui/boss_health.gd" id="1_3mby6"]
 [ext_resource type="Script" uid="uid://b10d6e5k2af8i" path="res://scenes/night/ui/troop_selections.gd" id="2_ud2wd"]
 [ext_resource type="Script" uid="uid://28rrlqx7r60e" path="res://scenes/night/ui/attack_button.gd" id="6_opy2u"]
+[ext_resource type="PackedScene" uid="uid://ci6biteuis1e0" path="res://scenes/clock_timer.tscn" id="7_0m2cg"]
 [ext_resource type="Script" uid="uid://44wna71gq3hs" path="res://scenes/night/ui/stats_container.gd" id="8_7s3ec"]
 [ext_resource type="Script" uid="uid://c5mpmaj4swgme" path="res://scenes/night/ui/selection_rect.gd" id="12_oo1fw"]
 [ext_resource type="Script" uid="uid://dsi0w3idqa062" path="res://scenes/night/ui/troop_mover.gd" id="12_opy2u"]
@@ -396,5 +397,12 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("12_opy2u")
 
+[node name="Clock" parent="." unique_id=505769956 instance=ExtResource("7_0m2cg")]
+time = 1
+clock_time = 60.0
+
 [connection signal="pressed" from="MarginContainer/AttackButton" to="MarginContainer/AttackButton" method="_on_pressed"]
 [connection signal="pressed" from="StatsContainer/PanelContainer/MarginContainer/Control/CloseButton" to="StatsContainer" method="_on_close_button_pressed"]
+[connection signal="animation_finished" from="Clock/AnimationPlayer" to="Clock" method="_on_animation_player_animation_finished"]
+
+[editable path="Clock"]

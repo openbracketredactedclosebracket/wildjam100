@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ci6biteuis1e0"]
 
+[ext_resource type="Script" uid="uid://mxc66pew5kbe" path="res://scenes/clock_timer.gd" id="1_418cb"]
 [ext_resource type="Texture2D" uid="uid://sf1ct0ikcdnw" path="res://assets/sprites/clock_back.png" id="1_kn4uy"]
 [ext_resource type="Texture2D" uid="uid://c7yex73vgc1op" path="res://assets/sprites/clock_front.png" id="2_dvhgg"]
 
@@ -62,6 +63,7 @@ _data = {
 [node name="Clock" type="Control" unique_id=505769956]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_418cb")
 
 [node name="ClockBack" type="TextureRect" parent="." unique_id=1489661564]
 layout_mode = 0

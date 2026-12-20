@@ -4,20 +4,6 @@
 [ext_resource type="Script" uid="uid://dj4rphrk74him" path="res://scenes/day/ui/checklist.gd" id="2_3iefk"]
 [ext_resource type="PackedScene" uid="uid://ci6biteuis1e0" path="res://scenes/clock_timer.tscn" id="6_erpxd"]
 
-[sub_resource type="GDScript" id="GDScript_3iefk"]
-script/source = "extends Control
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
 [node name="MinigameUi" type="CanvasLayer" unique_id=1288144079]
 
 [node name="Label" type="Label" parent="." unique_id=13139967]
@@ -52,10 +38,11 @@ offset_right = 607.0
 offset_bottom = 286.0
 mouse_filter = 2
 
-[node name="Control" parent="." unique_id=505769956 instance=ExtResource("6_erpxd")]
-script = SubResource("GDScript_3iefk")
+[node name="Clock" parent="." unique_id=505769956 instance=ExtResource("6_erpxd")]
+clock_time = 30.0
 
 [connection signal="timeout" from="Label/Timer" to="Label" method="_on_timer_timeout"]
 [connection signal="pressed" from="Checklist/Button" to="Checklist" method="_on_button_pressed"]
+[connection signal="animation_finished" from="Clock/AnimationPlayer" to="Clock" method="_on_animation_player_animation_finished"]
 
-[editable path="Control"]
+[editable path="Clock"]
