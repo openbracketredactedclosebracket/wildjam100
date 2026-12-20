@@ -12,10 +12,12 @@ enum ClockTime {
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 func _ready() -> void:
+	animation_player.animation_finished.connect(_on_animation_player_animation_finished)
 	animation_player.speed_scale = 10.0 / clock_time
 	match time:
 		ClockTime.DAY:
-			animation_player.play("daytime_clock")
+			if MinigameManager.seen_tutorial:
+				animation_player.play("daytime_clock")
 			SceneLoader.load_scene("uid://c5guxclukn7v6", true)
 		ClockTime.NIGHT:
 			animation_player.play("nighttime_clock")
@@ -30,3 +32,7 @@ func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
 	else:
 		# Resource is loaded, so switch to the loaded scene
 		SceneLoader.change_scene_to_resource()
+
+
+func _on_close_button_pressed() -> void:
+	animation_player.play("daytime_clock")

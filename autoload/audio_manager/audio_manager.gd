@@ -22,6 +22,8 @@ func set_music_reverb(enabled: bool) -> void:
 	reverb_tween.tween_property(reverb_effect, "wet", 0.25 if enabled else 0.0, 0.5)
 	if enabled:
 		music_player.pitch_scale = 0.8
+	else:
+		music_player.pitch_scale = 1.0
 
 
 func stop_music() -> void:

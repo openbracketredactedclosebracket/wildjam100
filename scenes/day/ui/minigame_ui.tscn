@@ -73,6 +73,7 @@ scale = Vector2(0.78, 0.78)
 mouse_filter = 2
 
 [node name="Clock" parent="." unique_id=505769956 instance=ExtResource("6_erpxd")]
+clock_time = 60.0
 
 [node name="Tutorial" type="Control" parent="." unique_id=409447302]
 visible = false
@@ -207,5 +208,4 @@ texture = ExtResource("8_3tjpm")
 
 [connection signal="pressed" from="Checklist/Button" to="Checklist" method="_on_button_pressed"]
 [connection signal="pressed" from="Tutorial/Panel/Control/CloseButton" to="Checklist" method="_on_close_button_pressed"]
-
-[editable path="Clock"]
+[connection signal="pressed" from="Tutorial/Panel/Control/CloseButton" to="Clock" method="_on_close_button_pressed"]
