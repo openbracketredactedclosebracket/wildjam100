@@ -45,6 +45,9 @@ func _process(delta: float) -> void:
 			finished_dropping.emit()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if !MinigameManager.seen_tutorial:
+		return
+	
 	if is_instance_valid(to_be_dropped) and not to_be_dropped.dropping:
 		if event is InputEventMouseButton:
 			if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
