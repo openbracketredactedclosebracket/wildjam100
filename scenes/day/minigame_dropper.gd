@@ -45,8 +45,6 @@ func _process(delta: float) -> void:
 			finished_dropping.emit()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("go_to_night"):
-		SceneLoader.load_scene("uid://c5guxclukn7v6")
 	if is_instance_valid(to_be_dropped) and not to_be_dropped.dropping:
 		if event is InputEventMouseButton:
 			if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
