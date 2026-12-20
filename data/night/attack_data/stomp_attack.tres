@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StompAttackData" format=3 uid="uid://ctp1pb852jnhg"]
+
+[ext_resource type="Script" uid="uid://b1dnvio4h561w" path="res://data/night/attack_data/stomp_attack_data.gd" id="1_0bnny"]
+[ext_resource type="PackedScene" uid="uid://b1epl7wixdrk7" path="res://scenes/night/entities/enemies/smoke_horse/stomp_aoe.tscn" id="2_4ixcq"]
+
+[resource]
+script = ExtResource("1_0bnny")
+attack_damage = 20
+attack_cooldown = 2.5
+weapon_scene = ExtResource("2_4ixcq")
+metadata/_custom_type_script = "uid://b1dnvio4h561w"

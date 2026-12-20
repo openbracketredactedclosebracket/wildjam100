@@ -21,7 +21,11 @@ shader_parameter/glowSharpness = 1.0
 shader_parameter/alphaThreshold = 0.2
 
 [node name="CrossbowTroop" unique_id=729959948 instance=ExtResource("1_wxgkv")]
+collision_layer = 1
 stats = ExtResource("2_8kopo")
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1434069087]
+disabled = false
 
 [node name="TroopSprite" parent="BillboardContainer" parent_id_path=PackedInt32Array(432710399) index="0" unique_id=677396161]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)

@@ -28,6 +28,7 @@ func _ready() -> void:
 	attack_component.set_attacks(stats.attacks)
 	attack_component.attacked.connect(_on_attacked)
 	health_component.set_max_health(stats.max_health)
+	health_component.died.connect(_on_died)
 	
 	target_enemy = get_closest_enemy()
 
@@ -67,6 +68,8 @@ func get_current_health() -> int:
 
 func _on_enemy_changed() -> void:
 	movement_component.set_target_entity(target_enemy)
+	attack_component.set_target(target_enemy)
+
 
 func _on_attacked() -> void:
 	animation_tree.set(
@@ -110,11 +113,10 @@ func _on_active_changed() -> void:
 	super._on_active_changed()
 	$CollisionShape3D.disabled = not active
 	set_target_to_closest_enemy()
-	movement_component.chase()
 
 
 func move_to(target_position: Vector3) -> void:
-	movement_component.target_position = target_position
+	movement_component.set_target_position(target_position)
 	movement_component.set_movement_strategy(MoveToPointStrategy.new())
 
 
@@ -132,3 +134,8 @@ func get_closest_enemy() -> Enemy:
 			global_position.distance_to(b.global_position))
 	)
 	return enemies.get(0)
+
+
+func _on_died() -> void:
+	GameManager.remove_troop_from_revolution(get_stats().troop_type)
+	queue_free()

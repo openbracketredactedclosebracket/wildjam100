@@ -2,10 +2,10 @@ class_name MoveToPointStrategy
 extends MovementStrategy
 
 
-func calculate_velocity(entity: BaseEntity, delta: float, context: Dictionary = {}) -> Vector3:
-	var target_position: Vector3 = context.get("target_position")
-	var nav_agent: NavigationAgent3D = context.get("nav_agent")
-	var speed: float = context.get("speed")
+func calculate_velocity(delta: float, context: MovementContext) -> Vector3:
+	var target_position: Vector3 = context.target_position
+	var nav_agent: NavigationAgent3D = context.nav_agent
+	var speed: float = context.speed
 
 	if target_position == Vector3.INF:
 		return Vector3.ZERO
@@ -15,7 +15,7 @@ func calculate_velocity(entity: BaseEntity, delta: float, context: Dictionary = 
 	
 	if not nav_agent.is_navigation_finished():
 		var destination := nav_agent.get_next_path_position()
-		var direction = entity.global_position.direction_to(destination)
+		var direction = context.entity.global_position.direction_to(destination)
 		return Vector3(direction.x, 0, direction.z) * speed
 	else:
-		return lerp(entity.velocity, Vector3.ZERO, delta * 10)
+		return lerp(context.entity.velocity, Vector3.ZERO, delta * 10)

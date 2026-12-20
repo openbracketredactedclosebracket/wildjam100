@@ -28,8 +28,13 @@ var troops_scenes: Dictionary[TroopType, PackedScene] = {
 	TroopType.TORCH: TORCH_TROOP,
 }
 
-
 func add_troop_to_revolution(troop_type: TroopType) -> void:
-	if not troops_scenes.get(troop_type) in troop_count.keys():
-		troop_count[troops_scenes.get(troop_type)] = 0
 	troop_count[troops_scenes.get(troop_type)] += 1
+
+
+func remove_troop_from_revolution(troop_type: TroopType) -> void:
+	if troops_scenes[troop_type] not in troop_count.keys():
+		return
+	troop_count[troops_scenes.get(troop_type)] -= 1
+	if troop_count[troops_scenes.get(troop_type)] <= 0:
+		troop_count.erase(troops_scenes.get(troop_type))

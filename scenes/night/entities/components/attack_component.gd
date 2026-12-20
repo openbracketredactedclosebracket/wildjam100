@@ -4,53 +4,59 @@ extends Node
 signal attacked
 
 @export var entity: BaseEntity
-@export var animation_player: AnimationPlayer
+var attacks: Array[AttackData] = []
 
 var active: bool
+var target: Node3D
 
-var attacks: Array[AttackData]
 var current_attack: AttackData
-
-var current_weapon: Node3D
-
 var is_in_range: bool = false:
 	set(value):
 		if is_in_range != value:
-			if value == true:
+			is_in_range = value
+			if is_in_range:
 				_on_entered_attack_range()
 			else:
 				_on_exited_attack_range()
-		is_in_range = value
 
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
 
 
 func _ready() -> void:
-	EventBus.boss_died.connect(_on_boss_died)
+	if not attacks.is_empty():
+		set_current_attack(attacks[0])
 	
+	EventBus.boss_died.connect(_on_boss_died)
+
 
 func _physics_process(_delta: float) -> void:
-	if not active: return
-	
-	if not current_attack: return
-	
-	if entity and entity.target_enemy:
-		is_in_range = entity.global_position.distance_to(
-			entity.target_enemy.global_position) < current_attack.attack_range
-
-
-func set_current_attack() -> void:
-	if attacks.is_empty():
+	if not active or not current_attack or not is_instance_valid(entity):
 		return
 	
-	# Hard coded to first attack, fix later
-	current_attack = attacks[0]
-	attack_cooldown_timer.wait_time = current_attack.attack_cooldown
+	if not is_instance_valid(target):
+		is_in_range = false
+		return
+		
+	is_in_range = entity.global_position.distance_to(target.global_position) < current_attack.attack_range
+
+
+func set_target(new_target: Node3D) -> void:
+	target = new_target
+
+
+func set_current_attack(attack_data: AttackData) -> void:
+	current_attack = attack_data
+	if current_attack:
+		attack_cooldown_timer.wait_time = current_attack.attack_cooldown
+
+
+func set_attack_by_index(index: int) -> void:
+	if index >= 0 and index < attacks.size():
+		set_current_attack(attacks[index])
 
 
 func _on_entered_attack_range() -> void:
-	var target_enemy := get_tree().get_first_node_in_group("enemy")
-	if not target_enemy or target_enemy.get_current_health() <= 0:
+	if not _is_target_alive():
 		return
 	attack_cooldown_timer.start()
 	attack()
@@ -61,51 +67,30 @@ func _on_exited_attack_range() -> void:
 
 
 func _on_attack_cooldown_timer_timeout() -> void:
+	if not _is_target_alive():
+		attack_cooldown_timer.stop()
+		return
 	attack()
 
 
 func attack() -> void:
-	if not active: return
+	if not active or not current_attack or not _is_target_alive():
+		return
 	attacked.emit()
 
 
-func stomp_attack() -> void:
-	
-	pass
-
-
-func melee_attack() -> void:
-	# This is really bad... pls fix
-	var sword: Node3D = _create_weapon()
-	sword.velocity = entity.global_position.direction_to(entity.target_enemy.position) * 10
-	await get_tree().create_timer(.2, false).timeout
-	sword.velocity = -entity.global_position.direction_to(entity.target_enemy.position) * 10
-	await get_tree().create_timer(.2, false).timeout
-	if is_instance_valid(sword):
-		sword.queue_free()
-
-
-func ranged_attack() -> void:
-	var arrow: Node3D = _create_weapon()
-	if not arrow or not entity.target_enemy: return
-	arrow.velocity = entity.global_position.direction_to(entity.target_enemy.position) * 10
-	
-	# Just in case it's not freed after some time...
-	await get_tree().create_timer(5).timeout
-	if is_instance_valid(arrow):
-		arrow.queue_free()
-
-
-func _create_weapon() -> Node3D:
-	if not current_attack or not current_attack.weapon_scene or not is_instance_valid(entity.target_enemy):
+func execute_attack() -> void:
+	if not active or not current_attack or not _is_target_alive():
 		return
-	var weapon: Node3D = current_attack.weapon_scene.instantiate()
-	get_tree().current_scene.add_child(weapon)
-	
-	weapon.set_damage(current_attack.attack_damage)
-	weapon.global_position = entity.global_position + current_attack.weapon_offset
-	weapon.look_at(entity.target_enemy.position)
-	return weapon
+	current_attack.execute(entity, target)
+
+
+func _is_target_alive() -> bool:
+	if not is_instance_valid(target):
+		return false
+	if target.has_method("get_current_health"):
+		return target.get_current_health() > 0
+	return true
 
 
 func _on_boss_died() -> void:
@@ -114,8 +99,11 @@ func _on_boss_died() -> void:
 
 func set_attacks(p_attacks: Array[AttackData]) -> void:
 	attacks = p_attacks
-	set_current_attack()
+	if not attacks.is_empty():
+		set_current_attack(attacks[0])
 
 
 func set_active(p_active: bool) -> void:
 	active = p_active
+	if not active:
+		attack_cooldown_timer.stop()

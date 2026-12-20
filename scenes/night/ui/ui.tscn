@@ -23,8 +23,8 @@ colors = PackedColorArray(1, 0, 0, 1)
 gradient = SubResource("Gradient_o5qli")
 fill_to = Vector2(0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
-bg_color = Color(0.53602105, 0.27807853, 0.005987369, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0m2cg"]
+bg_color = Color(0, 0.048999988, 0.14, 0.5647059)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opy2u"]
 bg_color = Color(0, 0.048999988, 0.14, 0.5647059)
@@ -157,7 +157,7 @@ theme_override_constants/margin_bottom = 30
 
 [node name="Panel" type="Panel" parent="SelectedTroops" unique_id=1510135322]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_0wfyh")
+theme_override_styles/panel = SubResource("StyleBoxFlat_0m2cg")
 
 [node name="MarginContainer" type="MarginContainer" parent="SelectedTroops/Panel" unique_id=633378301]
 layout_mode = 1
@@ -217,7 +217,7 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -487.0
-offset_bottom = 297.0
+offset_bottom = 232.0
 grow_horizontal = 0
 mouse_filter = 2
 theme_override_constants/margin_left = 20
@@ -254,23 +254,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Troop"
 
-[node name="ClassContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1338959652]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/ClassContainer" unique_id=21121959]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Class:"
-
-[node name="TroopClassLabel" type="Label" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer/ClassContainer" unique_id=1981806274]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 10
-theme_override_font_sizes/font_size = 20
-text = "Melee"
-
 [node name="HPContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=987740414]
 layout_mode = 2
 mouse_filter = 2
@@ -305,6 +288,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "100/100"
+vertical_alignment = 1
 
 [node name="MvmtContainer" type="HBoxContainer" parent="StatsContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1887442412]
 layout_mode = 2

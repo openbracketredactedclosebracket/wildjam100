@@ -25,7 +25,7 @@ func _on_pressed() -> void:
 
 
 func _on_troop_placed(troop: Troop) -> void:
-	if troop.stats != troop_stack.stats:
+	if troop.stats.entity_name != troop_stack.stats.entity_name:
 		return
 	
 	troop_stack.quantity -= 1

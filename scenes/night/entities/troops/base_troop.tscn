@@ -9,11 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://dejngpjpm4jht" path="res://assets/sprites/night/heavy_sword_troop/heavy_sword_weapon.png" id="7_qvil3"]
 [ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/night/entities/components/movement_component.gd" id="8_alw6c"]
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/night/entities/components/health_component.gd" id="9_ek4v3"]
+[ext_resource type="Script" uid="uid://dxt21ifg3713d" path="res://data/night/movement_strategies/chase_strategy.gd" id="9_ndlev"]
 [ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="10_f16ho"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="11_3ebsc"]
 [ext_resource type="PackedScene" uid="uid://dswv5ry3abnav" path="res://scenes/night/health_bar.tscn" id="12_dpomg"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_dfpmy"]
 size = Vector3(2, 3, 2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dpomg"]
@@ -29,7 +30,11 @@ shader_parameter/glowAngle = 1.57
 shader_parameter/glowSharpness = 1.0
 shader_parameter/alphaThreshold = 0.2
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_nxxdp"]
+[sub_resource type="Resource" id="Resource_vme61"]
+script = ExtResource("9_ndlev")
+metadata/_custom_type_script = "uid://dxt21ifg3713d"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3x3ia"]
 size = Vector3(1, 3, 1)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_ndlev"]
@@ -62,23 +67,23 @@ _data = {
 &"walk": SubResource("Animation_ltak4")
 }
 
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_eftv5"]
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_el1ih"]
 
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_20idf"]
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_0kji7"]
 
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_lff05"]
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_c80qw"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_20idf"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aurwl"]
 animation = &"attack"
 
-[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_bkt44"]
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_d00oe"]
 filters = ["BillboardContainer/WeaponSprite:frame", "BillboardContainer/WeaponSprite:position", "BillboardContainer/WeaponSprite:rotation"]
 mix_mode = 1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_eftv5"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3nt52"]
 animation = &"idle"
 
-[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_lff05"]
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_j2ek4"]
 xfade_time = 0.2
 input_0/name = "walk"
 input_0/auto_advance = false
@@ -89,31 +94,32 @@ input_1/auto_advance = false
 input_1/break_loop_at_end = false
 input_1/reset = true
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_usihm"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_brgl7"]
 animation = &"walk"
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lff05"]
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2pnwi"]
 graph_offset = Vector2(-247.86157, 524.7872)
 nodes/output/position = Vector2(1240, 1380)
-nodes/transition/node = SubResource("AnimationNodeTransition_lff05")
+nodes/transition/node = SubResource("AnimationNodeTransition_j2ek4")
 nodes/transition/position = Vector2(640, 1280)
-nodes/walk/node = SubResource("AnimationNodeAnimation_usihm")
+nodes/walk/node = SubResource("AnimationNodeAnimation_brgl7")
 nodes/walk/position = Vector2(200, 1280)
-nodes/idle/node = SubResource("AnimationNodeAnimation_eftv5")
+nodes/idle/node = SubResource("AnimationNodeAnimation_3nt52")
 nodes/idle/position = Vector2(200, 1480)
-nodes/attack_one_shot/node = SubResource("AnimationNodeOneShot_bkt44")
+nodes/attack_one_shot/node = SubResource("AnimationNodeOneShot_d00oe")
 nodes/attack_one_shot/position = Vector2(920, 1440)
-nodes/attack/node = SubResource("AnimationNodeAnimation_20idf")
+nodes/attack/node = SubResource("AnimationNodeAnimation_aurwl")
 nodes/attack/position = Vector2(200, 1680)
-nodes/AttackTimeScale/node = SubResource("AnimationNodeTimeScale_eftv5")
+nodes/AttackTimeScale/node = SubResource("AnimationNodeTimeScale_el1ih")
 nodes/AttackTimeScale/position = Vector2(420, 1680)
-nodes/WalkTimeScale/node = SubResource("AnimationNodeTimeScale_lff05")
+nodes/WalkTimeScale/node = SubResource("AnimationNodeTimeScale_c80qw")
 nodes/WalkTimeScale/position = Vector2(420, 1280)
-nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_20idf")
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_0kji7")
 nodes/IdleTimeScale/position = Vector2(420, 1460)
 node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"WalkTimeScale", &"transition", 1, &"IdleTimeScale", &"attack_one_shot", 0, &"transition", &"attack_one_shot", 1, &"AttackTimeScale", &"AttackTimeScale", 0, &"attack", &"WalkTimeScale", 0, &"walk", &"IdleTimeScale", 0, &"idle"]
 
 [node name="BaseTroop" type="CharacterBody3D" unique_id=729959948 node_paths=PackedStringArray("billboard_container", "troop_sprite", "weapon_pivot", "attack_component", "movement_component", "health_component", "hurtbox_component") groups=["troop"]]
+collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_35w2c")
 billboard_container = NodePath("BillboardContainer")
@@ -126,7 +132,7 @@ hurtbox_component = NodePath("Components/HurtboxComponent")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1434069087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_ltak4")
+shape = SubResource("BoxShape3D_dfpmy")
 disabled = true
 
 [node name="BillboardContainer" type="Node3D" parent="." unique_id=432710399]
@@ -158,15 +164,15 @@ script = ExtResource("8_alw6c")
 entity = NodePath("../..")
 navigation_agent_3d = NodePath("../../NavigationAgent3D")
 attack_component = NodePath("../AttackComponent")
+initial_strategy = SubResource("Resource_vme61")
 
 [node name="HealthComponent" type="Node" parent="Components" unique_id=385198453 node_paths=PackedStringArray("health_bar")]
 script = ExtResource("9_ek4v3")
 health_bar = NodePath("../HealthBar")
 
-[node name="AttackComponent" type="Node" parent="Components" unique_id=1899595640 node_paths=PackedStringArray("entity", "animation_player")]
+[node name="AttackComponent" type="Node" parent="Components" unique_id=1899595640 node_paths=PackedStringArray("entity")]
 script = ExtResource("10_f16ho")
 entity = NodePath("../..")
-animation_player = NodePath("../../AnimationPlayer")
 
 [node name="AttackCooldownTimer" type="Timer" parent="Components/AttackComponent" unique_id=1060716552]
 
@@ -178,7 +184,7 @@ health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Components/HurtboxComponent" unique_id=674243266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_nxxdp")
+shape = SubResource("BoxShape3D_3x3ia")
 
 [node name="HealthBar" type="Sprite3D" parent="Components" unique_id=1312589980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4189024, 0)
@@ -196,7 +202,7 @@ autoplay = &"idle"
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=702144978]
 active = false
-tree_root = SubResource("AnimationNodeBlendTree_lff05")
+tree_root = SubResource("AnimationNodeBlendTree_2pnwi")
 anim_player = NodePath("../AnimationPlayer")
 parameters/transition/current_state = "idle"
 parameters/transition/transition_request = ""

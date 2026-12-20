@@ -39,7 +39,7 @@ sky = SubResource("Sky_rkfp6")
 [sub_resource type="BoxShape3D" id="BoxShape3D_ltak4"]
 size = Vector3(2, 3, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_eguao"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_at6sb"]
 render_priority = 0
 shader = ExtResource("6_ywi58")
 shader_parameter/sprite_texture = ExtResource("7_iay7f")
@@ -106,7 +106,7 @@ nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_20idf")
 nodes/IdleTimeScale/position = Vector2(420, 1460)
 node_connections = [&"output", 0, &"attack_one_shot", &"transition", 0, &"WalkTimeScale", &"transition", 1, &"IdleTimeScale", &"attack_one_shot", 0, &"transition", &"attack_one_shot", 1, &"AttackTimeScale", &"AttackTimeScale", 0, &"attack", &"WalkTimeScale", 0, &"walk", &"IdleTimeScale", 0, &"idle"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2h38i"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n8iqi"]
 render_priority = 0
 shader = ExtResource("6_ywi58")
 shader_parameter/sprite_texture = ExtResource("7_iay7f")
@@ -119,7 +119,7 @@ shader_parameter/glowAngle = 1.57
 shader_parameter/glowSharpness = 1.0
 shader_parameter/alphaThreshold = 0.2
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6qvd7"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eguao"]
 render_priority = 0
 shader = ExtResource("6_ywi58")
 shader_parameter/sprite_texture = ExtResource("7_iay7f")
@@ -135,7 +135,7 @@ shader_parameter/alphaThreshold = 0.2
 [sub_resource type="BoxShape3D" id="BoxShape3D_dfpmy"]
 size = Vector3(2, 3, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wfciv"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2h38i"]
 render_priority = 0
 shader = ExtResource("6_ywi58")
 shader_parameter/sprite_texture = ExtResource("13_dnlcq")
@@ -286,7 +286,7 @@ script = ExtResource("5_1wsxx")
 
 [node name="TroopSprite" type="Sprite3D" parent="CrossbowTroop/BillboardContainer" unique_id=677396161]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_eguao")
+material_override = SubResource("ShaderMaterial_at6sb")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 shaded = true
 alpha_cut = 1
@@ -369,7 +369,7 @@ script = ExtResource("5_1wsxx")
 
 [node name="TroopSprite" type="Sprite3D" parent="CrossbowTroop2/BillboardContainer" unique_id=447607737]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_2h38i")
+material_override = SubResource("ShaderMaterial_n8iqi")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 shaded = true
 alpha_cut = 1
@@ -452,7 +452,7 @@ script = ExtResource("5_1wsxx")
 
 [node name="TroopSprite" type="Sprite3D" parent="CrossbowTroop3/BillboardContainer" unique_id=501574302]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_6qvd7")
+material_override = SubResource("ShaderMaterial_eguao")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 flip_h = true
 shaded = true
@@ -536,7 +536,7 @@ script = ExtResource("5_1wsxx")
 
 [node name="TroopSprite" type="Sprite3D" parent="HeavySwordTroop/BillboardContainer" unique_id=1068523251]
 transform = Transform3D(0.8, 1.1920929e-08, 0, -1.1920929e-08, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
-material_override = SubResource("ShaderMaterial_wfciv")
+material_override = SubResource("ShaderMaterial_2h38i")
 instance_shader_parameters/line_color = Color(1, 1, 1, 1)
 shaded = true
 alpha_cut = 1
@@ -561,9 +561,8 @@ entity = NodePath("../..")
 navigation_agent_3d = NodePath("../../NavigationAgent3D")
 attack_component = NodePath("../AttackComponent")
 
-[node name="HealthComponent" type="Node" parent="HeavySwordTroop/Components" unique_id=1395628438 node_paths=PackedStringArray("health_bar")]
+[node name="HealthComponent" type="Node" parent="HeavySwordTroop/Components" unique_id=1395628438]
 script = ExtResource("12_eguao")
-health_bar = NodePath("")
 
 [node name="AttackComponent" type="Node" parent="HeavySwordTroop/Components" unique_id=921876924 node_paths=PackedStringArray("entity", "animation_player")]
 script = ExtResource("13_2h38i")

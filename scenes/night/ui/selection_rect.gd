@@ -1,6 +1,6 @@
 extends Control
 
-var is_shift_held: bool = false
+#var is_shift_held: bool = false
 var is_selecting: bool = false
 var starting_mouse_pos: Vector2
 var selection_box: Rect2
@@ -10,13 +10,13 @@ var selection_box: Rect2
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Checks whether the Shift key is held down or not
-	if event.is_action_pressed("troop_select"):
-		is_shift_held = true
-	if event.is_action_released("troop_select"):
-		is_shift_held = false
-		queue_redraw()
+	#if event.is_action_pressed("troop_select"):
+	#	is_shift_held = true
+	#if event.is_action_released("troop_select"):
+	#	is_shift_held = false
+	#	queue_redraw()
 	
-	if is_shift_held and event is InputEventMouseButton:
+	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.is_pressed():
 				starting_mouse_pos = event.position

@@ -1,16 +1,22 @@
 [gd_scene format=3 uid="uid://b3t2yyrcil5e2"]
 
 [ext_resource type="Script" uid="uid://dw2d54tji387q" path="res://scenes/night/entities/enemies/enemy.gd" id="1_s16ql"]
+[ext_resource type="Resource" uid="uid://3l3ia00du01d" path="res://data/night/enemy_stats/smoke_horse/smoke_horse.tres" id="2_vkj8f"]
 [ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="3_beoeo"]
 [ext_resource type="Script" uid="uid://b01jsaay4g7t3" path="res://scenes/night/entities/components/health_component.gd" id="4_hs6b7"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="5_3orc7"]
 [ext_resource type="Script" uid="uid://pij64iie05fh" path="res://scenes/night/entities/components/movement_component.gd" id="6_nniuq"]
+[ext_resource type="Script" uid="uid://5driv2qkpfov" path="res://data/night/movement_strategies/wander_strategy.gd" id="7_s16ql"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p72g2"]
 size = Vector3(3, 8, 7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xsdri"]
 size = Vector3(4, 9, 8)
+
+[sub_resource type="Resource" id="Resource_k6u80"]
+script = ExtResource("7_s16ql")
+metadata/_custom_type_script = "uid://5driv2qkpfov"
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_s16ql"]
 viewport_path = NodePath("Components/HealthBar/SubViewport")
@@ -30,8 +36,13 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.8, 0.8, 0.8, 0)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s16ql"]
+height = 9.0
+radius = 8.0
+
 [node name="Enemy" type="CharacterBody3D" unique_id=454112128 node_paths=PackedStringArray("attack_component", "movement_component", "health_component", "hurtbox_component") groups=["enemy"]]
 script = ExtResource("1_s16ql")
+stats = ExtResource("2_vkj8f")
 attack_component = NodePath("Components/AttackComponent")
 movement_component = NodePath("Components/MovementComponent")
 health_component = NodePath("Components/HealthComponent")
@@ -64,13 +75,12 @@ health_component = NodePath("../HealthComponent")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
 shape = SubResource("BoxShape3D_xsdri")
 
-[node name="MovementComponent" type="Node" parent="Components" unique_id=1736801502 node_paths=PackedStringArray("entity", "navigation_agent_3d")]
+[node name="MovementComponent" type="Node" parent="Components" unique_id=1736801502 node_paths=PackedStringArray("entity", "navigation_agent_3d", "attack_component")]
 script = ExtResource("6_nniuq")
 entity = NodePath("../..")
 navigation_agent_3d = NodePath("../../NavigationAgent3D")
-
-[node name="WanderTimer" type="Timer" parent="Components/MovementComponent" unique_id=1763704874]
-autostart = true
+attack_component = NodePath("../AttackComponent")
+initial_strategy = SubResource("Resource_k6u80")
 
 [node name="HealthBar" type="Sprite3D" parent="Components" unique_id=1393260506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
@@ -99,5 +109,13 @@ show_percentage = false
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1546783643]
 
+[node name="AggroArea3D" type="Area3D" parent="." unique_id=1713558806]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AggroArea3D" unique_id=339216934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+shape = SubResource("CylinderShape3D_s16ql")
+
 [connection signal="timeout" from="Components/AttackComponent/AttackCooldownTimer" to="Components/AttackComponent" method="_on_attack_cooldown_timer_timeout"]
 [connection signal="area_entered" from="Components/HurtboxComponent" to="Components/HurtboxComponent" method="_on_area_entered"]
+[connection signal="body_entered" from="AggroArea3D" to="." method="_on_aggro_area_3d_body_entered"]
+[connection signal="body_exited" from="AggroArea3D" to="." method="_on_aggro_area_3d_body_exited"]

@@ -14,3 +14,7 @@ enum AttackType {
 
 @export var weapon_scene: PackedScene
 @export var weapon_offset: Vector3
+
+@warning_ignore("unused_parameter")
+func execute(attacker: BaseEntity, target: Node3D) -> void:
+	push_warning("cannot attack :p")

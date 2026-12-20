@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_776nk"]
 [ext_resource type="Resource" uid="uid://dvuib3st7763m" path="res://data/night/attack_data/sword_attack.tres" id="2_5q1ef"]
-[ext_resource type="Script" uid="uid://deyl63436dfst" path="res://data/night/movement_strategies/movement_strategy.gd" id="3_7fgpk"]
 [ext_resource type="Script" uid="uid://y7ihi7q5l8w6" path="res://data/night/troop_stats/troop_stats.gd" id="6_xklxk"]
 [ext_resource type="Texture2D" uid="uid://b71tya3hmolm7" path="res://assets/sprites/night/torch_troop/torch_troop.png" id="7_4yfjo"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("6_xklxk")
+troop_type = 4
 troop_texture = ExtResource("7_4yfjo")
 entity_name = "Torch Troop"
 max_health = 100

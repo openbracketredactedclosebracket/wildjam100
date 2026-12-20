@@ -15,8 +15,8 @@ var target_rotation: float
 var is_hovering: bool:
 	set(value):
 		if is_hovering != value:
-			_on_is_hovering_changed(value)
-		is_hovering = value
+			is_hovering = value
+			_on_is_hovering_changed()
 
 var open : bool = false
 
@@ -64,8 +64,8 @@ func _rotate_arrow(r : float):
 	arrow_rotation_tween.tween_property(arrow, "rotation", target_rotation, 0.5)
 
 
-func _on_is_hovering_changed(new_value: bool) -> void:
+func _on_is_hovering_changed() -> void:
 	if transparency_tween:
 		transparency_tween.kill()
 	transparency_tween = create_tween()
-	transparency_tween.tween_property(self, "modulate:a", 0.5 if new_value else 1.0, 0.5)
+	transparency_tween.tween_property(self, "modulate:a", 0.5 if is_hovering else 1.0, 0.5)

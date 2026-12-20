@@ -6,7 +6,6 @@ var base_position: Vector2
 var tween_time: float = 0.5
 
 @onready var troop_name_label: Label = %TroopNameLabel
-@onready var troop_class_label: Label = %TroopClassLabel
 @onready var troop_health_bar: ProgressBar = %TroopHealthBar
 @onready var troop_health_label: Label = %TroopHealthLabel
 @onready var troop_movement_label: Label = %TroopMovementLabel
@@ -28,8 +27,6 @@ func show_stats(troop: Troop) -> void:
 	
 	# Populate labels with information about the currently selected troop
 	troop_name_label.text = troop.stats.entity_name
-	troop_class_label.text = \
-		(TroopStats.TroopClass.find_key(troop.stats.troop_class) as String).capitalize()
 	troop_health_bar.max_value = troop.stats.max_health
 	troop_health_bar.value = troop.get_current_health()
 	troop_health_label.text = "%d/%d" % [troop.get_current_health(), troop.stats.max_health]

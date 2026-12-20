@@ -1,22 +1,25 @@
 [gd_resource type="Resource" script_class="TroopStats" format=3 uid="uid://8b6plpvl7fya"]
 
 [ext_resource type="Script" uid="uid://cx1f20ot5y8kj" path="res://data/night/attack_data/attack_data.gd" id="1_xye4q"]
+[ext_resource type="PackedScene" uid="uid://st04yythy4l2" path="res://scenes/night/entities/troops/heavy_sword_troop/sword.tscn" id="2_64g6l"]
 [ext_resource type="Script" uid="uid://y7ihi7q5l8w6" path="res://data/night/troop_stats/troop_stats.gd" id="6_rythe"]
 [ext_resource type="Texture2D" uid="uid://b6odwpfjgie5q" path="res://assets/sprites/night/knives_troop/knives_troop.png" id="7_0oa6l"]
 
 [sub_resource type="Resource" id="Resource_pwxj0"]
 script = ExtResource("1_xye4q")
 attack_name = "Knife Attack"
-attack_range = 3.0
 attack_damage = 4
 attack_cooldown = 0.5
+weapon_scene = ExtResource("2_64g6l")
 metadata/_custom_type_script = "uid://cx1f20ot5y8kj"
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("6_rythe")
+troop_type = 3
 troop_texture = ExtResource("7_0oa6l")
 entity_name = "Knives Troop"
-max_health = 100
+max_health = 40
 movement_speed = 15.0
 attacks = Array[ExtResource("1_xye4q")]([SubResource("Resource_pwxj0")])
 metadata/_custom_type_script = "uid://y7ihi7q5l8w6"
