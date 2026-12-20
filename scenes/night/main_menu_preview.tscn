@@ -12,8 +12,11 @@
 [ext_resource type="Script" uid="uid://b4bnhu13eq8vy" path="res://scenes/night/entities/components/attack_component.gd" id="13_2h38i"]
 [ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/night/heavy_sword_troop/heavy_sword_troop.png" id="13_dnlcq"]
 [ext_resource type="Script" uid="uid://manmgv647dfv" path="res://scenes/night/entities/components/hurtbox_component.gd" id="14_6qvd7"]
-[ext_resource type="PackedScene" uid="uid://bgclxn7utqt7o" path="res://scenes/night/entities/enemies/smoke_horse/smoke_horse.tscn" id="14_dnlcq"]
+[ext_resource type="PackedScene" uid="uid://danwe7nx7g2t4" path="res://assets/meshes/boss_smokehorse_walking.tscn" id="14_dnlcq"]
 [ext_resource type="AnimationLibrary" uid="uid://crmiunaeo8q1q" path="res://data/night/troop_stats/crossbow/crossbow_anims.res" id="15_dfpmy"]
+[ext_resource type="Shader" uid="uid://2asnhee3kjws" path="res://assets/shaders/smoke_shader.tres" id="15_rkfp6"]
+[ext_resource type="Texture2D" uid="uid://b8juewm53y3mm" path="res://assets/shaders/T_Noise_001R.png" id="16_at6sb"]
+[ext_resource type="ArrayMesh" uid="uid://b5cbbkq3xbsbv" path="res://assets/meshes/static_cloud.obj" id="17_n8iqi"]
 
 [sub_resource type="Gradient" id="Gradient_dnlcq"]
 colors = PackedColorArray(0.14185326, 0.121275015, 0.6784314, 1, 0.11328125, 0.090110086, 0.07981179, 1)
@@ -143,6 +146,52 @@ shader_parameter/alphaThreshold = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
 albedo_color = Color(0.43300003, 1, 0.37, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dfpmy"]
+render_priority = 0
+shader = ExtResource("15_rkfp6")
+shader_parameter/Texture_Scale = Vector2(0.6, 0.6)
+shader_parameter/Dissolver_Tex = ExtResource("16_at6sb")
+
+[sub_resource type="Curve" id="Curve_wfciv"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.96610165), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_memsp"]
+texture_mode = 1
+curve = SubResource("Curve_wfciv")
+
+[sub_resource type="Gradient" id="Gradient_3x3ia"]
+offsets = PackedFloat32Array(0.14841849, 0.8783455, 0.95620435)
+colors = PackedColorArray(0.1640625, 0.07048682, 0.07171081, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5n54s"]
+gradient = SubResource("Gradient_3x3ia")
+
+[sub_resource type="Curve" id="Curve_el1ih"]
+_data = [Vector2(0.020594966, 0.29378527), 0.0, 0.0, 0, 0, Vector2(0.9816933, 0.72316384), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5nfu2"]
+curve = SubResource("Curve_el1ih")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0kji7"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.5
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(-0.3, 1, 0)
+spread = 0.0
+initial_velocity_min = 3.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+scale_min = 1.1999999
+scale_max = 1.4
+scale_curve = SubResource("CurveTexture_5nfu2")
+color = Color(0.47265625, 0.0678454, 0.10629115, 1)
+color_ramp = SubResource("GradientTexture1D_5n54s")
+alpha_curve = SubResource("CurveTexture_memsp")
 
 [node name="MainMenuPreview" type="Node3D" unique_id=2112586577]
 
@@ -420,13 +469,12 @@ transform = Transform3D(0.710632, 0, -0.70356375, 0, 1, 0, 0.70356375, 0, 0.7106
 script = null
 metadata/_edit_group_ = true
 
+[node name="CollisionShape3D" parent="HeavySwordTroop" index="0" unique_id=1434069087]
+disabled = false
+
 [node name="TroopSprite" parent="HeavySwordTroop/BillboardContainer" parent_id_path=PackedInt32Array(802845658, 432710399) index="0" unique_id=677396161]
 transform = Transform3D(0.8, 1.1920929e-08, 0, -1.1920929e-08, 0.8, 0, 0, 0, 0.8, 0, 1.3826885, 0)
 material_override = SubResource("ShaderMaterial_6qvd7")
-
-[node name="SmokeHorse" parent="." unique_id=454112128 instance=ExtResource("14_dnlcq")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
-script = null
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1327452500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
@@ -439,6 +487,31 @@ use_collision = true
 collision_layer = 2
 size = Vector3(100, 100, 100)
 material = SubResource("StandardMaterial3D_0wfyh")
+
+[node name="boss_smokehorse_walking" parent="." unique_id=86525622 instance=ExtResource("14_dnlcq")]
+transform = Transform3D(-0.82379466, -0.16356388, 0.85709333, 0.016532548, 1.175591, 0.24023476, -0.8724042, 0.17672838, -0.80478454, -7.9198604, -1.4301469, 7.379793)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="boss_smokehorse_walking" unique_id=683926591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.150567, 7.9085298, 4.78191)
+light_color = Color(0.72265625, 0, 0.010073725, 1)
+light_energy = 12.0
+light_volumetric_fog_energy = 10.0
+shadow_enabled = true
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="boss_smokehorse_walking" unique_id=2036423201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6740812, 7.9710116, 4.7627354)
+light_color = Color(0.72265625, 0, 0.010073725, 1)
+light_energy = 12.0
+light_volumetric_fog_energy = 10.0
+shadow_enabled = true
+distance_fade_begin = 41.65
+
+[node name="SmokeEffect" type="GPUParticles3D" parent="boss_smokehorse_walking" unique_id=535940366]
+transform = Transform3D(0.42445523, 0, 0, 0, 3.0799136, -0.07214698, 0, 0.30055335, 0.7393251, 1.3835523, 4.15574, 0.71617514)
+material_override = SubResource("ShaderMaterial_dfpmy")
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_0kji7")
+draw_pass_1 = ExtResource("17_n8iqi")
 
 [connection signal="mouse_entered" from="CrossbowTroop" to="CrossbowTroop" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="CrossbowTroop" to="CrossbowTroop" method="_on_mouse_exited"]
