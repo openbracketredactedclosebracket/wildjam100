@@ -6,7 +6,6 @@
 [ext_resource type="ArrayMesh" uid="uid://db7knio1haanf" path="res://assets/meshes/objects/grass_lowpoly.obj" id="2_r0g26"]
 [ext_resource type="MeshLibrary" uid="uid://c6x2veooc41t5" path="res://assets/tiles.meshlib" id="2_uc5uy"]
 [ext_resource type="Image" uid="uid://c2uy2vew4odaq" path="res://assets/menu_terrain/TerrainData/Foliage_0_0_0.res" id="4_fov2x"]
-[ext_resource type="Image" uid="uid://bc0b0wvnbwciy" path="res://assets/menu_terrain/TerrainData/Color_0_0.res" id="4_ilanl"]
 [ext_resource type="Image" uid="uid://brlct17gjp6lx" path="res://assets/menu_terrain/TerrainData/Snow_0_0.res" id="4_r0g26"]
 [ext_resource type="Image" uid="uid://bxgw31ch4tu8w" path="res://assets/menu_terrain/TerrainData/Splatmap_0_0_0.res" id="5_fov2x"]
 [ext_resource type="Image" uid="uid://bhxpbhagx5uva" path="res://assets/menu_terrain/TerrainData/Water_0_0.res" id="8_fov2x"]
@@ -33,32 +32,33 @@ definition = SubResource("FoliageDefinitionResource_cjme0")
 [sub_resource type="SnowResource" id="SnowResource_rpwsl"]
 snowColorTexture = ExtResource("2_5fumi")
 
-[sub_resource type="ZoneResource" id="ZoneResource_uc5uy"]
+[sub_resource type="ZoneResource" id="ZoneResource_fov2x"]
 heightMapImage = ExtResource("1_sotst")
-colorImage = ExtResource("4_ilanl")
 splatmapsImage = Array[Image]([ExtResource("5_fov2x")])
 foliagesImage = Array[Image]([ExtResource("4_fov2x")])
 waterImage = ExtResource("8_fov2x")
 snowImage = ExtResource("4_r0g26")
 
-[sub_resource type="ZonesResource" id="ZonesResource_tppv5"]
-zones = Array[ZoneResource]([SubResource("ZoneResource_uc5uy")])
+[sub_resource type="ZonesResource" id="ZonesResource_ilanl"]
+zones = Array[ZoneResource]([SubResource("ZoneResource_fov2x")])
 
 [node name="Node3D" type="Node3D" unique_id=1292862049]
 
 [node name="TerraBrush" type="TerraBrush" parent="." unique_id=466118751]
 dataPath = "res://assets/menu_terrain/TerrainData"
-zonesSize = 15
+zonesSize = 64
 textureSets = SubResource("TextureSetsResource_tsw3y")
 foliages = Array[FoliageResource]([SubResource("FoliageResource_tsw3y")])
 waterDefinition = SubResource("WaterResource_f6656")
 snowDefinition = SubResource("SnowResource_rpwsl")
-terrainZones = SubResource("ZonesResource_tppv5")
+terrainZones = SubResource("ZonesResource_ilanl")
 physics_interpolation_mode = 2
-metadata/_edit_lock_ = false
+metadata/_edit_lock_ = true
 
 [node name="GridMap" type="GridMap" parent="." unique_id=347305128]
 mesh_library = ExtResource("2_uc5uy")
+cell_size = Vector3(8, 8, 8)
+cell_scale = 4.0
 data = {
 "cells": PackedInt32Array(0, 0, 11, 65535, 2, 11, 0, 1, 12, 65534, 2, 11, 1, 0, 1441802, 0, 65534, 1441802, 65535, 1, 1441800, 65533, 2, 655361, 2, 65533, 655368, 65533, 0, 655368, 65534, 1, 1048580, 65532, 2, 1048582, 65535, 65532, 6, 0, 65535, 4, 0, 65533, 7, 4, 2, 1441792)
 }
