@@ -52,15 +52,19 @@ texture = SubResource("GradientTexture1D_ltak4")
 [node name="Title" type="Control" parent="UI" unique_id=1184596472]
 anchors_preset = 0
 
-[node name="TitleLabel" type="Label" parent="UI/Title" unique_id=1490007535]
+[node name="TitleLabel" type="RichTextLabel" parent="UI/Title" unique_id=470603802]
 layout_mode = 0
 offset_left = 50.0
-offset_top = 65.0
-offset_right = 685.0
-offset_bottom = 202.0
+offset_top = 39.0
+offset_right = 704.0
+offset_bottom = 186.0
 theme_override_constants/outline_size = 40
-theme_override_font_sizes/font_size = 140
-text = "Ratvolution"
+theme_override_font_sizes/normal_font_size = 140
+bbcode_enabled = true
+text = "[wave]Ratvolution"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/Title" unique_id=144927558]
 layout_mode = 1

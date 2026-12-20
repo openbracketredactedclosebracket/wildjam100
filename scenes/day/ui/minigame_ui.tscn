@@ -20,20 +20,6 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3tjpm"]
 
-[sub_resource type="GDScript" id="GDScript_3iefk"]
-script/source = "extends Control
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a5qbx"]
 bg_color = Color(0.86043155, 0.8056075, 0.75815797, 1)
 
@@ -86,8 +72,7 @@ offset_bottom = 402.0
 scale = Vector2(0.78, 0.78)
 mouse_filter = 2
 
-[node name="Control" parent="." unique_id=505769956 instance=ExtResource("6_erpxd")]
-script = SubResource("GDScript_3iefk")
+[node name="Clock" parent="." unique_id=505769956 instance=ExtResource("6_erpxd")]
 
 [node name="Tutorial" type="Control" parent="." unique_id=409447302]
 visible = false
@@ -223,4 +208,4 @@ texture = ExtResource("8_3tjpm")
 [connection signal="pressed" from="Checklist/Button" to="Checklist" method="_on_button_pressed"]
 [connection signal="pressed" from="Tutorial/Panel/Control/CloseButton" to="Checklist" method="_on_close_button_pressed"]
 
-[editable path="Control"]
+[editable path="Clock"]
