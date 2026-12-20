@@ -1,4 +1,4 @@
-extends Panel
+extends TextureRect
 
 const OBJECT = preload("res://scenes/day/ui/checklist_item.tscn")
 
@@ -28,9 +28,9 @@ func _process(_delta: float) -> void:
 
 func _on_button_pressed() -> void:
 	if open:
-		position.x = 1280
+		position.x = 1227
 	else:
-		position.x = 600
+		position.x = 596
 	open = !open
 
 func _generate_tasks():
