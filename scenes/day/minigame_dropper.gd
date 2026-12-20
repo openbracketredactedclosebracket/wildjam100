@@ -75,6 +75,7 @@ func _on_finished_dropping():
 	spawn_new_object()
 
 func spawn_new_object():
+	AudioManager.play_sfx("uid://b7s7qk5r35wxi")
 	to_be_dropped = OBJECT.instantiate()
 	to_be_dropped.position = Vector2i(clamp(get_global_mouse_position().x, 180.0, 1100.0), 300)
 	add_child(to_be_dropped)

@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://cbb5mejxfj4ut"]
+
+[ext_resource type="AudioStream" uid="uid://bafy4o0iplh1t" path="res://assets/audio/sounds/click.wav" id="1_8jvv3"]
+
+[resource]
+Button/sounds/hover_sound = ExtResource("1_8jvv3")
+Slider/sounds/drag_ended_sound = ExtResource("1_8jvv3")
+Slider/sounds/drag_started_sound = ExtResource("1_8jvv3")

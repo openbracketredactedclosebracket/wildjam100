@@ -1,6 +1,8 @@
 class_name MinigameObject
 extends RigidBody2D
 
+@export var audio_stream_player_2d: AudioStreamPlayer2D
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var physics_collision: CollisionShape2D = $PhysicsCollisionShape
 @onready var area: Area2D = $Area2D
@@ -38,6 +40,7 @@ func drop():
 	area.monitorable = true
 	
 func _on_area_2d_body_entered(body: Node2D) -> void:
+	audio_stream_player_2d.play()
 	_try_merge(body)
 
 func _try_merge(body):
@@ -49,6 +52,7 @@ func _try_merge(body):
 	
 	if body.data.progression != MinigameManager.maxProgression && body.data.progression == data.progression:
 		body.is_merging = true
+		AudioManager.play_sfx("uid://c1bsqo73513rd")
 		
 		data = MinigameManager.datas[data.progression + 1]
 		

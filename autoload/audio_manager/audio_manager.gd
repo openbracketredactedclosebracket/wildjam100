@@ -1,7 +1,6 @@
 extends Node
 
 @onready var music_player: AudioStreamPlayer = $MusicPlayer
-@onready var sfx_player: AudioStreamPlayer = $SFXPlayer
 
 
 func play_music(file: String) -> void:
@@ -18,3 +17,12 @@ func set_music_reverb(enabled: bool) -> void:
 
 func stop_music() -> void:
 	music_player.stop()
+
+
+func play_sfx(file: String) -> void:
+	var sfx_player = AudioStreamPlayer.new()
+	add_child(sfx_player)
+	sfx_player.stream = load(file)
+	sfx_player.play()
+	await sfx_player.finished
+	sfx_player.queue_free()

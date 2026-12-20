@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0kpcsikb1er4" path="res://scenes/day/minigame_object.gd" id="1_nvm57"]
 [ext_resource type="Texture2D" uid="uid://diss1lydkqqdg" path="res://assets/sprites/day/potato.png" id="2_53efd"]
+[ext_resource type="AudioStream" uid="uid://dgp6sxwfk8pji" path="res://assets/audio/sounds/crop_thud.wav" id="3_n4dr7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_54buf"]
 resource_local_to_scene = true
@@ -13,9 +14,10 @@ resource_local_to_scene = true
 radius = 73.0
 height = 182.0
 
-[node name="MinigameObject" type="RigidBody2D" unique_id=1722580786]
+[node name="MinigameObject" type="RigidBody2D" unique_id=1722580786 node_paths=PackedStringArray("audio_stream_player_2d")]
 gravity_scale = 0.5
 script = ExtResource("1_nvm57")
+audio_stream_player_2d = NodePath("SFXPlayer")
 
 [node name="PhysicsCollisionShape" type="CollisionShape2D" parent="." unique_id=1634303199]
 shape = SubResource("CapsuleShape2D_54buf")
@@ -27,5 +29,8 @@ texture = ExtResource("2_53efd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=315070182]
 shape = SubResource("CapsuleShape2D_0wg7m")
+
+[node name="SFXPlayer" type="AudioStreamPlayer2D" parent="." unique_id=125917293]
+stream = ExtResource("3_n4dr7")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
