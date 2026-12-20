@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://drg5t1f6c8y0q"]
+
+[ext_resource type="Script" uid="uid://c53apemlo3a8f" path="res://scenes/day/ui/task_completed.gd" id="1_ch2a7"]
+[ext_resource type="Texture2D" uid="uid://di1tljdwng8rb" path="res://assets/sprites/night/heavy_sword_troop/heavy_sword_troop.png" id="3_mb6sa"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vi8n6"]
+load_path = "res://.godot/imported/checklistitem.png-320aefb2b64f69624b42007cdffad530.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ch2a7"]
+texture = SubResource("CompressedTexture2D_vi8n6")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_at8qu"]
+
+[node name="Panel" type="PanelContainer" unique_id=703170106]
+offset_right = 273.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ch2a7")
+script = ExtResource("1_ch2a7")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1929575413]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1173854286]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 13
+
+[node name="TroopType" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=685079831]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_at8qu")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/TroopType" unique_id=1280854243]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+mouse_filter = 2
+texture = ExtResource("3_mb6sa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer" unique_id=563577369]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Task Completed!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=664651903]
+wait_time = 1.5
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

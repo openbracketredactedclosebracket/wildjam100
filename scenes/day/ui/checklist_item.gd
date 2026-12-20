@@ -50,7 +50,7 @@ func check_completion() -> bool:
 	return true
 
 func _on_task_completed():
-	MinigameManager.task_complete.emit()
+	MinigameManager.task_complete.emit(texture_rect.texture)
 	GameManager.add_troop_to_revolution(troop_type)
 	print("task completed")
 	queue_free()

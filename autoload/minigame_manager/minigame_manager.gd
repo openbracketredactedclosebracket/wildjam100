@@ -6,9 +6,10 @@ var gravity_dir: Vector2 = Vector2.DOWN
 
 var current_objects : Array[MinigameObject]
 signal current_objects_changed
-@warning_ignore("unused_signal")
-signal task_complete
 signal rotating(degrees: float)
+
+@warning_ignore_start("unused_signal")
+signal task_complete(texture: Texture2D)
 
 var seen_tutorial = false
 

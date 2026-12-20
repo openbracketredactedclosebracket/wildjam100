@@ -82,3 +82,9 @@ material_override = SubResource("ShaderMaterial_1uupp")
 amount = 20
 process_material = SubResource("ParticleProcessMaterial_x3mri")
 draw_pass_1 = ExtResource("6_n0kwf")
+
+[node name="Timer" type="Timer" parent="." unique_id=678941646]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

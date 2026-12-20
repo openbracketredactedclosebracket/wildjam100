@@ -30,7 +30,7 @@ func _ready() -> void:
 	MinigameManager.rotating.connect(_rotate_arrow)
 	
 	for i in range(3):
-		_generate_tasks()
+		_generate_tasks(i)
 		
 	MinigameManager.task_complete.connect(_generate_tasks)
 
@@ -45,7 +45,7 @@ func _on_button_pressed() -> void:
 	position_tween.tween_property(self, "position:x", 1227 if open else 596, 0.5)
 	open = !open
 
-func _generate_tasks():
+func _generate_tasks(_texture):
 	var task = OBJECT.instantiate()
 	task_container.add_child(task)
 	task.set_troop_type(GameManager.TroopType.values().pick_random())
