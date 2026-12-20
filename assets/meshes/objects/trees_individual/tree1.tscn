@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://blkkb2h1qeh08"]
+
+[ext_resource type="ArrayMesh" uid="uid://b10o83oixvcr4" path="res://assets/meshes/objects/trees_individual/tree1.tres" id="1_8bg8d"]
+
+[node name="Tree1" type="Node3D" unique_id=2118369047]
+
+[node name="Tree1" type="MeshInstance3D" parent="." unique_id=1611714168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041165948, 0, -0.065776825)
+mesh = ExtResource("1_8bg8d")

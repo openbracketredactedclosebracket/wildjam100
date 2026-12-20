@@ -41,7 +41,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/lite_terrain/plugin.cfg", "res://addons/maaacks_scene_loader/plugin.cfg")
+enabled=PackedStringArray("res://addons/maaacks_scene_loader/plugin.cfg")
 
 [file_customization]
 
