@@ -1,11 +1,10 @@
 extends Node3D
 
-@onready var camera_3d: Camera3D = $Camera3D
+
 
 var original_position: Vector3
 var original_rotation: float
 var original_zoom: float
-
 
 var move_speed: float = 36.0
 var move_target: Vector3
@@ -26,6 +25,7 @@ var smoothing_multiplier: float = 1.0
 
 var mouse_sensitivity: float = 0.2
 
+@onready var camera_3d: Camera3D = $Camera3D
 @onready var reset_timer: Timer = $ResetTimer
 
 # Called when the node enters the scene tree for the first time.

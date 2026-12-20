@@ -1,6 +1,7 @@
 extends Control
 
 const MAIN = "uid://c5guxclukn7v6"
+const MINIGAME_MAIN = "uid://ppp804ddksqm"
 
 @export var guidelines: Control
 
@@ -20,7 +21,7 @@ var page_tween: Tween
 
 func _ready() -> void:
 	guidelines.hide()
-	SceneLoader.load_scene(MAIN, true)
+	SceneLoader.load_scene(MINIGAME_MAIN, true)
 	AudioManager.play_music("uid://cwhce5bt1tv7n")
 	AudioManager.set_music_reverb(false)
 

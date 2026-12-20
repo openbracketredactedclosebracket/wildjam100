@@ -78,7 +78,6 @@ func melee_attack() -> void:
 	await get_tree().create_timer(.2, false).timeout
 	if is_instance_valid(sword):
 		sword.queue_free()
-	
 
 
 func ranged_attack() -> void:

@@ -12,11 +12,9 @@ var target_enemy: Node3D:
 		target_enemy = value
 		_on_enemy_changed()
 
-
 var is_mouse_inside: bool
 var is_selected: bool
 var last_valid_position: Vector3
-
 
 var selected_color: Color = Color(0.15, 0.533, 1.0, 1.0)
 var unselected_color: Color = Color(1.0, 1.0, 1.0, 1.0)
@@ -112,16 +110,12 @@ func _on_active_changed() -> void:
 	super._on_active_changed()
 	$CollisionShape3D.disabled = not active
 	set_target_to_closest_enemy()
-	chase()
+	movement_component.chase()
 
 
 func move_to(target_position: Vector3) -> void:
 	movement_component.target_position = target_position
 	movement_component.set_movement_strategy(MoveToPointStrategy.new())
-
-
-func chase() -> void:
-	movement_component.set_movement_strategy(ChaseStrategy.new())
 
 
 func set_target_to_closest_enemy() -> void:

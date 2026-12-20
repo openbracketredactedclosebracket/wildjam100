@@ -13,7 +13,6 @@ shader = ExtResource("2_38yqq")
 shader_parameter/sprite_texture = ExtResource("3_8kopo")
 shader_parameter/enable_billboard = false
 shader_parameter/enable_outline = true
-shader_parameter/line_color = Color(1, 1, 1, 1)
 shader_parameter/glowSize = 15.0
 shader_parameter/glowDensity = 3
 shader_parameter/glowRadialCoverage = 4

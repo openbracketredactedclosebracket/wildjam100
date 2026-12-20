@@ -2,13 +2,6 @@ class_name MovementStrategy
 extends Resource
 
 
-enum Strategy {
-	IDLE,
-	CHASE,
-	MOVE_TO_POINT,
-}
-
-
 ## Function for calculating velocity.
 ##
 ## [b]Context is a dictionary for additional info which can contain:[/b][br]

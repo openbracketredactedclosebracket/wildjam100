@@ -59,7 +59,7 @@ _data = {
 &"nighttime_clock": SubResource("Animation_ucuv5")
 }
 
-[node name="Control" type="Control" unique_id=505769956]
+[node name="Clock" type="Control" unique_id=505769956]
 layout_mode = 3
 anchors_preset = 0
 

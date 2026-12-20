@@ -1,14 +1,8 @@
 [gd_scene format=3 uid="uid://ciiuixp0hkrsq"]
 
 [ext_resource type="Script" uid="uid://byn44dkx85xnk" path="res://scenes/night/ui/boss_health.gd" id="1_3mby6"]
-[ext_resource type="PackedScene" uid="uid://ce54hdn21uj5x" path="res://scenes/night/ui/troop_selection.tscn" id="2_pfa80"]
 [ext_resource type="Script" uid="uid://b10d6e5k2af8i" path="res://scenes/night/ui/troop_selections.gd" id="2_ud2wd"]
-[ext_resource type="Script" uid="uid://bjm2tw2a4s6a3" path="res://scenes/night/entities/troops/troop_stack.gd" id="3_s0hds"]
-[ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/night/troop_stats/crossbow/crossbow.tres" id="4_ud2wd"]
-[ext_resource type="Resource" uid="uid://dps5fcwrgi28y" path="res://data/night/troop_stats/heavy_sword/heavy_sword.tres" id="5_oo1fw"]
-[ext_resource type="PackedScene" uid="uid://co3efonjlil8y" path="res://scenes/night/entities/troops/crossbow_troop/crossbow_troop.tscn" id="5_s0hds"]
 [ext_resource type="Script" uid="uid://28rrlqx7r60e" path="res://scenes/night/ui/attack_button.gd" id="6_opy2u"]
-[ext_resource type="PackedScene" uid="uid://ct06a4kv1oyl5" path="res://scenes/night/entities/troops/heavy_sword_troop/heavy_sword_troop.tscn" id="7_ud2wd"]
 [ext_resource type="Script" uid="uid://44wna71gq3hs" path="res://scenes/night/ui/stats_container.gd" id="8_7s3ec"]
 [ext_resource type="Script" uid="uid://c5mpmaj4swgme" path="res://scenes/night/ui/selection_rect.gd" id="12_oo1fw"]
 [ext_resource type="Script" uid="uid://dsi0w3idqa062" path="res://scenes/night/ui/troop_mover.gd" id="12_opy2u"]
@@ -31,18 +25,6 @@ fill_to = Vector2(0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
 bg_color = Color(0.53602105, 0.27807853, 0.005987369, 1)
 
-[sub_resource type="Resource" id="Resource_88q5l"]
-script = ExtResource("3_s0hds")
-stats = ExtResource("4_ud2wd")
-quantity = 4
-metadata/_custom_type_script = "uid://bjm2tw2a4s6a3"
-
-[sub_resource type="Resource" id="Resource_gwco1"]
-script = ExtResource("3_s0hds")
-stats = ExtResource("5_oo1fw")
-quantity = 2
-metadata/_custom_type_script = "uid://bjm2tw2a4s6a3"
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opy2u"]
 bg_color = Color(0, 0.048999988, 0.14, 0.5647059)
 
@@ -56,6 +38,7 @@ corner_radius_bottom_left = 10
 [node name="UI" type="CanvasLayer" unique_id=575850741]
 
 [node name="ObjectiveList" type="MarginContainer" parent="." unique_id=2064349698]
+visible = false
 offset_right = 417.0
 offset_bottom = 343.0
 theme_override_constants/margin_left = 20
@@ -200,16 +183,6 @@ horizontal_alignment = 1
 [node name="TroopSelections" type="VBoxContainer" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=1152930230]
 layout_mode = 2
 script = ExtResource("2_ud2wd")
-
-[node name="TroopSelection" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer/TroopSelections" unique_id=1595940209 instance=ExtResource("2_pfa80")]
-layout_mode = 2
-troop_stack = SubResource("Resource_88q5l")
-troop_scene = ExtResource("5_s0hds")
-
-[node name="TroopSelection2" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer/TroopSelections" unique_id=1441635879 instance=ExtResource("2_pfa80")]
-layout_mode = 2
-troop_stack = SubResource("Resource_gwco1")
-troop_scene = ExtResource("7_ud2wd")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1135592083]
 anchors_preset = 3

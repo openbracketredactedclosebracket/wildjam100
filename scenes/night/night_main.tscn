@@ -10,19 +10,19 @@
 [sub_resource type="Gradient" id="Gradient_keu6l"]
 colors = PackedColorArray(0.14185326, 0.121275015, 0.6784314, 1, 0.11328125, 0.090110086, 0.07981179, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_gv0i6"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qc2pu"]
 gradient = SubResource("Gradient_keu6l")
 fill_from = Vector2(1, 0.55128205)
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_wwf70"]
-night_sky = SubResource("GradientTexture2D_gv0i6")
+night_sky = SubResource("GradientTexture2D_qc2pu")
 
-[sub_resource type="Sky" id="Sky_kenqi"]
+[sub_resource type="Sky" id="Sky_fgofc"]
 sky_material = SubResource("PhysicalSkyMaterial_wwf70")
 
 [sub_resource type="Environment" id="Environment_r6hwc"]
 background_mode = 2
-sky = SubResource("Sky_kenqi")
+sky = SubResource("Sky_fgofc")
 
 [sub_resource type="Animation" id="Animation_qc2pu"]
 length = 0.001
