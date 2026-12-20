@@ -2,13 +2,11 @@
 
 [ext_resource type="Script" uid="uid://byn44dkx85xnk" path="res://scenes/night/ui/boss_health.gd" id="1_3mby6"]
 [ext_resource type="Script" uid="uid://b10d6e5k2af8i" path="res://scenes/night/ui/troop_selections.gd" id="2_ud2wd"]
-[ext_resource type="PackedScene" uid="uid://ce54hdn21uj5x" path="res://scenes/night/ui/troop_selection.tscn" id="3_3mby6"]
-[ext_resource type="Script" uid="uid://bjm2tw2a4s6a3" path="res://scenes/night/entities/troops/troop_stack.gd" id="4_ud2wd"]
-[ext_resource type="Resource" uid="uid://bxkcjytbi7f36" path="res://data/night/troop_stats/crossbow/crossbow.tres" id="5_oo1fw"]
-[ext_resource type="PackedScene" uid="uid://co3efonjlil8y" path="res://scenes/night/entities/troops/crossbow_troop/crossbow_troop.tscn" id="6_4h2ki"]
 [ext_resource type="Script" uid="uid://28rrlqx7r60e" path="res://scenes/night/ui/attack_button.gd" id="6_opy2u"]
 [ext_resource type="PackedScene" uid="uid://ci6biteuis1e0" path="res://scenes/clock_timer.tscn" id="7_0m2cg"]
+[ext_resource type="Script" uid="uid://dj24jgspi02do" path="res://scenes/night/ui/help_menu.gd" id="8_3mby6"]
 [ext_resource type="Script" uid="uid://44wna71gq3hs" path="res://scenes/night/ui/stats_container.gd" id="8_7s3ec"]
+[ext_resource type="Texture2D" uid="uid://detg2b48sbqa" path="res://assets/sprites/night/Screenshot 2026-12-20 125540.png" id="9_pfa80"]
 [ext_resource type="Script" uid="uid://c5mpmaj4swgme" path="res://scenes/night/ui/selection_rect.gd" id="12_oo1fw"]
 [ext_resource type="Script" uid="uid://dsi0w3idqa062" path="res://scenes/night/ui/troop_mover.gd" id="12_opy2u"]
 
@@ -29,12 +27,6 @@ fill_to = Vector2(0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0m2cg"]
 bg_color = Color(0, 0.048999988, 0.14, 0.5647059)
-
-[sub_resource type="Resource" id="Resource_pfa80"]
-script = ExtResource("4_ud2wd")
-stats = ExtResource("5_oo1fw")
-quantity = 5
-metadata/_custom_type_script = "uid://bjm2tw2a4s6a3"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opy2u"]
 bg_color = Color(0, 0.048999988, 0.14, 0.5647059)
@@ -186,7 +178,6 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer" unique_id=328419037]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 36
 text = "TROOPS"
 horizontal_alignment = 1
@@ -200,11 +191,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("2_ud2wd")
-
-[node name="TroopSelection" parent="SelectedTroops/Panel/MarginContainer/VBoxContainer/ScrollContainer/TroopSelections" unique_id=1595940209 instance=ExtResource("3_3mby6")]
-layout_mode = 2
-troop_stack = SubResource("Resource_pfa80")
-troop_scene = ExtResource("6_4h2ki")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1135592083]
 anchors_preset = 3
@@ -405,6 +391,90 @@ script = ExtResource("12_opy2u")
 [node name="Clock" parent="." unique_id=505769956 instance=ExtResource("7_0m2cg")]
 time = 1
 clock_time = 60.0
+
+[node name="Control" type="Control" parent="." unique_id=645532814]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HelpMenu" type="Panel" parent="Control" unique_id=1148155433]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -417.0
+offset_top = -205.0
+offset_right = 417.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_3mby6")
+
+[node name="Screenshot20261220125540" type="Sprite2D" parent="Control/HelpMenu" unique_id=2141114253]
+position = Vector2(198, 77)
+texture = ExtResource("9_pfa80")
+
+[node name="Label" type="Label" parent="Control/HelpMenu" unique_id=1045870433]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 129.0
+offset_right = 255.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 32
+text = "Oh wow ummmm
+WASD to move camera around.
+Q/E to rotate camera
+Scroll to zoom in/out
+Place troops from bottom left menu.
+Select troops with left click. You can box select too!
+Right to command troops to move to a different location.
+Have fun!"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1406980939]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -136.0
+offset_top = -322.0
+offset_right = -20.0
+offset_bottom = -272.0
+grow_horizontal = 2
+
+[node name="Panel" type="Panel" parent="Control/HBoxContainer" unique_id=1957631476]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/Panel" unique_id=1708992468]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "h"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Control/HBoxContainer" unique_id=497013201]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Help!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="MarginContainer/AttackButton" to="MarginContainer/AttackButton" method="_on_pressed"]
 [connection signal="pressed" from="StatsContainer/PanelContainer/MarginContainer/Control/CloseButton" to="StatsContainer" method="_on_close_button_pressed"]

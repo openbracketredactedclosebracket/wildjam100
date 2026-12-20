@@ -15,7 +15,6 @@ func _physics_process(delta: float) -> void:
 	if placing and troop_preview:
 		var result: Dictionary = Util.check_raycast(get_viewport().get_mouse_position(), Util.ALL_LAYERS & ~1)
 		if result.has("position"):
-			print(result.collider.get_collision_layer())
 			can_place = true
 			troop_preview.global_position = \
 				troop_preview.global_position.lerp(result.position, delta * position_smoothing)
