@@ -63,6 +63,7 @@ boss=""
 
 common/auto_focus_strategy=1
 theme/custom="uid://cbb5mejxfj4ut"
+theme/custom_font="uid://4ap1c51mxs06"
 
 [input]
 

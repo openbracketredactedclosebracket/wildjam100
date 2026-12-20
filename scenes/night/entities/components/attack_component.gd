@@ -91,7 +91,7 @@ func ranged_attack() -> void:
 
 
 func _create_weapon() -> Node3D:
-	if not current_attack and not current_attack.weapon_scene:
+	if not current_attack or not current_attack.weapon_scene:
 		return
 	var weapon: Node3D = current_attack.weapon_scene.instantiate()
 	get_tree().current_scene.add_child(weapon)
